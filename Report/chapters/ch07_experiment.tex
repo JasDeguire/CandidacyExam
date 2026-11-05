@@ -1,0 +1,49 @@
+\chapter{Experimental Programme and RF-Compensated Langmuir Probe}
+\label{ch:experiment}
+
+\note{4--5 pages. Show design reasoning, not a parts list.}
+
+\section{Ion source and experimental setup}
+\note{Antenna, window, matching network, chamber, pumping, gas feed, magnet assemblies. Also measured: forward/reflected power, coil current and voltage (for $\Rp$ and $\eta$), pressure, flow.}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.55\textwidth]{Images/SourceDPace.png}
+  \caption[Experimental setup]{Experimental setup \cite{George_2025}. The Langmuir probe moves along the source axis.}
+  \label{fig:setup}
+\end{figure}
+
+\section{RF-compensated Langmuir probe design}
+\label{sec:probe}
+\note{RF oscillation of $\Vp$ smears the I--V curve and overestimates $\Te$~\cite{Godyak1990,Sudit1994}. Compensation: large reference electrode plus self-resonant chokes at 13.56 and \SI{27.12}{\mega\hertz}.}
+Effective compensation requires the tip to follow the plasma-potential oscillation:
+\begin{equation}
+  \abs{Z_\mathrm{choke}} \gg \abs{Z_\mathrm{sheath}}, \qquad
+  \frac{e\,\abs{\tilde V_\mathrm{tip} - \tilde V_\mathrm{p}}}{k_B\Te} \lesssim 0.5
+\end{equation}
+\note{Tip material and size vs $\lD$; insulator; shaft size; axial translation stage; bench test of chokes with a network analyser.}
+\todo{Write.}
+
+\section{Data analysis}
+\note{$\nel$, $\Te$, $\Vf$, $\Vp$ from the I--V curve; EEPF from the Druyvesteyn formula; error budget; limits in magnetised regions.}
+\begin{equation}
+  g_e(\varepsilon) = \frac{2m_e}{e^2 A_\mathrm{p}}\sqrt{\frac{2e V}{m_e}}\,\frac{\dd^2 I_e}{\dd V^2}
+  \label{eq:druyvesteyn}
+\end{equation}
+\todo{Write.}
+
+\section{Parameter scan}
+\begin{table}[htbp]
+  \centering
+  \caption{Planned experimental parameter scan in argon. \todo{set ranges}}
+  \label{tab:scan}
+  \begin{tabularx}{\textwidth}{l X X}
+    \toprule
+    Variable & Range & Purpose \\
+    \midrule
+    Magnetic configuration & none, cusp, Halbach & confinement, heating location \\
+    RF power & \todo{} & heating, $\Rp$, $\eta$ \\
+    Pressure / gas flow & \todo{} & collisional vs non-local regime \\
+    Axial position & window to extraction & profile for model comparison \\
+    \bottomrule
+  \end{tabularx}
+\end{table}

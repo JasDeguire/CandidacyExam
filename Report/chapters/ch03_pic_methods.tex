@@ -1,0 +1,61 @@
+\chapter{Particle-in-Cell Modelling of Low-Temperature Plasmas}
+\label{ch:pic}
+
+\note{4--5 pages. The tool, its variants, and where your approach sits. References: \cite{BirdsallLangdon1991,HockneyEastwood1988,Verboncoeur2005}.}
+
+\section{The PIC--MCC cycle}
+\note{Charge deposit $\to$ field solve $\to$ interpolation $\to$ Boris push~\cite{Boris1970} $\to$ Monte Carlo collisions~\cite{Vahedi1995} $\to$ boundaries.}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[node distance=1.6cm, every node/.style={draw,rounded corners,align=center,minimum width=3.2cm,minimum height=0.8cm,font=\small}]
+    \node (dep) {Charge / current\\deposit};
+    \node (sol) [right=1.2cm of dep] {Field solve\\$\nabla^2\phi=-\rho/\varepsilon_0$};
+    \node (int) [below=of sol] {Field\\interpolation};
+    \node (push)[below=of dep] {Boris push};
+    \node (mcc) [left=1.2cm of push] {MCC collisions\\+ boundaries};
+    \draw[->,thick] (dep) -- (sol);
+    \draw[->,thick] (sol) -- (int);
+    \draw[->,thick] (int) -- (push);
+    \draw[->,thick] (push) -- (mcc);
+    \draw[->,thick] (mcc) |- (dep);
+  \end{tikzpicture}
+  \caption{One time step of the PIC--MCC cycle.}
+  \label{fig:piccycle}
+\end{figure}
+
+\section{Numerical constraints}
+\begin{equation}
+  \Delta x \lesssim \lD, \qquad \wpe \Delta t \lesssim 0.2, \qquad v_\mathrm{max}\Delta t < \Delta x
+\end{equation}
+\note{Particles per cell and noise; finite-grid instability; momentum- vs energy-conserving schemes.}
+\todo{Write.}
+
+\section{Electrostatic vs electromagnetic PIC for ICPs}
+\note{Imposed heating, prescribed field, frequency-domain EM, Darwin, full Maxwell. Light-transit time $\ll$ RF period motivates Darwin / magnetoinductive approaches.}
+\todo{Write.}
+
+\section{Speed-up strategies}
+\note{Weight scaling, artificial $\varepsilon_0$ scaling ($k_{\varepsilon_0}$) and its consequences~\cite{Turner2013}; domain decomposition and \ac{MPI}.}
+\todo{Write.}
+
+\section{State of the art in ICP modelling}
+\begin{table}[htbp]
+  \centering
+  \caption{Representative kinetic and hybrid models of ICP sources. \todo{complete}}
+  \label{tab:stateofart}
+  \small
+  \begin{tabularx}{\textwidth}{l l X X X}
+    \toprule
+    Code / group & Dim. & Heating model & EM treatment & Validation \\
+    \midrule
+    \todo{} & 2D/3D & & & \\
+    HPEM (Kushner) & 2D & fluid/hybrid & frequency domain & \\
+    \LePIC{} (this work) & 3D & kinetic, Stages 1--7 & frequency domain $\to$ Darwin & RF-comp.\ LP \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Positioning of this work}
+\note{One paragraph; keep a ``to the best of our knowledge'' caveat.}
+\todo{Write.}

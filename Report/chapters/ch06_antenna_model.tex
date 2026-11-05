@@ -1,0 +1,94 @@
+\chapter{Self-Consistent Antenna Model: Staged Development}
+\label{ch:antenna}
+
+\note{6--8 pages. The centrepiece. Each stage adds one piece of physics and is validated against the previous one.}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Hierarchy of antenna models in \LePIC{} (status as of \reportdate).}
+  \label{tab:stages}
+  \small
+  \begin{tabularx}{\textwidth}{c X X l X}
+    \toprule
+    Stage & Physics added & Input $\to$ output & Status & Validation \\
+    \midrule
+    1 & Volumetric heating & $\Pabs \to$ plasma & Done & Global power balance \\
+    2 & Prescribed inductive field, skin layer & $\Pabs \to E_0,\ \delta(\nel)$ & Done & Steady 25-period run \\
+    3 & Current deposit, harmonics, $\csig$ & diagnostic & Next & $\csig$ vs cold plasma \\
+    4 & Vacuum coil field & $I_0 \to \tilde A_\mathrm{vac}$ & Planned & Biot--Savart, solenoid \\
+    5 & Frequency-domain self-consistency & $I_0 \to \delta, \Rp, \eta$ & Planned & Analytic cylinder \\
+    6 & RF magnetic force & -- & Planned & Anomalous skin effect \\
+    7 & Time-domain Darwin & -- & Conditional & Only if needed \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Stage 1: volumetric power deposition}
+\label{sec:stage1}
+\note{Each electron in the heating region is re-drawn from a Maxwellian with probability $\nu_h\Delta t$; temperature adjusted so injected energy matches $\Pabs$. Lacks field, phase, skin layer and direction.}
+\todo{Write.}
+
+\section{Stage 2: prescribed inductive field}
+\label{sec:stage2}
+\begin{equation}
+  E_\theta(r,x,t) = E_0\, f(r,x)\cos\omega t, \qquad f \propto e^{-x/\delta}
+  \label{eq:stage2}
+\end{equation}
+\note{$E_0$ rescaled once per RF period toward $\Pabs$; $\delta$ updated from measured density. Wrapped and Planar geometries, $R_\mathrm{win}$, radial cutoff that removed the \SI{e18}{\watt} runaway (show before/after).}
+
+\subsection{Preliminary results}
+\note{Steady state over 25 periods; $\nel$, $\Te$ maps; heating map showing skin-layer localisation; Stage~1 vs Stage~2 EEDF.}
+\begin{figure}[htbp]
+  \centering
+  \fbox{\parbox[c][4cm][c]{0.45\textwidth}{\centering Placeholder: $\Pabs$ and $E_0$ vs RF period}}\hfill
+  \fbox{\parbox[c][4cm][c]{0.45\textwidth}{\centering Placeholder: heating-rate map}}
+  \caption{Stage~2 results on the small test box.}
+  \label{fig:stage2}
+\end{figure}
+
+\subsection{Open issue: non-ambipolar electron escape}
+\note{ITER\_RFant case: +15\,\% net charge, wall electrons at \SI{123}{\electronvolt} after \SI{4}{\micro\second}. Diagnosis plan: Maxwellian comparison ($k_{\varepsilon_0}$ vs RF model), then Stage~3 $\csig$.}
+\todo{Write.}
+
+\section{Stage 3: current deposition and effective conductivity}
+\label{sec:stage3}
+\begin{equation}
+  \cJ = \frac{2}{T}\sum_{\text{steps}} q\,\bm v\, w\, e^{i\omega t}\Delta t,
+  \qquad \csig = \frac{\cJ}{\cE}
+  \label{eq:harmonic}
+\end{equation}
+\todo{Write. Compare $\csig$ with the cold-plasma value of \cref{eq:skin}.}
+
+\section{Stage 4: vacuum coil field}
+\label{sec:stage4}
+\begin{equation}
+  \nabla^2 \bm A = -\mu_0 \bm J_\mathrm{coil}, \qquad \bm A_t = 0 \ \text{on metal walls}
+\end{equation}
+\note{Input file \texttt{coil.inp}: loops, frequency, $I_0$ or target power. EM material map (dielectric window transparent, metal walls). Validate against Biot--Savart and the solenoid result.}
+\todo{Write.}
+
+\section{Stage 5: self-consistent frequency-domain solve}
+\label{sec:stage5}
+\begin{equation}
+  \nabla^2 \cA - i\omega\mu_0\csig\cA
+  = -\mu_0\left[\cJ_\mathrm{coil} + \left(\cJ_\mathrm{particles} - \csig\cE_\mathrm{prev}\right)\right]
+  \label{eq:stage5}
+\end{equation}
+\begin{equation}
+  \bm E(\bm x,t) = \operatorname{Re}\!\left[i\omega\cA(\bm x)\,e^{-i\omega t}\right]
+\end{equation}
+\note{Explain the split: the $\csig$ term conditions the solve; the bracket corrects for kinetic (non-local) currents. Under-relaxation, convergence criterion, complex SOR then multigrid. Control by $I_0$ or target power via $R_\mathrm{ant}$. Outputs: $\delta$, heating profile, $\Rp$, $\eta$. Risks: convergence, noise in $\csig$ at low density, cost.}
+\todo{Write.}
+
+\section{Stage 6: RF magnetic force and validation}
+\label{sec:stage6}
+\begin{equation}
+  \bm B_\mathrm{RF} = \curl \bm A
+\end{equation}
+\note{Added to the Boris push. Validation hierarchy: fixed-$\sigma$ cylinder vs analytic; Stage~2 vs Stage~5 at equal power; anomalous skin effect at low pressure; experiment.}
+\todo{Write.}
+
+\section{Stage 7: time-domain Darwin model (long term)}
+\label{sec:stage7}
+\note{Current split $\bm J_T$, $\nabla^2\bm A = -\mu_0\bm J_T$, $\bm E_T = -\partial_t\bm A$, implicit scheme; 4--7 extra solves per step. Give an explicit decision criterion for doing it~\cite{Nielson1976}.}
+\todo{Write.}

@@ -1,0 +1,135 @@
+\chapter{Physics of RF Inductively Coupled Plasmas}
+\label{ch:icp}
+%\note{4--5 pages. End each section by naming which model stage (\cref{ch:antenna}) captures that physics. Core references: \cite{Lieberman2005,Chabert2011,Hopwood1992,Godyak2002}.}
+
+\section{Low-temperature plasma fundamentals}
+\label{sec:ltp}
+%\note{Debye length, plasma frequency, sheaths and Bohm criterion, ambipolar diffusion.}
+
+\noindent We often call plasma the fourth state of matter. Like solids, liquids, and gases, a plasma has distinct particularities that distinguish it to the three other states of matter. A plasma is a quasineutral (fully or partially) ionized fluid. Unlike a gas, a plasma contains free positive and negative electrically charged particles, namely the ions and electrons. The motion of these charged particles follows the  Lorentz force and obeys to external and self-induced electric and magnetic forces:
+\begin{equation}
+    \label{eq:LorentzForce}
+    \sum\mathbf{F} = m\dv[2]{\mathbf{x}}{t} = m\dv{\mathbf{v}}{t} = q(\mathbf{E+v\times B}),
+\end{equation}
+where $m$ is the mass of the particle and $\mathbf{E/B}$ is the electric/magnetic field. This ability to rearrange under the action of electromagnetic fields gives the plasma its quasineutrality condition. When a charge excess is added to a plasma, free particles of the opposite charge are attracted around this newcomer and protect the rest of the plasma from the local electric charge imbalance. This phenomenon is called Debye shielding. The distance required to shield the potential of the charge exceedent is called the Debye length and is depends on the electron temperature $T_e$ and the electron density $n_e$:
+\begin{equation}
+    \lD = \sqrt{\frac{\varepsilon_0 k_B \Te}{\nel e^2}},
+\end{equation}
+where $\epsilon_0=8.854\times10^{-12}$F/m is the permittivity of free-space, $k_B = 1.38\times10^{-23}$m$^2$kg s$^{-2}$K$^{-1}$, and $e=1.602\times10^{-19}$C is the fundamental electric charge. Furthermore, unlike gases, plasmas express a collective behaviour due to the charged particles. Indeed, when an electric charged is moved or perturbed in one part of the plasma, this effect may be transmitted via electromagnetic interactions to another part of the plasma without any physical contacts (collisions) between the particles. This particularity leads to an inherent quantity in the plasma, the plasma frequency:
+\begin{equation}
+  \wpe = \sqrt{\frac{\nel e^2}{\varepsilon_0 m_e}}.
+  \label{eq:plasmaFrequency}
+\end{equation}
+The plasma frequency describes the typical oscillation of the electrons around heavy ions and is inversly proportional to the fastest response time in plasma.
+
+Electrons are much lighter than ions. Hence, looking at eq.~\ref{eq:LorentzForce}, we see that under the same forces, electrons will reach much higher velocities than ions by a factor of $m_i/m_e$. Due to this difference in their mass, electrons reach the wall faster than ions in ion sources. The surfaces charge up negatively and positive ions are needed to shield the walls from the rest of the plasma. The layers of ions near the walls are called plasma sheaths. They are zones without electrons where there is usually a drop in plasma potential and have a width of several debye lengths. This creates an electric field that accelerates the ions coming from the plasma bulk. Arriving in the sheath, ions have a minimum velocity described by the Bohm criterion:
+\begin{equation}
+    v_i \geqslant u_B \equiv \sqrt{\frac{k_BT_e}{m_i}},
+\end{equation}
+where $m_i$ is the mass of the ion.
+
+\section{Langmuir probe theory}
+The Bohm criterion may be used to estimate the ion current going to a negatively biased piece of metal in a plasma that repels most of the electrons. Throughout this section, all potentials are measured with respect to the grounded chamber walls: $\Phi_p$ denotes the potential of the bulk plasma, $\phi_s$ the potential at the sheath edge, and $V_B$ the bias voltage applied to the metal. To accelerate ions to the minimum velocity to enter the sheath, $u_0=\left(\frac{k_BT_e}{m_i}\right)^{1/2}$, the sheath edge has a potential
+\begin{equation}
+    \label{eq:potentialEdge}
+    \phi_s\approx \Phi_p-\frac{1}{2}k_BT_e/e.
+\end{equation}
+In the following, wherever the factor $k_B/e$ is omitted, $T_e$ is expressed in electronvolts, so that $k_BT_e/e \rightarrow T_e$ (in volts). The potential drop across a collisionless presheath, which accelerates the ions to the Bohm velocity, is then given by
+\begin{equation}
+    \frac{1}{2}m_iu_B^2=e(\Phi_p-\phi_s)\Rightarrow \Phi_p-\phi_s = T_e/2.
+    \label{eq:PhiTe_2}
+\end{equation}
+If the electrons are Maxwellian, the plasma density at the edge of the sheath is
+\begin{equation}
+    \label{eq:DensityEdge}
+    n_s = n_0e^{e(\phi_s-\Phi_p)/k_BT_e} = 0.61n_0.
+\end{equation}
+Assuming ions of charge $+e$ in the sheath have a velocity $u_B$, the ion current in a piece of metal of surface $A$ is 
+\begin{equation}
+    \label{eq:IonCurrentProbe}
+    I_{i_{sat}} \equiv n_seAu_B = 0.61n_0 eA\left(\frac{k_BT_e}{m_i}\right)^{1/2}.
+\end{equation}
+We call this quantity the ion saturation current. When the potential of the metal is increased, electrons (the most energetic) can contribute to the total current. The electron must have enough energy to overcome the potential barrier 
+\begin{equation}
+    \label{eq:ConservationEnergyElectrons}
+    \frac{1}{2}m_ev_x^2\geqslant e(\phi_s-V_B),
+\end{equation}
+where $V_B$ is the voltage of the metal with respect to ground. Using the electron flux ($\Gamma_e = \int_{v_{min}}^{\infty}v_xf_{x}\dd v_x$), assuming Maxwellian electrons, and combining eqs.~\eqref{eq:PhiTe_2}-\eqref{eq:ConservationEnergyElectrons}, the electron current is
+\begin{equation}
+    \label{eq:ElectronProbe}
+    I_e = \frac{1}{4}en_0\langle v_e\rangle A e^{(V_B-\Phi_p)/T_e},
+\end{equation}
+where $\langle v_e\rangle = \sqrt{\frac{8k_BT_e}{\pi m_e}}$ is the mean electron speed for a Maxwellian distribution. Eq.~\eqref{eq:ElectronProbe} is valid as long as $V_B<\Phi_p$. If we continue to increase the potential of the metal, the electron current is going to saturate to a value called the electron saturation current
+\begin{equation}
+    \label{eq:ElectronSaturationCurrent}
+    I_{e_{sat}}\equiv \frac{1}{4}en_0\langle v_e\rangle A.
+\end{equation}
+In this situation, all positive ions are repeled by the positive potential. We just described the operation of a Langmuir probe. A Langmuir  probe is a metal wire inserted in the plasma with a biased potential. This potential is varied from negative values to positive values and the total current $I=I_e-I_i$ is measured for every value of the potential to obtain the I-V curve \ref{fig:I-V example}.
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.65\linewidth]{Images/IV_plot.png}
+    \caption[Idealized I–V characteristic of a Langmuir probe]{Idealized Langmuir probe I–V characteristic showing the three operating zones.}
+    \label{fig:I-V example}
+\end{figure}
+The curve may be decomposed into three different zones. In section 1, the probe is too negative to attract any electrons, and the current is equal to the ion saturation current. In section 2, the voltage of the probe increases and the current increases exponentially according to eq.~\eqref{eq:ElectronProbe}. In section 3, the plasma potential is below the probe potential and the current is saturated. We notice that the magnitude of the ion saturation current is much smaller than the electron saturation current due to their mass ratio. The I-V curve is used to obtain some plasma parameters
+\subsection{Extracting plasma parameters from the I-V curve}
+\label{sec:IVanalysis}
+The plasma parameters can be extracted from the I-V curve. The floating potential $V_f$, where $I=0$, is found by equating eqs.~\eqref{eq:ElectronProbe} and~\eqref{eq:IonCurrentProbe}:
+\begin{equation}
+    \label{eq:FloatingPotential}
+    V_f = \Phi_p - \frac{T_e}{2}\left[1 + \ln\!\left(\frac{m_i}{2\pi m_e}\right)\right].
+\end{equation}
+In zone 2, after subtracting the ion saturation current, the logarithm of eq.~\eqref{eq:ElectronProbe} gives the electron temperature (in eV):
+\begin{equation}
+    \label{eq:TeFromSlope}
+    T_e = \left(\frac{\dd \ln I_e}{\dd V_B}\right)^{-1}.
+\end{equation}
+A straight line in $\ln I_e$ versus $V_B$ also confirms a Maxwellian distribution. The plasma potential is located at the knee of the curve, taken as the maximum of $\dd I/\dd V_B$ or the intersection of the linear fits to $\ln I_e$ in zones 2 and 3. Finally, the density follows from $I_{i_{sat}}$ using eq.~\eqref{eq:IonCurrentProbe}, or from $I_{e_{sat}}$ using eq.~\eqref{eq:ElectronSaturationCurrent}. The ion side is usually preferred, since drawing the large electron saturation current can perturb the plasma and magnetic fields strongly reduce electron collection.
+
+\section{Inductive power coupling}
+Inductively coupling plasma ion sources have been used for a long time and are well understood. They use an electric current varying with a radiofrequency () flowing through an antenna coil. According to Ampère-Maxwell law, a current flowing though a closed surface produces a magnetic field:
+\begin{equation}
+    \label{eq:Ampere_Maxwell}
+    \nabla\times\mathbf{B} = \mu_0\left(\mathbf{J}+\epsilon_0\pdv{\mathbf{E}}{t}\right)
+\end{equation}
+
+\label{sec:coupling}
+\note{Planar coil $\to$ azimuthal $E_\theta$ through the window. Transformer model: plasma as a one-turn secondary.}
+\begin{equation}
+  \eta = \frac{\Rp}{\Rp + R_\mathrm{coil}}
+  \label{eq:efficiency}
+\end{equation}
+
+\subsection{Skin depth and plasma conductivity}
+\begin{equation}
+  \sigma = \frac{\nel e^2}{m_e(\nu_m - i\omega)}, \qquad
+  \delta_\mathrm{coll\text{-}less} \simeq \frac{c}{\wpe}
+  \label{eq:skin}
+\end{equation}
+\todo{Write.}
+
+\section{Electron heating regimes}
+\label{sec:heating}
+\note{Collisional (ohmic) vs stochastic heating; anomalous skin effect and non-local conductivity~\cite{Kolobov1997}; ponderomotive and $\bm v\times\bm B_\mathrm{RF}$ effects.}
+\todo{Write.}
+\subsection{Argon as the working gas}
+\note{Easy ignition, well-known cross sections~\cite{Phelps1999}, no negative ions. Main processes: elastic, excitation, ionisation, charge exchange.}
+\todo{Write.}
+\section{The E--H mode transition}
+\note{Capacitive to inductive mode with increasing power; hysteresis.}
+\todo{Write.}
+
+\section{Magnetic configurations}
+\label{sec:magnetic}
+\note{No field, multicusp, Halbach array. Effect on transport, wall losses and heating location. A figure of the three field maps fits well here (\cref{fig:bconfigs}).}
+
+\begin{figure}[htbp]
+  \centering
+  \fbox{\parbox[c][4cm][c]{0.9\textwidth}{\centering Placeholder: $|\bm B|$ maps for (a) no field, (b) cusp, (c) Halbach}}
+  % \includegraphics[width=\textwidth]{bfield_configs}
+  \caption{Magnetic field configurations studied in this work.}
+  \label{fig:bconfigs}
+\end{figure}
+\todo{Write.}
+
+

@@ -1,0 +1,52 @@
+%% =====================================================================
+%%  PhD Candidacy Report -- Department of Physics & Astronomy, UVic
+%%  Overleaf: set Compiler = pdfLaTeX, Main document = main.tex
+%% =====================================================================
+\documentclass[11pt,a4paper,oneside]{report}
+% Use letterpaper instead of a4paper if your department prefers it.
+
+\input{preamble}
+
+%% ---------- Fill in your details here --------------------------------
+\newcommand{\reporttitle}{Self-Consistent Three-Dimensional Particle-in-Cell Modelling and Experimental Characterisation of a 13.56\,MHz Planar-Antenna Inductively Coupled Plasma Ion Source}
+\newcommand{\reportauthor}{Jasmin Deguire}
+\newcommand{\reportdegree}{Doctor of Philosophy in Physics}
+\newcommand{\reportsupervisor}{Dr.\ Tobias Junginger\\Dr.\ Morgan Dehnel}
+\newcommand{\reportcosupervisor}{Dr.\ Nicolas Savard\\Dr.\ Gwenael Fubiani}   % leave {} empty to hide
+\newcommand{\reportdate}{December 4th, 2026}
+%% ---------------------------------------------------------------------
+
+\begin{document}
+
+\input{frontmatter/titlepage}
+
+\pagenumbering{roman}
+\input{frontmatter/abstract}
+\tableofcontents
+\listoffigures
+\listoftables
+\input{frontmatter/abbreviations}
+
+\cleardoublepage
+\pagenumbering{arabic}
+
+\input{chapters/ch01_introduction}
+\input{chapters/ch02_icp_physics}
+\input{chapters/ch03_pic_methods}
+\input{chapters/ch04_motivation}
+\input{chapters/ch05_code_development}
+\input{chapters/ch06_antenna_model}
+\input{chapters/ch07_experiment}
+\input{chapters/ch08_validation}
+\input{chapters/ch09_timeline}
+
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{Bibliography}
+\bibliographystyle{unsrtnat}   % numbered in order of citation, like the example
+\bibliography{references}
+
+% \appendix
+% \input{chapters/appA_derivations}
+
+\end{document}

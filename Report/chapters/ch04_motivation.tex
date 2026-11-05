@@ -1,0 +1,31 @@
+\chapter{Motivation, Novelty and Research Questions}
+\label{ch:motivation}
+
+\note{2--3 pages. Committees read this chapter most closely; make every question testable.}
+
+\section{Gap in current models}
+\begin{itemize}
+  \item Most PIC models of ICP sources impose the power (Stage~1) or a fixed field shape (Stage~2).
+  \item They cannot predict coupling efficiency, skin-layer structure, or how heating changes with density, magnetic field and frequency.
+  \item The planar-antenna geometry is intrinsically 3D near the coil and window.
+\end{itemize}
+\todo{Expand into prose with citations.}
+
+\section{Research questions}
+\begin{enumerate}[label=\textbf{RQ\arabic*.}, leftmargin=*]
+  \item Can a 3D PIC model with a self-consistent frequency-domain inductive field reproduce measured on-axis $\nel$, $\Te$, $\Vp$ and \ac{EEDF} in argon within experimental uncertainty?
+  \item How does the magnetic configuration (none, cusp, Halbach) change the heating location, EEDF shape and wall losses?
+  \item Under what pressure and power conditions does heating become non-local, and how large is the error of a prescribed-field model there?
+  \item Can the model predict the plasma resistance $\Rp$ and coupling efficiency $\eta$ from the coil current alone?
+\end{enumerate}
+
+\section{Novelty}
+\begin{itemize}
+  \item A modular, object-oriented, MPI-parallel PIC code (\LePIC{}) with energy-conserving interpolation and Coulomb collisions.
+  \item A staged hierarchy of antenna models in a single code, allowing direct comparison at identical conditions.
+  \item A self-consistent 3D planar-antenna ICP PIC model driven by coil current.
+  \item A model-matched experimental dataset on the D-Pace/TRIUMF source using an RF-compensated probe.
+\end{itemize}
+
+\section{Significance}
+\todo{Predictive design tool for antenna, window and magnet layout; transferable to \ce{H-} once validated in argon.}

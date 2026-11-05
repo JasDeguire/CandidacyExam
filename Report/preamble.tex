@@ -1,0 +1,60 @@
+%% ---------------- Packages ----------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\IfFileExists{lmodern.sty}{\usepackage{lmodern}}{}
+\usepackage[english]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{microtype}
+\usepackage{setspace}
+\onehalfspacing                 % change to \doublespacing if required
+
+\usepackage{amsmath,amssymb,bm}
+\usepackage{physics}            % \grad, \curl, \dv, \abs ...
+\usepackage[separate-uncertainty=true,per-mode=symbol]{siunitx}
+\usepackage[version=4]{mhchem}  % \ce{Ar+}, \ce{H-}
+
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{float}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{subcaption}
+\usepackage{booktabs,tabularx,multirow,makecell}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage{pgfgantt}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt}
+
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[nottoc,notbib]{tocbibind}  % LoF/LoT in TOC; bibliography added in main.tex
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+\usepackage[printonlyused,withpage]{acronym}
+
+%% ---------------- Headings ----------------
+\usepackage{titlesec}
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries\raggedright}{\chaptertitlename\ \thechapter}{12pt}{\Huge}
+\titlespacing*{\chapter}{0pt}{20pt}{25pt}
+
+%% ---------------- Colours -----------------
+\definecolor{uvicblue}{RGB}{0,46,93}
+\definecolor{uvicgold}{RGB}{245,170,28}
+
+%% ---------------- Handy macros ------------
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
+\newcommand{\note}[1]{\textcolor{blue}{\textit{[#1]}}}   % writing guidance; delete before submitting
+\newcommand{\Te}{T_\mathrm{e}}
+\newcommand{\nel}{n_\mathrm{e}}   % (\ne is already "not equal")
+\newcommand{\Vp}{V_\mathrm{p}}
+\newcommand{\Vf}{V_\mathrm{f}}
+\newcommand{\Rp}{R_\mathrm{p}}
+\newcommand{\Pabs}{P_\mathrm{abs}}
+\newcommand{\wpe}{\omega_\mathrm{pe}}
+\newcommand{\lD}{\lambda_\mathrm{D}}
+\newcommand{\cA}{\tilde{\bm{A}}}
+\newcommand{\cJ}{\tilde{\bm{J}}}
+\newcommand{\cE}{\tilde{\bm{E}}}
+\newcommand{\csig}{\tilde{\sigma}}
+\newcommand{\LePIC}{\textsc{LePIC+}}

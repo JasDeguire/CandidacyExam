@@ -1,0 +1,64 @@
+\chapter{Code Development Completed: \LePIC{}}
+\label{ch:code}
+
+\note{4--5 pages. Your strongest evidence of progress: every claim needs a test or a figure.}
+
+\section{Architecture}
+\note{Modules: species, grid, field solver, mover, collisions, heating/antenna, diagnostics, I/O, restart. Include a class/module diagram (\cref{fig:architecture}). Input system with mode words and validation checks.}
+\begin{figure}[htbp]
+  \centering
+  \fbox{\parbox[c][5cm][c]{0.9\textwidth}{\centering Placeholder: module / class diagram of \LePIC{}}}
+  \caption{Software architecture of \LePIC{}.}
+  \label{fig:architecture}
+\end{figure}
+
+\section{Performance}
+\note{Timing per step before/after the rewrite, profiling breakdown, memory. Multi-rank MPI scaling not yet tested: say so and put it in the plan.}
+\begin{table}[htbp]
+  \centering
+  \caption{Performance comparison of the original code and \LePIC{}. \todo{fill}}
+  \label{tab:performance}
+  \begin{tabular}{lccc}
+    \toprule
+    Case & Original (\si{\second}/step) & \LePIC{} (\si{\second}/step) & Speed-up \\
+    \midrule
+    \todo{} & & & \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Energy-conserving field interpolation}
+\note{Why: suppresses grid heating when $\Delta x > \lD$. Show total-energy drift vs time compared with a momentum-conserving scheme~\cite{BirdsallLangdon1991}.}
+\todo{Write and add figure.}
+
+\section{Coulomb collisions}
+\note{Method used (e.g.\ Takizuka--Abe~\cite{TakizukaAbe1977} or Nanbu~\cite{Nanbu1997}). Verification: temperature relaxation against the analytic rate.}
+\todo{Write and add figure.}
+
+\section{Monte Carlo collisions in argon}
+\note{Cross-section set (Phelps / LXCat~\cite{Phelps1999}); null-collision method~\cite{Vahedi1995}.}
+\todo{Write.}
+
+\section{Verification test suite}
+\begin{table}[htbp]
+  \centering
+  \caption{Verification tests of \LePIC{}.}
+  \label{tab:verification}
+  \small
+  \begin{tabularx}{\textwidth}{l X X l}
+    \toprule
+    Test & Quantity checked & Analytic reference & Result \\
+    \midrule
+    Plasma oscillation & frequency & $\wpe$ & \todo{} \\
+    Landau damping & damping rate & linear theory & \\
+    Sheath / Bohm flux & ion flux at wall & $\nel u_B$ & \\
+    Ambipolar diffusion & decay time & $D_a$ & \\
+    Energy conservation & total energy drift & $\Delta W/W \to 0$ & \\
+    Coulomb relaxation & $T_\parallel, T_\perp$ vs time & Spitzer rate & \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Restart and reproducibility}
+\note{Restart correctness, including the \texttt{nstep\_RF} and \texttt{E0\_RF} fix.}
+\todo{Write.}
