@@ -87,12 +87,28 @@ In zone 2, after subtracting the ion saturation current, the logarithm of eq.~\e
 A straight line in $\ln I_e$ versus $V_B$ also confirms a Maxwellian distribution. The plasma potential is located at the knee of the curve, taken as the maximum of $\dd I/\dd V_B$ or the intersection of the linear fits to $\ln I_e$ in zones 2 and 3. Finally, the density follows from $I_{i_{sat}}$ using eq.~\eqref{eq:IonCurrentProbe}, or from $I_{e_{sat}}$ using eq.~\eqref{eq:ElectronSaturationCurrent}. The ion side is usually preferred, since drawing the large electron saturation current can perturb the plasma and magnetic fields strongly reduce electron collection.
 
 \section{Inductive power coupling}
-Inductively coupling plasma ion sources have been used for a long time and are well understood. They use an electric current varying with a radiofrequency () flowing through an antenna coil. According to Ampère-Maxwell law, a current flowing though a closed surface produces a magnetic field:
+Inductively coupling plasma ion sources have been used for a long time and are well understood. They use an electric current varying with a radiofrequency (\textasciitilde MHz) flowing through an antenna coil. According to Ampère-Maxwell law, a current flowing though a closed surface produces a perpendicular magnetic field:
 \begin{equation}
     \label{eq:Ampere_Maxwell}
-    \nabla\times\mathbf{B} = \mu_0\left(\mathbf{J}+\epsilon_0\pdv{\mathbf{E}}{t}\right)
+    \nabla\times\mathbf{B} = \mu_0\left(\mathbf{J}+\epsilon_0\pdv{\mathbf{E}}{t}\right),
 \end{equation}
-
+where $\mu_0=4\pi\times10^{-7}$N/A$^2$ is the permeability of the free-space and $\mathbf{J}$ is the current density in the wire. The induced varying magnetic field induces an electric field according to the Maxwell-Faraday law of induction
+\begin{equation}
+    \nabla\times\mathbf{E}=-\pdv{\mathbf{B}}{t}.
+\end{equation}
+The induced electric field is mostly in the same plane as the electric current is flowing. According to eq.~\eqref{eq:LorentzForce}, charged particles are accelerated in the direction parallel to an electric field. In the ion source, electrons are accelerrated by the electric field. When they have enough energy electrons colliding with neutral can ionize the gas, leading to the plasma ignition and creating the conditions for ion extraction. Fig.~\ref{fig:TypesICP} shows three different configurations of coil antenna for ion sources.
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.93\textwidth]{Images/TypesICP.png}
+    \caption[Schematic diagram of ICP types]{Schematic diagram of ICP types: (a) cylindrical, (b) planar (Lieberman and Lichtenberg, 2005), and (c) ferrite immersed types (Godyak, 2011) \cite{Lee2018}}
+    \label{fig:TypesICP}
+\end{figure} 
+They all work following this induction scheme. Fig.~\ref{fig:setupSource} shows the desing of the D-Pace ICP ion source. The planar antenna is situated at one end of the ion source. It is separated from the vacuum chamber by a dielectric window that transmits the induced fields. As a first approximation, the antenna is formed of three concentric loops. The current of the antenna is
+\begin{equation}
+    \label{eq:CurrentOscillations}
+    \mathbf{I}(t) = I_0\sin(\omega t)\mathbf{\hat{\theta}},
+\end{equation}
+where $I_0$ is the amplitude of the oscillation, $\omega=2\pi f_a$ and $f_a$ is the antenna frequency.
 \label{sec:coupling}
 \note{Planar coil $\to$ azimuthal $E_\theta$ through the window. Transformer model: plasma as a one-turn secondary.}
 \begin{equation}
@@ -131,5 +147,4 @@ Inductively coupling plasma ion sources have been used for a long time and are w
   \label{fig:bconfigs}
 \end{figure}
 \todo{Write.}
-
 

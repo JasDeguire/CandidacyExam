@@ -1,4 +1,4 @@
-\begin{thebibliography}{16}
+\begin{thebibliography}{17}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -19,6 +19,11 @@ J.~Lettry et~al.
 Anand George, Stephane Melanson, and Morgan Dehnel.
 \newblock Beam current deterioration in a 13.56 mhz rf negative ion source.
 \newblock \emph{Journal of Instrumentation}, 20\penalty0 (05):\penalty0 C05037, may 2025.
+
+\bibitem[Lee(2018)]{Lee2018}
+Hyo-Chang Lee.
+\newblock Review of inductively coupled plasmas: Nano-applications and bistable hysteresis physics.
+\newblock \emph{Applied Physics Reviews}, 5\penalty0 (1):\penalty0 011108, 03 2018.
 
 \bibitem[Kolobov and Economou(1997)]{Kolobov1997}
 V.~I. Kolobov and D.~J. Economou.

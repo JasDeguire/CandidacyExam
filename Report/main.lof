@@ -2,16 +2,17 @@
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \contentsline {figure}{\numberline {2.1}{\ignorespaces Idealized I–V characteristic of a Langmuir probe}}{5}{figure.caption.7}%
-\contentsline {figure}{\numberline {2.2}{\ignorespaces Magnetic field configurations studied in this work.}}{7}{figure.caption.8}%
+\contentsline {figure}{\numberline {2.2}{\ignorespaces Schematic diagram of ICP types}}{6}{figure.caption.8}%
+\contentsline {figure}{\numberline {2.3}{\ignorespaces Magnetic field configurations studied in this work.}}{7}{figure.caption.9}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {3.1}{\ignorespaces One time step of the PIC--MCC cycle.}}{8}{figure.caption.9}%
-\addvspace {10\p@ }
-\addvspace {10\p@ }
-\contentsline {figure}{\numberline {5.1}{\ignorespaces Software architecture of \textsc {LePIC+}{}.}}{12}{figure.caption.13}%
-\addvspace {10\p@ }
-\contentsline {figure}{\numberline {6.1}{\ignorespaces Stage~2 results on the small test box.}}{15}{figure.caption.17}%
-\addvspace {10\p@ }
-\contentsline {figure}{\numberline {7.1}{\ignorespaces Experimental setup}}{17}{figure.caption.18}%
+\contentsline {figure}{\numberline {3.1}{\ignorespaces One time step of the PIC--MCC cycle.}}{8}{figure.caption.10}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {9.1}{\ignorespaces Proposed project timeline by quarter. Red diamonds: programme milestones; green diamonds: planned publications.}}{20}{figure.caption.20}%
+\contentsline {figure}{\numberline {5.1}{\ignorespaces Software architecture of \textsc {LePIC+}{}.}}{12}{figure.caption.14}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {6.1}{\ignorespaces Stage~2 results on the small test box.}}{15}{figure.caption.18}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {7.1}{\ignorespaces Experimental setup}}{17}{figure.caption.19}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {9.1}{\ignorespaces Proposed project timeline by quarter. Red diamonds: programme milestones; green diamonds: planned publications.}}{20}{figure.caption.21}%

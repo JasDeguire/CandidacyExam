@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex main"] 1793855917.66649 "main.aux" "main.bbl" "main" 1793855976.21965 0
-  "./references.bib" 1793873194 7101 0abbd14595838a13cd4fad4da8823f05 ""
+["bibtex main"] 1793917993.40996 "main.aux" "main.bbl" "main" 1793917998.58135 0
+  "./references.bib" 1793900073.57717 7393 6bede85ffa23905651a385864a89a874 ""
   "/usr/share/texlive/texmf-dist/bibtex/bst/natbib/unsrtnat.bst" 1233624470 24550 a41a6405f4de768c43e871d9fbce2bc8 ""
-  "main.aux" 1793855975.69494 22853 dcce1e32aacc6b3426156da422ce3327 "pdflatex"
+  "main.aux" 1793917998.07298 23419 8ee9634976fe560da52ad47a54df5e7b "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1793855972.64758 "/home/jdeguire/Documents/CandidacyExam/Report/main.tex" "main.pdf" "main" 1793855976.22 0
+["pdflatex"] 1793917993.6342 "/home/jdeguire/Documents/CandidacyExam/Report/main.tex" "main.pdf" "main" 1793917998.58169 0
   "/etc/texmf/web2c/texmf.cnf" 1771293647.44838 475 c0e671620eb5563b2130f56340a5fde8 ""
   "/home/jdeguire/Documents/CandidacyExam/Report/main.tex" 1793873196 1854 f225de761abc47bf1fcdbce9666fc021 ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
@@ -282,26 +282,27 @@
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1771295011 3346662 6b6531227417f7cf2e322d448cda161f ""
   "Images/IV_plot.png" 1793873194 370867 6b8449feb264fa55ba4160ecab0f67de ""
   "Images/SourceDPace.png" 1793849068.71782 117018 bdde7de4a51d8c6e4a85443c594083fa ""
+  "Images/TypesICP.png" 1793901009.45913 154454 932d58025dc4719a6abd49f0708ab698 ""
   "Images/UVic_Rainbow.png" 1793873194 18970 fbb6aef6f254d9fbd92ae86d59c3c877 ""
   "chapters/ch01_introduction.tex" 1793873194 6786 f939e3687d6f908ef9150a18cc97304f ""
-  "chapters/ch02_icp_physics.tex" 1793855971.02767 10902 aa17f08337067ef7705c781c79aa2c2b ""
+  "chapters/ch02_icp_physics.tex" 1793917981.4051 12748 f08e3a2070f43ec7f31841943d715335 ""
   "chapters/ch03_pic_methods.tex" 1793873196 2610 795851406376aec6a384ad2cd4a8fe04 ""
   "chapters/ch04_motivation.tex" 1793873196 1890 772b68b04f54d085e40117f5f8bc07f1 ""
   "chapters/ch05_code_development.tex" 1793873196 2577 d2405836cd453e75c655c9167e1ca026 ""
   "chapters/ch06_antenna_model.tex" 1793873196 4707 09badf13749f16a0424e09de34edd570 ""
-  "chapters/ch07_experiment.tex" 1793849632.4919 2234 2336c50a01436ad0005cefacfdd115bc ""
+  "chapters/ch07_experiment.tex" 1793900169.20768 2240 d60eb49529416001745401119b90ebbf ""
   "chapters/ch08_validation.tex" 1793873196 1076 465c1e89ce0a2b39c530784e3eaa9661 ""
   "chapters/ch09_timeline.tex" 1793873196 3763 1bc920f1232f892658a0812dedb0c904 ""
   "frontmatter/abbreviations.tex" 1793873194 1002 21826333e8aacf28763b31624dd6945c ""
   "frontmatter/abstract.tex" 1793873194 494 d1c825c67e42f203b8428feff2ca8a3d ""
   "frontmatter/titlepage.tex" 1793873194 912 e2813560e1988d97585de6cadf0461e1 ""
-  "main.aux" 1793855975.69494 22853 dcce1e32aacc6b3426156da422ce3327 "pdflatex"
-  "main.bbl" 1793855917.8243 4152 22f045ba86e76561bfd949b01de5abe4 "bibtex main"
-  "main.lof" 1793855975.69894 1126 aa4f5b4b3bc00219a7ae451585fad6b4 "pdflatex"
-  "main.lot" 1793855975.69894 1153 4cdd0a0f551d4d556495aaa9cc2cd0cb "pdflatex"
-  "main.out" 1793855975.69794 12066 b1aa14a302dd773f5fe99891ddb2351f "pdflatex"
+  "main.aux" 1793917998.07298 23419 8ee9634976fe560da52ad47a54df5e7b "pdflatex"
+  "main.bbl" 1793917993.61098 4381 c6dd8d0592d7ef0df1884e6d9742fe15 "bibtex main"
+  "main.lof" 1793917998.0777 1237 b57756dd44851f68cb30b4168bfbee6c "pdflatex"
+  "main.lot" 1793917998.0777 1153 a60f801356de37d623b748df45e1fcdd "pdflatex"
+  "main.out" 1793917998.07698 12066 ac99b74f376ec7d4a5e8e1c69296edd1 "pdflatex"
   "main.tex" 1793873196 1854 f225de761abc47bf1fcdbce9666fc021 ""
-  "main.toc" 1793855975.69894 5341 1d3c8061c4547bb75f3cc24a2425ed0f "pdflatex"
+  "main.toc" 1793917998.0777 5341 d41d1b6cbd66f6dc8f104e4f36515223 "pdflatex"
   "preamble.tex" 1793873194 2170 73dac19cf594911d78362a4086942dcc ""
   (generated)
   "main.aux"

@@ -471,6 +471,11 @@ INPUT ./Images/IV_plot.png
 INPUT ./Images/IV_plot.png
 INPUT /usr/share/texmf/fonts/tfm/public/lm/ec-lmr10.tfm
 INPUT /usr/share/texmf/fonts/tfm/public/lm/ec-lmbx10.tfm
+INPUT ./Images/TypesICP.png
+INPUT ./Images/TypesICP.png
+INPUT ./Images/TypesICP.png
+INPUT ./Images/TypesICP.png
+INPUT ./Images/TypesICP.png
 INPUT /usr/share/texmf/fonts/tfm/public/lm/ec-lmr8.tfm
 INPUT /usr/share/texmf/fonts/tfm/public/lm/ec-lmr6.tfm
 INPUT ./chapters/ch03_pic_methods.tex
