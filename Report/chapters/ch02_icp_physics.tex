@@ -87,42 +87,99 @@ In zone 2, after subtracting the ion saturation current, the logarithm of eq.~\e
 A straight line in $\ln I_e$ versus $V_B$ also confirms a Maxwellian distribution. The plasma potential is located at the knee of the curve, taken as the maximum of $\dd I/\dd V_B$ or the intersection of the linear fits to $\ln I_e$ in zones 2 and 3. Finally, the density follows from $I_{i_{sat}}$ using eq.~\eqref{eq:IonCurrentProbe}, or from $I_{e_{sat}}$ using eq.~\eqref{eq:ElectronSaturationCurrent}. The ion side is usually preferred, since drawing the large electron saturation current can perturb the plasma and magnetic fields strongly reduce electron collection.
 
 \section{Inductive power coupling}
-Inductively coupling plasma ion sources have been used for a long time and are well understood. They use an electric current varying with a radiofrequency (\textasciitilde MHz) flowing through an antenna coil. According to Ampère-Maxwell law, a current flowing though a closed surface produces a perpendicular magnetic field:
+\label{sec:coupling}
+
+Inductively coupled plasma (ICP) ion sources have been used for a long time and are well understood. They use an electric current varying at radiofrequency (RF) frequencies (typically in the MHz range) flowing through an antenna coil. According to the Ampère-Maxwell law, a current flowing through a conductor produces a magnetic field around it:
 \begin{equation}
     \label{eq:Ampere_Maxwell}
-    \nabla\times\mathbf{B} = \mu_0\left(\mathbf{J}+\epsilon_0\pdv{\mathbf{E}}{t}\right),
+    \nabla\times\mathbf{B} =
+    \mu_0\left(\mathbf{J}+\epsilon_0
+    \pdv{\mathbf{E}}{t}\right),
 \end{equation}
-where $\mu_0=4\pi\times10^{-7}$N/A$^2$ is the permeability of the free-space and $\mathbf{J}$ is the current density in the wire. The induced varying magnetic field induces an electric field according to the Maxwell-Faraday law of induction
+where $\mu_0=4\pi\times10^{-7}$ N/A$^2$ is the permeability of free space, $\mathbf{J}$ is the current density and $\epsilon_0$ is the permittivity of free space. The time-varying magnetic field induces an electric field according to Faraday's law of induction:
 \begin{equation}
     \nabla\times\mathbf{E}=-\pdv{\mathbf{B}}{t}.
 \end{equation}
-The induced electric field is mostly in the same plane as the electric current is flowing. According to eq.~\eqref{eq:LorentzForce}, charged particles are accelerated in the direction parallel to an electric field. In the ion source, electrons are accelerrated by the electric field. When they have enough energy electrons colliding with neutral can ionize the gas, leading to the plasma ignition and creating the conditions for ion extraction. Fig.~\ref{fig:TypesICP} shows three different configurations of coil antenna for ion sources.
+
+The induced electric field is predominantly azimuthal in the case of a planar coil antenna. According to the Lorentz force law (Eq.~\eqref{eq:LorentzForce}), charged particles experience a force in the direction of the electric field. In the ion source, electrons are therefore accelerated by the induced electric field. If they acquire sufficient energy, collisions with neutral atoms or molecules can result in ionization. This process generates additional electrons and ions, eventually leading to plasma ignition and establishing the conditions required for ion extraction.
+
+Figure~\ref{fig:TypesICP} shows three different configurations of coil antennas used in inductively coupled plasma sources.
+
 \begin{figure}[h]
     \centering
     \includegraphics[width=0.93\textwidth]{Images/TypesICP.png}
-    \caption[Schematic diagram of ICP types]{Schematic diagram of ICP types: (a) cylindrical, (b) planar (Lieberman and Lichtenberg, 2005), and (c) ferrite immersed types (Godyak, 2011) \cite{Lee2018}}
+    \caption[Schematic diagram of ICP types]{Schematic diagram of ICP types: (a) cylindrical, (b) planar (Lieberman and Lichtenberg, 2005), and (c) ferrite-immersed types (Godyak, 2011) \cite{Lee2018}.}
     \label{fig:TypesICP}
-\end{figure} 
-They all work following this induction scheme. Fig.~\ref{fig:setupSource} shows the desing of the D-Pace ICP ion source. The planar antenna is situated at one end of the ion source. It is separated from the vacuum chamber by a dielectric window that transmits the induced fields. As a first approximation, the antenna is formed of three concentric loops. The current of the antenna is
+\end{figure}
+
+All three configurations operate according to the same electromagnetic induction principle. Figure~\ref{fig:setupSource} shows the design of the D-Pace ICP ion source. The planar antenna is situated at one end of the ion source and is separated from the vacuum chamber by a dielectric window. This window allows the electromagnetic fields to penetrate into the plasma chamber while electrically isolating the antenna from the plasma.
+
+As a first approximation, the antenna can be considered to consist of three concentric loops. The current flowing through the antenna is described by
 \begin{equation}
     \label{eq:CurrentOscillations}
     \mathbf{I}(t) = I_0\sin(\omega t)\mathbf{\hat{\theta}},
 \end{equation}
-where $I_0$ is the amplitude of the oscillation, $\omega=2\pi f_a$ and $f_a$ is the antenna frequency.
-\label{sec:coupling}
-\note{Planar coil $\to$ azimuthal $E_\theta$ through the window. Transformer model: plasma as a one-turn secondary.}
+where $I_0$ is the current amplitude, $\omega=2\pi f_a$ is the angular frequency, and $f_a$ is the antenna frequency.
+
+The time-varying current generates a time-varying magnetic field, which in turn induces an azimuthal electric field inside the plasma chamber. For an approximately axisymmetric configuration, Faraday's law can be expressed in cylindrical coordinates as
 \begin{equation}
-  \eta = \frac{\Rp}{\Rp + R_\mathrm{coil}}
-  \label{eq:efficiency}
+    \frac{1}{r}\pdv{(rE_\theta)}{r}
+    =-\pdv{B_z}{t},
 \end{equation}
+where $E_\theta$ is the azimuthal electric field and $B_z$ is the axial magnetic field. This electric field drives an azimuthal current in the plasma, resulting in power transfer from the antenna to the plasma.
+
+The coupling mechanism can be understood using a transformer analogy. The antenna acts as the primary winding, while the plasma behaves approximately as a single-turn secondary winding. The varying magnetic flux generated by the antenna induces an electromotive force in the plasma, driving currents that dissipate energy through collisions and other plasma heating mechanisms. In this equivalent circuit, the plasma can be represented by an effective resistance $R_p$, while the antenna has an electrical resistance $R_\mathrm{coil}$. A simplified expression for the fraction of the dissipated power associated with the plasma is therefore
+\begin{equation}
+    \eta = \frac{R_p}{R_p + R_\mathrm{coil}},
+    \label{eq:efficiency}
+\end{equation}
+where $\eta$ represents the fraction of the total resistive power dissipation occurring in the plasma. This expression is an idealized approximation: the actual coupling efficiency also depends on the mutual inductance, matching network, and other circuit losses.
 
 \subsection{Skin depth and plasma conductivity}
+
+The ability of an ICP source to transfer power to the plasma depends strongly on its electrical conductivity. In a plasma, the conductivity is determined by the response of free electrons to the applied oscillating electric field and by collisions between electrons and other particles.
+
+Considering a harmonic electric field with angular frequency $\omega$, the electron momentum equation can be written as
 \begin{equation}
-  \sigma = \frac{\nel e^2}{m_e(\nu_m - i\omega)}, \qquad
-  \delta_\mathrm{coll\text{-}less} \simeq \frac{c}{\wpe}
-  \label{eq:skin}
+    m_e\pdv{\mathbf{v}_e}{t}
+    =-e\mathbf{E}-m_e\nu_m\mathbf{v}_e,
 \end{equation}
-\todo{Write.}
+where $m_e$ is the electron mass, $e$ is the elementary charge, $\mathbf{v}_e$ is the electron drift velocity, and $\nu_m$ is the electron momentum-transfer collision frequency.
+
+Assuming a harmonic time dependence proportional to $e^{-i\omega t}$, the resulting electron conductivity is
+\begin{equation}
+    \label{eq:skin}
+    \sigma(\omega)=
+    \frac{n_e e^2}{m_e(\nu_m-i\omega)},
+\end{equation}
+where $n_e$ is the electron density. This expression describes the frequency-dependent complex conductivity of a collisional plasma. Its real component is associated with the dissipative response of the electrons, whereas its imaginary component describes the reactive response.
+
+The conductivity determines how deeply the electromagnetic field penetrates into the plasma. In particular, the skin effect describes the tendency of the induced current and electromagnetic fields to concentrate near the plasma boundary rather than being uniformly distributed throughout the plasma volume.
+
+The characteristic penetration distance of the electromagnetic field is known as the skin depth, $\delta$. In a collisional plasma, it depends on the conductivity, the RF frequency, and the electromagnetic properties of the medium. For a good conductor, where displacement currents can be neglected, the skin depth is approximately
+\begin{equation}
+    \delta =
+    \sqrt{\frac{2}{\mu_0\omega\sigma}},
+\end{equation}
+where $\sigma$ is the real conductivity. The electromagnetic field amplitude decreases approximately exponentially with distance into the plasma, following
+\begin{equation}
+    E(z)=E_0\exp\left(-\frac{z}{\delta}\right).
+\end{equation}
+
+In the collisionless limit, where electron-neutral collisions become negligible compared with the RF frequency, the penetration depth is instead related to the electron plasma frequency:
+\begin{equation}
+    \omega_{pe}=\sqrt{\frac{n_e e^2}{\epsilon_0m_e}},
+\end{equation}
+and is approximately given by
+\begin{equation}
+    \delta_{\mathrm{collisionless}}\simeq
+    \frac{c}{\omega_{pe}},
+\end{equation}
+where $c$ is the speed of light in vacuum. This approximation is applicable when the RF frequency is sufficiently below the electron plasma frequency and the plasma can be treated as an unmagnetized, uniform medium.
+
+Consequently, as the electron density increases, the electron plasma frequency increases and the electromagnetic field penetrates less deeply into the plasma. This can lead to a concentration of RF power deposition near the plasma boundary, with a corresponding reduction in the uniformity of the deposited power.
+
+The skin effect is therefore an important consideration in the design and operation of ICP ion sources. It influences the spatial distribution of electron heating, the plasma density profile, and ultimately the uniformity of the ion flux available for extraction.
 
 \section{Electron heating regimes}
 \label{sec:heating}

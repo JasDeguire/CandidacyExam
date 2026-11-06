@@ -476,8 +476,6 @@ INPUT ./Images/TypesICP.png
 INPUT ./Images/TypesICP.png
 INPUT ./Images/TypesICP.png
 INPUT ./Images/TypesICP.png
-INPUT /usr/share/texmf/fonts/tfm/public/lm/ec-lmr8.tfm
-INPUT /usr/share/texmf/fonts/tfm/public/lm/ec-lmr6.tfm
 INPUT ./chapters/ch03_pic_methods.tex
 INPUT ./chapters/ch03_pic_methods.tex
 INPUT ./chapters/ch03_pic_methods.tex
@@ -536,8 +534,10 @@ INPUT ./chapters/ch06_antenna_model.tex
 INPUT ./chapters/ch06_antenna_model.tex
 INPUT chapters/ch06_antenna_model.tex
 INPUT /usr/share/texmf/fonts/tfm/public/lm/ec-lmri8.tfm
+INPUT /usr/share/texmf/fonts/tfm/public/lm/ec-lmr8.tfm
 INPUT /usr/share/texmf/fonts/tfm/public/lm/ts1-lmr8.tfm
 INPUT /usr/share/texmf/fonts/tfm/public/lm/ec-lmri7.tfm
+INPUT /usr/share/texmf/fonts/tfm/public/lm/ec-lmr6.tfm
 INPUT /usr/share/texmf/fonts/tfm/public/lm/ts1-lmr6.tfm
 INPUT ./chapters/ch07_experiment.tex
 INPUT ./chapters/ch07_experiment.tex
