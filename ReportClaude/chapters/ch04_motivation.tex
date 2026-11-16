@@ -1,0 +1,38 @@
+\chapter{Motivation, Novelty and Research Questions}
+\label{ch:motivation}
+
+\section{Gap in current models}
+\label{sec:gap}
+
+Kinetic models of RF ion sources almost always treat the antenna as a given heat source. In 3D PIC--MCC models the RF power is represented either by an imposed volumetric heating of the electrons in the driver region (Stage~1 in the terminology of \cref{ch:antenna}) or by an inductive field of prescribed shape whose amplitude is scaled to a target power (Stage~2)~\cite{Fubiani2017}. Both treatments have the same limitation: the location and spatial structure of the heating are inputs, not results. Such a model therefore cannot predict the quantities that determine the design and operation of the source:
+\begin{itemize}
+  \item the plasma resistance $\Rp$ and the coupling efficiency $\eta$ (\cref{eq:efficiency}), which require the relation between coil current and absorbed power;
+  \item the skin-layer structure, which at low pressure is set by non-local electron kinetics (\cref{sec:heating}) and is not exponential in general~\cite{Kolobov1997,Godyak1997};
+  \item the change in heating with density, magnetic configuration and frequency. A static magnetic field changes the electron trajectories through the skin layer and hence the effective conductivity, which a prescribed field cannot represent.
+\end{itemize}
+Self-consistent inductive fields are standard in fluid and hybrid models~\cite{Kushner2009}, but these do not provide the EEDF from first principles. Moreover, the planar-antenna geometry of the D-Pace source is intrinsically three-dimensional near the coil and window: the coil has a finite number of turns with feed leads, the cusp or Halbach magnets break the axial symmetry, and the extraction region is off the heating zone. A 2D axisymmetric model cannot represent these features. The gap addressed by this work is therefore a 3D kinetic model in which the inductive field is driven by the coil current and responds to the plasma, validated against measurements in the same source.
+
+\section{Research questions}
+\label{sec:rq}
+\begin{enumerate}[label=\textbf{RQ\arabic*.}, leftmargin=*]
+  \item Can a 3D PIC model with a self-consistent frequency-domain inductive field reproduce measured on-axis $\nel$, $\Te$, $\Vp$ and \ac{EEDF} in argon within experimental uncertainty?
+  \item How does the magnetic configuration (none, cusp, Halbach) change the heating location, EEDF shape and wall losses?
+  \item Under what pressure and power conditions does heating become non-local, and how large is the error of a prescribed-field model there?
+  \item Can the model predict the plasma resistance $\Rp$ and coupling efficiency $\eta$ from the coil current alone?
+\end{enumerate}
+Each question has a measurable test. RQ1 compares on-axis profiles with probe data using the metrics of \cref{sec:metrics}. RQ2 compares simulated heating maps and EEDFs, and measured EEDFs, between magnet configurations at fixed power and pressure. RQ3 compares Stage~2 and Stage~5 at identical conditions, using the ratio $v_\mathrm{th}/(\omega\delta)$ and the deviation of the effective conductivity $\csig$ from the local cold-plasma value (\cref{eq:skin}) as indicators of non-locality. RQ4 compares $\Rp$ and $\eta$ computed from the model with values derived from the measured coil current and forward power.
+
+\section{Novelty}
+\label{sec:novelty}
+\begin{itemize}
+  \item A modular, object-oriented, MPI-parallel PIC code (\LePIC{}) with energy-conserving interpolation and Coulomb collisions.
+  \item A staged hierarchy of antenna models in a single code, allowing direct comparison at identical conditions.
+  \item A self-consistent 3D planar-antenna ICP PIC model driven by coil current.
+  \item A model-matched experimental dataset on the D-Pace/TRIUMF source using an RF-compensated probe.
+\end{itemize}
+The individual ingredients (frequency-domain field solvers, PIC--MCC, RF-compensated probes) are established. The novelty is their combination in a 3D kinetic model driven by the coil current, and the direct comparison of successive levels of antenna modelling against a dataset acquired specifically to test them.
+
+\section{Significance}
+\label{sec:significance}
+
+A model that predicts the plasma from the coil current, rather than from an assumed power deposition, becomes a design tool. It can be used to evaluate changes to the antenna geometry, the window thickness and radius, and the magnet layout before hardware is built, and to identify operating conditions that improve the coupling efficiency or the uniformity of the plasma at the extraction aperture. For D-Pace and TRIUMF this addresses practical questions such as the beam-current deterioration observed in the \SI{13.56}{\mega\hertz} negative-ion source~\cite{George_2025}. Validation is performed in argon because its cross sections are well known and its chemistry is simple, so model errors can be attributed to the field and transport treatment rather than to uncertain plasma chemistry. Once validated, the field model is independent of the gas and can be transferred to hydrogen and to \ce{H-} production, where the same RF drivers are used for accelerator and neutral-beam-injection sources~\cite{Kraus2012,Lettry2014}.

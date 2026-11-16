@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex main"] 1793992094.1157 "main.aux" "main.bbl" "main" 1793992096.48294 0
+["bibtex main"] 1793995104.42833 "main.aux" "main.bbl" "main" 1793995106.94874 0
   "./references.bib" 1793900073.57717 7393 6bede85ffa23905651a385864a89a874 ""
   "/usr/share/texlive/texmf-dist/bibtex/bst/natbib/unsrtnat.bst" 1233624470 24550 a41a6405f4de768c43e871d9fbce2bc8 ""
-  "main.aux" 1793992096.16799 23438 3445967838dbb0d47fa3285f81893ea3 "pdflatex"
+  "main.aux" 1793995106.6037 24234 c432e3c624813b09c6d2d3decffeb161 "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1793992094.22503 "/home/jdeguire/Documents/CandidacyExam/Report/main.tex" "main.pdf" "main" 1793992096.4831 0
+["pdflatex"] 1793995104.53238 "/home/jdeguire/Documents/CandidacyExam/Report/main.tex" "main.pdf" "main" 1793995106.9489 0
   "/etc/texmf/web2c/texmf.cnf" 1771293647.44838 475 c0e671620eb5563b2130f56340a5fde8 ""
   "/home/jdeguire/Documents/CandidacyExam/Report/main.tex" 1793873196 1854 f225de761abc47bf1fcdbce9666fc021 ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
@@ -285,7 +285,7 @@
   "Images/TypesICP.png" 1793901009.45913 154454 932d58025dc4719a6abd49f0708ab698 ""
   "Images/UVic_Rainbow.png" 1793873194 18970 fbb6aef6f254d9fbd92ae86d59c3c877 ""
   "chapters/ch01_introduction.tex" 1793873194 6786 f939e3687d6f908ef9150a18cc97304f ""
-  "chapters/ch02_icp_physics.tex" 1793992091.368 17703 d6e8876a8cdde37dd2934a0fbeb84c62 ""
+  "chapters/ch02_icp_physics.tex" 1793995099.50892 22248 63ca5cc380da610bc28b8b68e7d81aaa ""
   "chapters/ch03_pic_methods.tex" 1793873196 2610 795851406376aec6a384ad2cd4a8fe04 ""
   "chapters/ch04_motivation.tex" 1793873196 1890 772b68b04f54d085e40117f5f8bc07f1 ""
   "chapters/ch05_code_development.tex" 1793873196 2577 d2405836cd453e75c655c9167e1ca026 ""
@@ -296,13 +296,13 @@
   "frontmatter/abbreviations.tex" 1793873194 1002 21826333e8aacf28763b31624dd6945c ""
   "frontmatter/abstract.tex" 1793873194 494 d1c825c67e42f203b8428feff2ca8a3d ""
   "frontmatter/titlepage.tex" 1793873194 912 e2813560e1988d97585de6cadf0461e1 ""
-  "main.aux" 1793992096.16799 23438 3445967838dbb0d47fa3285f81893ea3 "pdflatex"
-  "main.bbl" 1793992094.22 4381 c6dd8d0592d7ef0df1884e6d9742fe15 "bibtex main"
-  "main.lof" 1793992096.17326 1238 5de3bb88b704822a41eefa0736795c16 "pdflatex"
-  "main.lot" 1793992096.17326 1154 7e32b1f5c729ded2cb79ce1651876cba "pdflatex"
-  "main.out" 1793992096.17199 12066 ac99b74f376ec7d4a5e8e1c69296edd1 "pdflatex"
+  "main.aux" 1793995106.6037 24234 c432e3c624813b09c6d2d3decffeb161 "pdflatex"
+  "main.bbl" 1793995104.52598 5373 88492113ece9be152c85207580a9682f "bibtex main"
+  "main.lof" 1793995106.60726 1106 3b2f8e3e7dcb86c5fc419637588b8a0f "pdflatex"
+  "main.lot" 1793995106.60726 1154 428a4362d3ce4b52ca4e19dfc5c72861 "pdflatex"
+  "main.out" 1793995106.60598 11699 0778d16030a72347868ed628542ed075 "pdflatex"
   "main.tex" 1793873196 1854 f225de761abc47bf1fcdbce9666fc021 ""
-  "main.toc" 1793992096.17326 5348 f47d5ed3ee65ae5242fdfb2020a0dc8f "pdflatex"
+  "main.toc" 1793995106.60726 5538 f6e78e1b41c84da1cacdf043cf487aea "pdflatex"
   "preamble.tex" 1793873194 2170 73dac19cf594911d78362a4086942dcc ""
   (generated)
   "main.aux"

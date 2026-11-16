@@ -1,0 +1,151 @@
+\chapter{Self-Consistent Antenna Model: Staged Development}
+\label{ch:antenna}
+
+The antenna model is developed as a hierarchy of stages (\cref{tab:stages}). Each stage adds one piece of physics and is validated against the previous one at identical conditions, so that the effect of each approximation can be quantified directly, which is the basis of RQ3. Stages~1 and~2 are implemented. Stage~3 is the next step. Stages~4--6 constitute the main development of the thesis, and Stage~7 is conditional on the outcome of Stage~6.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Hierarchy of antenna models in \LePIC{} (status as of \reportdate).}
+  \label{tab:stages}
+  \small
+  \begin{tabularx}{\textwidth}{c X X l X}
+    \toprule
+    Stage & Physics added & Input $\to$ output & Status & Validation \\
+    \midrule
+    1 & Volumetric heating & $\Pabs \to$ plasma & Done & Global power balance \\
+    2 & Prescribed inductive field, skin layer & $\Pabs \to E_0,\ \delta(\nel)$ & Done & Steady 25-period run \\
+    3 & Current deposit, harmonics, $\csig$ & diagnostic & Next & $\csig$ vs cold plasma \\
+    4 & Vacuum coil field & $I_0 \to \tilde A_\mathrm{vac}$ & Planned & Biot--Savart, solenoid \\
+    5 & Frequency-domain self-consistency & $I_0 \to \delta, \Rp, \eta$ & Planned & Analytic cylinder \\
+    6 & RF magnetic force & -- & Planned & Anomalous skin effect \\
+    7 & Time-domain Darwin & -- & Conditional & Only if needed \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Stage 1: volumetric power deposition}
+\label{sec:stage1}
+
+In Stage~1 the RF power is represented by a stochastic heating operator in a prescribed heating region below the window. At each time step, every electron inside the region is selected with probability $\nu_h\Delta t$ and its velocity is redrawn from an isotropic Maxwellian at temperature $T_h$. The heating temperature is adjusted so that the energy injected per unit time,
+\begin{equation}
+  P_\mathrm{inj} = \frac{1}{\Delta t}\sum_{\text{selected}} w\,\bigl(\varepsilon_\mathrm{new}-\varepsilon_\mathrm{old}\bigr),
+\end{equation}
+matches the target absorbed power $\Pabs$. This model is robust and inexpensive, and it is the standard approach in 3D PIC models of RF negative-ion sources~\cite{Fubiani2017}. It has no field, no RF phase, no skin layer and no preferred direction, however. The heating is isotropic and local by construction, and the EEDF in the heating region is forced towards a Maxwellian. Stage~1 is retained as a reference, verified by the global power balance (absorbed power equal to the sum of wall, ionisation and excitation losses in steady state), and as the baseline for the diagnosis of \cref{sec:escape}.
+
+\section{Stage 2: prescribed inductive field}
+\label{sec:stage2}
+
+Stage~2 replaces the heating operator with an azimuthal electric field of prescribed shape that is added to the electrostatic field in the particle push:
+\begin{equation}
+  E_\theta(r,x,t) = E_0\, f(r,x)\cos\omega t, \qquad f(r,x) = g(r)\,e^{-x/\delta},
+  \label{eq:stage2}
+\end{equation}
+where $x$ is the distance from the window, $r$ the distance from the source axis, and $g(r)$ a radial profile that vanishes on axis \todo{give the radial profile used}. In Cartesian coordinates the field is applied as $E_x$, $E_y$ components of the azimuthal vector. Two geometries are implemented: \emph{Planar}, for a flat spiral antenna on an end window, and \emph{Wrapped}, for a coil wound around a cylindrical driver, in which case $x$ is measured radially inwards from the side wall. The field is restricted to $r\le R_\mathrm{win}$, the window radius. Before this radial cutoff was introduced, the computed absorbed power ran away to \SI{e18}{\watt}. \todo{One sentence on the mechanism, and a before/after figure or numbers.}
+
+Two quantities are updated during the run:
+\begin{itemize}
+  \item The amplitude $E_0$ is rescaled once per RF period from the power absorbed by the particles during the previous period, $P_\mathrm{RF} = \langle \sum_p q_p w_p \bm v_p\cdot\bm E_\mathrm{RF}\rangle_T$. Since $P_\mathrm{RF}\propto E_0^2$ at fixed plasma, the update is $E_0 \leftarrow E_0\,(\Pabs/P_\mathrm{RF})^{1/2}$, with under-relaxation to avoid oscillations \todo{give the relaxation factor if any}. Rescaling once per period avoids biasing the phase average.
+  \item The skin depth is updated from the measured electron density below the window, $\delta = (m_e/\mu_0\nel e^2)^{1/2}$ in the collisionless limit or $\delta = (2/\mu_0\omega\sigma)^{1/2}$ with $\sigma$ from \cref{eq:skin}. Written in this form, $\delta$ does not depend on $\varepsilon_0$, so the skin depth is not distorted by permittivity scaling (\cref{sec:speedup}). \todo{State which expression is implemented.}
+\end{itemize}
+
+In contrast with Stage~1, the electrons are heated by a directed, phase-coherent field confined to a layer, and collisional and stochastic heating (\cref{sec:heating}) emerge from the particle motion. The field, however, does not respond to the plasma: its shape is fixed, and its amplitude is set by the target power, not by the coil current.
+
+\subsection{Preliminary results}
+\label{sec:stage2results}
+
+Stage~2 was tested on a small test box \todo{dimensions, gas, pressure, power, $k_{\varepsilon_0}$, weight}. Starting from \todo{initial condition}, the absorbed power and the field amplitude reached a steady state that was maintained over 25 RF periods (\cref{fig:stage2}, left). The time-averaged heating rate $\langle\bm J\cdot\bm E_\mathrm{RF}\rangle$ is localised in a layer of thickness comparable to $\delta$ below the window (\cref{fig:stage2}, right), as expected from \cref{eq:stage2}. \todo{Describe the $\nel$ and $\Te$ maps, and compare the Stage~1 and Stage~2 EEDF below the window and in the bulk: the Stage~2 EEDF is expected to show a depleted or enhanced tail relative to Stage~1.}
+
+\begin{figure}[htbp]
+  \centering
+  \fbox{\parbox[c][4cm][c]{0.45\textwidth}{\centering Placeholder: $\Pabs$ and $E_0$ vs RF period}}\hfill
+  \fbox{\parbox[c][4cm][c]{0.45\textwidth}{\centering Placeholder: heating-rate map}}
+  \caption{Stage~2 results on the small test box.}
+  \label{fig:stage2}
+\end{figure}
+
+\subsection{Open issue: non-ambipolar electron escape}
+\label{sec:escape}
+
+When Stage~2 was applied to a larger, source-like configuration (the \texttt{ITER\_RFant} case), the plasma did not reach an ambipolar steady state. After \SI{4}{\micro\second} the domain carried a net positive charge of $+15\,\%$ of the electron charge, and the electrons reaching the walls had a mean energy of \SI{123}{\electronvolt}. In a quasi-neutral discharge the wall sheaths adjust until the electron and ion loss rates are equal. A sheath of a few $\Te$ confines all but the tail of the EEDF, so wall electrons should have energies of a few $\Te$, not tens of $\Te$. The observed state therefore indicates that electrons are accelerated to energies far above the confining potential and lost faster than ions.
+
+Three mechanisms, which are not mutually exclusive, can explain this:
+\begin{enumerate}
+  \item \textbf{Permittivity scaling.} With $k_{\varepsilon_0}>1$, the relative charge imbalance needed to build the sheath potential grows as $k_{\varepsilon_0}(\lD/L)^2$ (\cref{sec:speedup}). A large scaling factor in a relatively small domain could make a sizeable net charge unavoidable, and the sheaths could occupy a significant fraction of the domain.
+  \item \textbf{Field structure near the walls.} A prescribed $E_\theta$ that does not vanish at the metal walls has a non-physical tangential component there. Electrons near the wall are then accelerated along the wall and scattered into it with energies set by the RF field rather than by the sheath.
+  \item \textbf{Amplitude feedback.} If electron losses lower the absorbed power, the rescaling of $E_0$ increases the field, which increases the losses further.
+\end{enumerate}
+The diagnosis proceeds in two steps. First, the same case is run with the Maxwellian heating of Stage~1 at the same $k_{\varepsilon_0}$. If the net charge persists, the cause is the scaling and the geometry, independently of the RF model; if not, it lies in the Stage~2 field. Second, the Stage~3 diagnostic of the effective conductivity is used to check whether the prescribed field is consistent with the current it drives near the walls. Resolving this issue is the first item of the plan (\cref{ch:timeline}), since every later stage inherits the same particle and boundary treatment.
+
+\section{Stage 3: current deposition and effective conductivity}
+\label{sec:stage3}
+
+Stage~3 adds no new force but provides the link between particles and fields that Stage~5 requires. During the run, the particle current is accumulated on the grid as a Fourier component at the RF frequency:
+\begin{equation}
+  \cJ_{ijk} = \frac{2}{N_T T}\sum_{\text{steps}} \sum_p q_p\, w_p\, \bm v_p\,\frac{S(\bm x_{ijk}-\bm x_p)}{\Delta V}\, e^{i\omega t}\,\Delta t,
+  \qquad \csig = \frac{\cJ\cdot\cE^{*}}{\abs{\cE}^2},
+  \label{eq:harmonic}
+\end{equation}
+where the time sum extends over $N_T$ RF periods of duration $T$, and $\cE$ is the complex amplitude of the applied field, with $\bm E(t)=\mathrm{Re}[\cE e^{-i\omega t}]$. With this convention $\cJ$ is the complex amplitude of $\bm J(t)=\mathrm{Re}[\cJ e^{-i\omega t}]$, consistent with \cref{eq:skin}. The second harmonic $\cJ_{2\omega}$ is accumulated in the same way with $e^{2i\omega t}$, and the time-averaged power density is $p = \frac{1}{2}\mathrm{Re}(\cJ\cdot\cE^{*})$.
+
+The quantity $\csig$ is a local effective conductivity projected on the field direction. In the collisional regime it should reproduce the cold-plasma value of \cref{eq:skin} with the local density and collision frequency, and this is the validation test of Stage~3. In the non-local regime it deviates from that value. Its real part can become negative in regions where electrons return energy to the field, a signature of the anomalous skin effect~\cite{Godyak1997}. In a static magnetic field the response is a tensor, and the projection above keeps only its component along $\cE$. The deviation $\csig/\sigma_\mathrm{cold}-1$ is therefore a direct, quantitative measure of non-locality for RQ3. The main numerical issue is statistical noise: $\cJ$ is a small coherent signal superposed on the thermal current, so $N_T$ and the number of particles per cell must be large enough, and $\csig$ is unreliable where $\abs{\cE}$ or $\nel$ is small. The accumulated sums are added to the checkpoint (\cref{sec:restart}).
+
+\section{Stage 4: vacuum coil field}
+\label{sec:stage4}
+
+Stage~4 replaces the prescribed field shape by the field of the actual coil. In the quasi-static limit justified in \cref{sec:esvsem}, and in the Coulomb gauge $\nabla\cdot\bm A=0$, the vector potential of the coil current satisfies
+\begin{equation}
+  \nabla^2 \bm A = -\mu_0 \bm J_\mathrm{coil}, \qquad \bm A_t = 0 \ \text{on metal walls},
+  \label{eq:stage4}
+\end{equation}
+and the inductive field is $\bm E = -\partial_t\bm A$. The condition on the tangential component $\bm A_t$ ensures that the tangential electric field vanishes on conductors. The domain is extended beyond the plasma chamber to include the antenna and its housing. An electromagnetic material map distinguishes the metal walls from the dielectric window, which is transparent to the inductive field.
+
+The coil is specified in a separate input file, \texttt{coil.inp}, as a set of current loops (radius, axial position, number of turns), the frequency, and either the current amplitude $I_0$ or a target power. The solution is validated against the Biot--Savart field of a single loop, computed from the analytic expression in terms of elliptic integrals, and against the uniform axial field $B=\mu_0 n I$ inside a long solenoid. At this stage the plasma does not modify the field; Stage~4 gives the vacuum field $\tilde{\bm A}_\mathrm{vac}$ that initialises Stage~5.
+
+\section{Stage 5: self-consistent frequency-domain solve}
+\label{sec:stage5}
+
+In Stage~5 the field responds to the plasma current. Writing all RF quantities as $X(t)=\mathrm{Re}[\tilde X e^{-i\omega t}]$, the inductive field is $\cE = i\omega\cA$ and Ampère's law in the quasi-static limit becomes $\nabla^2\cA = -\mu_0(\cJ_\mathrm{coil}+\cJ_\mathrm{particles})$. The particle current is split into a local part, $\csig\cE = i\omega\csig\cA$, which is treated implicitly, and a remainder, which is treated explicitly:
+\begin{equation}
+  \nabla^2 \cA + i\omega\mu_0\csig\cA
+  = -\mu_0\left[\cJ_\mathrm{coil} + \left(\cJ_\mathrm{particles} - \csig\cE_\mathrm{prev}\right)\right],
+  \label{eq:stage5}
+\end{equation}
+\begin{equation}
+  \bm E(\bm x,t) = \operatorname{Re}\!\left[i\omega\cA(\bm x)\,e^{-i\omega t}\right].
+  \label{eq:stage5E}
+\end{equation}
+The $\csig$ term on the left-hand side makes the operator a complex Helmholtz operator whose solutions decay over the skin depth. It conditions the solve, so that the iteration does not have to discover the screening of the field from the explicit right-hand side alone. The bracket on the right-hand side corrects for the part of the kinetic current that is not captured by the local conductivity: it vanishes when the response is local and carries the non-local contribution otherwise. At convergence, $\cE_\mathrm{prev}=\cE$, the conductivity terms cancel, and \cref{eq:stage5} reduces to the exact equation with the full particle current. For a uniform $\csig$ the left-hand side gives solutions $\propto e^{(i-1)z/\delta}$ with $\delta = (2/\mu_0\omega\,\mathrm{Re}\,\csig)^{1/2}$ in the collisional limit, recovering the skin depth of \cref{sec:coupling}.
+
+The iteration is as follows. The PIC simulation runs for $N_T$ RF periods with the current field; $\cJ$ and $\csig$ are accumulated (Stage~3); \cref{eq:stage5} is solved for a new $\cA$; and the field is under-relaxed, $\cA\leftarrow(1-\alpha)\cA_\mathrm{prev}+\alpha\cA_\mathrm{new}$. Because the density evolves on a time scale of many RF periods, the field and the plasma converge together during the transient. Convergence is declared when the relative change of $\cA$ and of $\Pabs$ between iterations falls below a tolerance comparable to the statistical noise of $\cJ$. The complex linear system is solved first with complex \ac{SOR}, which reuses the structure of the existing Poisson solver, and later with multigrid if the cost requires it.
+
+The source is controlled either by the coil current $I_0$, as in the experiment, or by a target power. In the latter case $I_0$ is rescaled using $\Pabs\propto I_0^2$ at fixed plasma. The outputs are the quantities that the prescribed models cannot provide:
+\begin{equation}
+  \Pabs = \frac{1}{2}\int \mathrm{Re}\bigl(\cJ_\mathrm{particles}\cdot\cE^{*}\bigr)\,\dd V, \qquad
+  \Rp = \frac{2\Pabs}{I_0^2}, \qquad
+  \eta = \frac{\Rp}{\Rp+R_\mathrm{ant}},
+\end{equation}
+together with the skin depth and the spatial heating profile. The antenna resistance $R_\mathrm{ant}$ is taken from measurement without plasma. The imaginary part of the same integral gives the change in coil inductance due to the plasma.
+
+The main risks are (i) failure of the iteration to converge when $\csig$ is noisy at low density or when the response is strongly non-local, mitigated by stronger under-relaxation and by time-averaging $\csig$ over several iterations; (ii) noise in $\csig$ in low-density regions, mitigated by smoothing and by replacing $\csig$ with the cold-plasma value where the statistics are insufficient (which only affects the conditioning, not the converged solution); and (iii) cost, since each iteration requires $N_T$ RF periods of PIC simulation. The solve is validated against the analytic field of a uniform-conductivity plasma cylinder with a fixed $\csig$ before the particles are coupled.
+
+\section{Stage 6: RF magnetic force and validation}
+\label{sec:stage6}
+
+The RF magnetic field follows from the converged vector potential,
+\begin{equation}
+  \bm B_\mathrm{RF} = \curl \bm A = \mathrm{Re}\bigl[\curl\cA\,e^{-i\omega t}\bigr],
+\end{equation}
+and is added to the static magnet field in the Boris push. Its importance relative to the electric force is $v B_\mathrm{RF}/E_\mathrm{RF}\sim v/(\omega\delta)$, the same parameter that controls non-local heating. The magnetic force is therefore negligible in the collisional regime but not at low pressure, where it modifies the electron trajectories through the skin layer and drives the ponderomotive and $2\omega$ effects of \cref{sec:heating}. The $2\omega$ current accumulated by the Stage~3 diagnostic measures the importance of these effects.
+
+Stage~6 completes the self-consistent model. It is validated in the following order: (i) the fixed-$\sigma$ cylinder against the analytic solution; (ii) Stage~2 against Stage~5 at equal absorbed power, which isolates the effect of self-consistency and answers RQ3; (iii) the low-pressure regime, where the field profile should show the non-monotonic structure and negative power absorption of the anomalous skin effect~\cite{Kolobov1997,Godyak1997}; and (iv) the experiment (\cref{ch:validation}).
+
+\section{Stage 7: time-domain Darwin model (long term)}
+\label{sec:stage7}
+
+Stages~5 and~6 assume that the RF response is time-harmonic. Effects that are not, such as ignition, pulsed operation, the E--H transition, or strong harmonic generation, require a time-domain treatment. The Darwin model removes light waves while keeping the inductive field~\cite{Nielson1976}. The current is split into longitudinal and transverse (solenoidal) parts, $\bm J = \bm J_L + \bm J_T$. The longitudinal field still comes from Poisson's equation, and the transverse field from
+\begin{equation}
+  \nabla^2\bm A = -\mu_0\bm J_T, \qquad \bm E_T = -\partial_t\bm A .
+\end{equation}
+Since $\bm E_T$ depends on $\partial_t\bm J_T$, which in turn depends on $\bm E_T$ through the particle motion, the scheme is implicit and requires the solution of an additional elliptic system for $\bm E_T$ at every time step. The cost is four to seven additional field solves per step, compared with one Poisson solve in the electrostatic code.
+
+Stage~7 will be implemented only if the frequency-domain model proves insufficient by one of the following criteria: (i) the second-harmonic current $\abs{\cJ_{2\omega}}$ exceeds about \SI{10}{\percent} of $\abs{\cJ}$ in the skin layer, so that the single-frequency assumption fails; (ii) the Stage~5 iteration fails to converge because of strong non-linearity after the mitigations of \cref{sec:stage5}; or (iii) a disagreement with the experiment remains that can be attributed to non-harmonic effects after the other causes of \cref{sec:disagreement} have been excluded. Otherwise the effort is better spent on the experimental comparison.

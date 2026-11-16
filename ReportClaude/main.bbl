@@ -1,0 +1,183 @@
+\begin{thebibliography}{28}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Kraus et~al.(2012)Kraus, Fantz, Franzen, Fr{\"o}schle, Heinemann,
+  Riedl, and Wagner]{Kraus2012}
+W.~Kraus, U.~Fantz, P.~Franzen, M.~Fr{\"o}schle, B.~Heinemann, R.~Riedl, and
+  D.~Wagner.
+\newblock The development of the radio frequency driven negative ion source for
+  neutral beam injectors.
+\newblock \emph{Review of Scientific Instruments}, 83\penalty0 (2):\penalty0
+  02B104, 2012.
+
+\bibitem[Lettry et~al.(2014)]{Lettry2014}
+J.~Lettry et~al.
+\newblock Status and operation of the {Linac4} ion source prototypes.
+\newblock \emph{Review of Scientific Instruments}, 85\penalty0 (2):\penalty0
+  02B122, 2014.
+
+\bibitem[George et~al.(2025)George, Melanson, and Dehnel]{George_2025}
+Anand George, Stephane Melanson, and Morgan Dehnel.
+\newblock Beam current deterioration in a 13.56 mhz rf negative ion source.
+\newblock \emph{Journal of Instrumentation}, 20\penalty0 (05):\penalty0 C05037,
+  may 2025.
+
+\bibitem[Lee(2018)]{Lee2018}
+Hyo-Chang Lee.
+\newblock Review of inductively coupled plasmas: Nano-applications and bistable
+  hysteresis physics.
+\newblock \emph{Applied Physics Reviews}, 5\penalty0 (1):\penalty0 011108, 03
+  2018.
+
+\bibitem[Lieberman and Lichtenberg(2005)]{Lieberman2005}
+M.~A. Lieberman and A.~J. Lichtenberg.
+\newblock \emph{Principles of Plasma Discharges and Materials Processing}.
+\newblock Wiley-Interscience, Hoboken, NJ, 2nd edition, 2005.
+
+\bibitem[Chabert and Braithwaite(2011)]{Chabert2011}
+P.~Chabert and N.~Braithwaite.
+\newblock \emph{Physics of Radio-Frequency Plasmas}.
+\newblock Cambridge University Press, Cambridge, 2011.
+
+\bibitem[Kolobov and Economou(1997)]{Kolobov1997}
+V.~I. Kolobov and D.~J. Economou.
+\newblock The anomalous skin effect in gas discharge plasmas.
+\newblock \emph{Plasma Sources Science and Technology}, 6\penalty0
+  (2):\penalty0 R1--R17, 1997.
+
+\bibitem[Godyak et~al.(2002)Godyak, Piejak, and Alexandrovich]{Godyak2002}
+V.~A. Godyak, R.~B. Piejak, and B.~M. Alexandrovich.
+\newblock Electron energy distribution function measurements and plasma
+  parameters in inductively coupled argon plasma.
+\newblock \emph{Plasma Sources Science and Technology}, 11\penalty0
+  (4):\penalty0 525--543, 2002.
+
+\bibitem[Hopwood(1992)]{Hopwood1992}
+J.~Hopwood.
+\newblock Review of inductively coupled plasmas for plasma processing.
+\newblock \emph{Plasma Sources Science and Technology}, 1\penalty0
+  (2):\penalty0 109--116, 1992.
+
+\bibitem[Birdsall and Langdon(1991)]{BirdsallLangdon1991}
+C.~K. Birdsall and A.~B. Langdon.
+\newblock \emph{Plasma Physics via Computer Simulation}.
+\newblock IOP Publishing, Bristol, 1991.
+
+\bibitem[Hockney and Eastwood(1988)]{HockneyEastwood1988}
+R.~W. Hockney and J.~W. Eastwood.
+\newblock \emph{Computer Simulation Using Particles}.
+\newblock Taylor \& Francis, New York, 1988.
+
+\bibitem[Verboncoeur(2005)]{Verboncoeur2005}
+J.~P. Verboncoeur.
+\newblock Particle simulation of plasmas: review and advances.
+\newblock \emph{Plasma Physics and Controlled Fusion}, 47\penalty0
+  (5A):\penalty0 A231--A260, 2005.
+
+\bibitem[Boris(1970)]{Boris1970}
+J.~P. Boris.
+\newblock Relativistic plasma simulation -- optimization of a hybrid code.
+\newblock In \emph{Proceedings of the Fourth Conference on Numerical Simulation
+  of Plasmas}, pages 3--67, Washington, DC, 1970. Naval Research Laboratory.
+
+\bibitem[Vahedi and Surendra(1995)]{Vahedi1995}
+V.~Vahedi and M.~Surendra.
+\newblock A {Monte Carlo} collision model for the particle-in-cell method:
+  applications to argon and oxygen discharges.
+\newblock \emph{Computer Physics Communications}, 87\penalty0 (1--2):\penalty0
+  179--198, 1995.
+
+\bibitem[Lewis(1970)]{Lewis1970}
+H.~R. Lewis.
+\newblock Energy-conserving numerical approximations for particle simulations
+  of plasmas.
+\newblock \emph{Journal of Computational Physics}, 6\penalty0 (1):\penalty0
+  136--141, 1970.
+
+\bibitem[Kushner(2009)]{Kushner2009}
+M.~J. Kushner.
+\newblock Hybrid modelling of low temperature plasmas for fundamental
+  investigations and equipment design.
+\newblock \emph{Journal of Physics D: Applied Physics}, 42\penalty0
+  (19):\penalty0 194013, 2009.
+
+\bibitem[Vahedi et~al.(1995)Vahedi, Lieberman, DiPeso, Rognlien, and
+  Hewett]{VahediICP1995}
+V.~Vahedi, M.~A. Lieberman, G.~DiPeso, T.~D. Rognlien, and D.~Hewett.
+\newblock Analytic model of power deposition in inductively coupled plasma
+  sources.
+\newblock \emph{Journal of Applied Physics}, 78\penalty0 (3):\penalty0
+  1446--1458, 1995.
+
+\bibitem[Nielson and Lewis(1976)]{Nielson1976}
+C.~W. Nielson and H.~R. Lewis.
+\newblock Particle-code models in the nonradiative limit.
+\newblock In \emph{Methods in Computational Physics}, volume~16, pages
+  367--388. Academic Press, 1976.
+
+\bibitem[Fubiani et~al.(2017)Fubiani, Garrigues, Hagelaar, Kohen, and
+  Boeuf]{Fubiani2017}
+G.~Fubiani, L.~Garrigues, G.~Hagelaar, N.~Kohen, and J.~P. Boeuf.
+\newblock Modeling of plasma transport and negative ion extraction in a
+  magnetized radio-frequency plasma source.
+\newblock \emph{New Journal of Physics}, 19\penalty0 (1):\penalty0 015002,
+  2017.
+
+\bibitem[Turner et~al.(2013)]{Turner2013}
+M.~M. Turner et~al.
+\newblock Simulation benchmarks for low-pressure plasmas: capacitive
+  discharges.
+\newblock \emph{Physics of Plasmas}, 20\penalty0 (1):\penalty0 013507, 2013.
+
+\bibitem[Turner(1993)]{Turner1993}
+M.~M. Turner.
+\newblock Collisionless electron heating in an inductively coupled discharge.
+\newblock \emph{Physical Review Letters}, 71\penalty0 (12):\penalty0
+  1844--1847, 1993.
+
+\bibitem[Godyak and Kolobov(1997)]{Godyak1997}
+V.~A. Godyak and V.~I. Kolobov.
+\newblock Negative power absorption in inductively coupled plasma.
+\newblock \emph{Physical Review Letters}, 79\penalty0 (23):\penalty0
+  4589--4592, 1997.
+
+\bibitem[Takizuka and Abe(1977)]{TakizukaAbe1977}
+T.~Takizuka and H.~Abe.
+\newblock A binary collision model for plasma simulation with a particle code.
+\newblock \emph{Journal of Computational Physics}, 25\penalty0 (3):\penalty0
+  205--219, 1977.
+
+\bibitem[Nanbu(1997)]{Nanbu1997}
+K.~Nanbu.
+\newblock Theory of cumulative small-angle collisions in plasmas.
+\newblock \emph{Physical Review E}, 55\penalty0 (4):\penalty0 4642--4652, 1997.
+
+\bibitem[Phelps(1999)]{Phelps1999}
+A.~V. Phelps.
+\newblock Phelps database.
+\newblock \url{https://www.lxcat.net}, 1999.
+\newblock Accessed 2026.
+
+\bibitem[Godyak(1990)]{Godyak1990}
+V.~A. Godyak.
+\newblock Measuring {EEDF} in gas discharge plasmas.
+\newblock In O.~Auciello et~al., editors, \emph{Plasma-Surface Interactions and
+  Processing of Materials}, volume 176 of \emph{NATO ASI Series E}, pages
+  95--134. Kluwer, 1990.
+
+\bibitem[Sudit and Chen(1994)]{Sudit1994}
+I.~D. Sudit and F.~F. Chen.
+\newblock {RF} compensated probes for high-density discharges.
+\newblock \emph{Plasma Sources Science and Technology}, 3\penalty0
+  (2):\penalty0 162--168, 1994.
+
+\bibitem[Druyvesteyn(1930)]{Druyvesteyn1930}
+M.~J. Druyvesteyn.
+\newblock Der {Niedervoltbogen}.
+\newblock \emph{Zeitschrift f{\"u}r Physik}, 64:\penalty0 781--798, 1930.
+
+\end{thebibliography}

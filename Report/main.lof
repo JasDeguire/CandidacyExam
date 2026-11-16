@@ -3,16 +3,15 @@
 \addvspace {10\p@ }
 \contentsline {figure}{\numberline {2.1}{\ignorespaces Idealized I–V characteristic of a Langmuir probe}}{5}{figure.caption.7}%
 \contentsline {figure}{\numberline {2.2}{\ignorespaces Schematic diagram of ICP types}}{6}{figure.caption.8}%
-\contentsline {figure}{\numberline {2.3}{\ignorespaces Magnetic field configurations studied in this work.}}{9}{figure.caption.9}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {3.1}{\ignorespaces One time step of the PIC--MCC cycle.}}{10}{figure.caption.10}%
-\addvspace {10\p@ }
-\addvspace {10\p@ }
-\contentsline {figure}{\numberline {5.1}{\ignorespaces Software architecture of \textsc {LePIC+}{}.}}{14}{figure.caption.14}%
-\addvspace {10\p@ }
-\contentsline {figure}{\numberline {6.1}{\ignorespaces Stage~2 results on the small test box.}}{17}{figure.caption.18}%
-\addvspace {10\p@ }
-\contentsline {figure}{\numberline {7.1}{\ignorespaces Experimental setup}}{19}{figure.caption.19}%
+\contentsline {figure}{\numberline {3.1}{\ignorespaces One time step of the PIC--MCC cycle.}}{11}{figure.caption.9}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {9.1}{\ignorespaces Proposed project timeline by quarter. Red diamonds: programme milestones; green diamonds: planned publications.}}{22}{figure.caption.21}%
+\contentsline {figure}{\numberline {5.1}{\ignorespaces Software architecture of \textsc {LePIC+}{}.}}{15}{figure.caption.13}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {6.1}{\ignorespaces Stage~2 results on the small test box.}}{18}{figure.caption.17}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {7.1}{\ignorespaces Experimental setup}}{20}{figure.caption.18}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {9.1}{\ignorespaces Proposed project timeline by quarter. Red diamonds: programme milestones; green diamonds: planned publications.}}{23}{figure.caption.20}%

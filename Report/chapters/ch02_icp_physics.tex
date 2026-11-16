@@ -166,11 +166,7 @@ where $\sigma$ is the real conductivity. The electromagnetic field amplitude dec
     E(z)=E_0\exp\left(-\frac{z}{\delta}\right).
 \end{equation}
 
-In the collisionless limit, where electron-neutral collisions become negligible compared with the RF frequency, the penetration depth is instead related to the electron plasma frequency:
-\begin{equation}
-    \omega_{pe}=\sqrt{\frac{n_e e^2}{\epsilon_0m_e}},
-\end{equation}
-and is approximately given by
+In the collisionless limit, where electron-neutral collisions become negligible compared with the RF frequency, the penetration depth is instead related to the electron plasma frequency and is approximately given by
 \begin{equation}
     \delta_{\mathrm{collisionless}}\simeq
     \frac{c}{\omega_{pe}},
@@ -180,28 +176,43 @@ where $c$ is the speed of light in vacuum. This approximation is applicable when
 Consequently, as the electron density increases, the electron plasma frequency increases and the electromagnetic field penetrates less deeply into the plasma. This can lead to a concentration of RF power deposition near the plasma boundary, with a corresponding reduction in the uniformity of the deposited power.
 
 The skin effect is therefore an important consideration in the design and operation of ICP ion sources. It influences the spatial distribution of electron heating, the plasma density profile, and ultimately the uniformity of the ion flux available for extraction.
-
 \section{Electron heating regimes}
 \label{sec:heating}
-\note{Collisional (ohmic) vs stochastic heating; anomalous skin effect and non-local conductivity~\cite{Kolobov1997}; ponderomotive and $\bm v\times\bm B_\mathrm{RF}$ effects.}
-\todo{Write.}
-\subsection{Argon as the working gas}
-\note{Easy ignition, well-known cross sections~\cite{Phelps1999}, no negative ions. Main processes: elastic, excitation, ionisation, charge exchange.}
-\todo{Write.}
+ 
+The induced field $E_\theta$ is confined to the skin layer below the window, and the electrons must convert it into thermal energy. A free electron in a uniform oscillating field only oscillates, a quarter period out of phase with the field, and gains no net energy over an RF cycle. Heating requires a process that breaks this phase coherence. Two such processes are distinguished by comparing the electron collision frequency $\nu_m$ with $\omega$, and the electron mean free path $\lambda_m$ and excursion $v_\mathrm{th}/\omega$ with the skin depth $\delta$~\cite{Lieberman2005,Chabert2011}.
+ 
+\paragraph{Collisional (ohmic) heating.} When $\lambda_m \ll \delta$, collisions randomise the electron phase within the skin layer. The response is local, $\mathbf{J}(\mathbf{r}) = \sigma\,\mathbf{E}(\mathbf{r})$, and the time-averaged absorbed power density follows from the real part of \cref{eq:skin}:
+\begin{equation}
+  \label{eq:ohmic}
+  p_\mathrm{ohm} = \frac{1}{2}\,\mathrm{Re}(\sigma)\,\abs{E_\theta}^2
+  = \frac{\nel e^2}{2m_e}\,\frac{\nu_m}{\nu_m^2+\omega^2}\,\abs{E_\theta}^2 .
+\end{equation}
+For argon at \SI{13.56}{\mega\hertz}, $\nu_m \approx \omega$ is reached at a few pascals; above this pressure ohmic heating dominates and the EEDF is close to Maxwellian.
+ 
+\paragraph{Stochastic (collisionless) heating.} At low pressure, $\nu_m \ll \omega$ and $\lambda_m \gg \delta$. A thermal electron then crosses the skin layer in a time comparable to or shorter than the RF period, $v_\mathrm{th}/(\omega\delta) \gtrsim 1$, and samples the field over a finite distance rather than at a point. The current becomes non-local,
+\begin{equation}
+  \label{eq:nonlocal}
+  \mathbf{J}(\mathbf{r}) = \int \sigma(\mathbf{r},\mathbf{r}')\,\mathbf{E}(\mathbf{r}')\,\dd^3 r',
+\end{equation}
+which is the anomalous skin effect~\cite{Kolobov1997}. The field penetrates further than $c/\wpe$ and can even be non-monotonic, and electrons entering the layer at random RF phases leave with a net energy gain. This is often expressed as an effective collision frequency $\nu_\mathrm{eff} = \nu_m + \nu_\mathrm{stoc}$, with $\nu_\mathrm{stoc}$ of order $\bar v_e/\delta$, which can exceed $\nu_m$ below about \SI{1}{\pascal}~\cite{Lieberman2005}. Because energy is deposited in a thin layer but carried by long-range electrons, the EEDF departs from a Maxwellian; this has been measured directly in argon ICPs~\cite{Godyak2002}.
+ 
+\paragraph{Non-linear effects.} The force on an electron in the skin layer is $-e(\mathbf{E}_\mathrm{RF} + \mathbf{v}\times\mathbf{B}_\mathrm{RF})$. The magnetic term bends trajectories, alters the time electrons spend in the layer, and drives a ponderomotive force and second-harmonic ($2\omega$) currents. These effects grow at low frequency and high coil current.
+ 
+\paragraph{Link to the model.} Because PIC follows individual electrons, both heating mechanisms emerge from the particle motion once a field is imposed (Stage~2, \cref{sec:stage2}). The non-local field structure requires the field to respond to the plasma current (Stages~3--5, \cref{sec:stage3,sec:stage5}), and the $\mathbf{v}\times\mathbf{B}_\mathrm{RF}$ term is added in Stage~6 (\cref{sec:stage6}).
+ 
 \section{The E--H mode transition}
-\note{Capacitive to inductive mode with increasing power; hysteresis.}
-\todo{Write.}
-
-\section{Magnetic configurations}
-\label{sec:magnetic}
-\note{No field, multicusp, Halbach array. Effect on transport, wall losses and heating location. A figure of the three field maps fits well here (\cref{fig:bconfigs}).}
-
-\begin{figure}[htbp]
-  \centering
-  \fbox{\parbox[c][4cm][c]{0.9\textwidth}{\centering Placeholder: $|\bm B|$ maps for (a) no field, (b) cusp, (c) Halbach}}
-  % \includegraphics[width=\textwidth]{bfield_configs}
-  \caption{Magnetic field configurations studied in this work.}
-  \label{fig:bconfigs}
-\end{figure}
-\todo{Write.}
-
+\label{sec:EH}
+ 
+An ICP antenna couples to the plasma in two ways. The RF voltage across the coil, which can reach several kilovolts, couples capacitively through the window (E mode). The coil current couples inductively through the induced $E_\theta$ (H mode). At low power the E mode dominates: density is low (typically $10^{15}$--$10^{16}$\,m$^{-3}$), the discharge is dim, and electrons are heated mainly by the oscillating sheath at the window. As the coil current increases, the discharge jumps to the H mode, with a density one to two orders of magnitude higher and a bright, inductively sustained plasma~\cite{Hopwood1992,Lee2018}.
+ 
+The jump follows from the global power balance. In steady state the absorbed power equals the power lost through ion--electron pairs reaching the walls,
+\begin{equation}
+  \label{eq:powerbalance}
+  \Pabs(\nel) = \frac{1}{2}\Rp(\nel)\,I_\mathrm{coil}^2
+  = e\,n_s u_B A_\mathrm{eff}\,\varepsilon_T = P_\mathrm{loss}(\nel),
+\end{equation}
+where $A_\mathrm{eff}$ is the effective loss area and $\varepsilon_T$ the total energy lost per ion created. $P_\mathrm{loss}$ is linear in $\nel$, but $\Rp$ is not monotonic. At low density the skin depth exceeds the chamber size and $\Rp$ grows with $\nel$; at high density the field is screened in a thin skin layer and $\Rp$ decreases (as $\nel^{-1/2}$ in the collisional limit). Equilibria are the intersections of the two curves and are stable where $\dd P_\mathrm{loss}/\dd\nel > \dd\Pabs/\dd\nel$. Adding the weak capacitive absorption, the $\Pabs(\nel)$ curve has a stable E-mode branch and a stable H-mode branch separated by an unstable one.
+ 
+This structure produces hysteresis. Increasing the current, the discharge stays in the E mode until that branch disappears at $I_{EH}$; decreasing it, the dense plasma sustains itself on the H branch down to $I_{HE} < I_{EH}$. The width of the loop is increased by non-linearities not captured in \cref{eq:powerbalance}: multistep ionisation through argon metastables, changes in the EEDF between modes, and the response of the matching network~\cite{Lee2018}.
+ 
+\paragraph{Link to the model and experiment.} The antenna model (\cref{ch:antenna}) contains only inductive coupling, so it describes the H mode alone. All measurements used for validation must therefore be taken in the H mode, and the direction of each power scan is recorded, since within the hysteresis loop the same coil current can correspond to two different plasmas.

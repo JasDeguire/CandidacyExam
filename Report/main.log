@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex 2026.2.16)  6 NOV 2026 11:08
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex 2026.2.16)  6 NOV 2026 11:58
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -948,7 +948,7 @@ Package hyperref Info: Link coloring OFF on input line 19.
 \openout4 = `main.out'.
 
  (./frontmatter/titlepage.tex
-<Images/UVic_Rainbow.png, id=252, 346.29375pt x 106.14656pt>
+<Images/UVic_Rainbow.png, id=244, 346.29375pt x 106.14656pt>
 File: Images/UVic_Rainbow.png Graphic file (type png)
 <use Images/UVic_Rainbow.png>
 Package pdftex.def Info: Images/UVic_Rainbow.png  used on input line 6.
@@ -1003,7 +1003,7 @@ File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 )
 
 LaTeX Font Warning: Font shape `T1/lmr/bx/sc' undefined
-(Font)              using `T1/lmr/bx/n' instead on input line 29.
+(Font)              using `T1/lmr/bx/n' instead on input line 32.
 
 
 
@@ -1087,7 +1087,7 @@ Chapter 2.
 {/usr/share/texmf/fonts/enc/dvips/lm/lm-mathex.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-rm.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathsy.enc}]
 
 [4]
-<Images/IV_plot.png, id=440, 548.157pt x 405.807pt>
+<Images/IV_plot.png, id=428, 548.157pt x 405.807pt>
 File: Images/IV_plot.png Graphic file (type png)
 <use Images/IV_plot.png>
 Package pdftex.def Info: Images/IV_plot.png  used on input line 70.
@@ -1095,7 +1095,7 @@ Package pdftex.def Info: Images/IV_plot.png  used on input line 70.
 
 
 [5 <./Images/IV_plot.png>]
-<Images/TypesICP.png, id=458, 1654.18pt x 347.2975pt>
+<Images/TypesICP.png, id=446, 1654.18pt x 347.2975pt>
 File: Images/TypesICP.png Graphic file (type png)
 <use Images/TypesICP.png>
 Package pdftex.def Info: Images/TypesICP.png  used on input line 110.
@@ -1106,9 +1106,11 @@ Package pdftex.def Info: Images/TypesICP.png  used on input line 110.
 
 [7]
 
-[8]) (./chapters/ch03_pic_methods.tex
+[8]
 
-[9]
+[9]) (./chapters/ch03_pic_methods.tex
+
+[10]
 Chapter 3.
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <10> on input line 13.
@@ -1120,11 +1122,11 @@ Package acronym Info: Label `acro:MPI' newly defined as it shall be overridden
 although it is yet undefined on input line 39.
 
 
-[10
+[11
 
 ]) (./chapters/ch04_motivation.tex
 
-[11]
+[12]
 Chapter 4.
 LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 8.
 (/usr/share/texmf/tex/latex/lm/ts1lmr.fd
@@ -1134,15 +1136,15 @@ Package acronym Info: Label `acro:EEDF' newly defined as it shall be overridden
 although it is yet undefined on input line 16.
 
 
-[12
+[13
 
 {/usr/share/texmf/fonts/enc/dvips/lm/lm-ts1.enc}]) (./chapters/ch05_code_development.tex
 
-[13]
+[14]
 Chapter 5.
 
 
-[14
+[15
 
 ]
 LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 63.
@@ -1155,7 +1157,7 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             See the microtype manual for details.
 ) (./chapters/ch06_antenna_model.tex
 
-[15]
+[16]
 Chapter 6.
 
 Underfull \hbox (badness 10000) in paragraph at lines 23--23
@@ -1169,48 +1171,48 @@ Underfull \hbox (badness 3375) in paragraph at lines 23--23
 
 
 
-[16
+[17
 
 ]
 
-[17]) (./chapters/ch07_experiment.tex
+[18]) (./chapters/ch07_experiment.tex
 
-[18]
+[19]
 Chapter 7.
-<Images/SourceDPace.png, id=584, 542.025pt x 484.81125pt>
+<Images/SourceDPace.png, id=594, 542.025pt x 484.81125pt>
 File: Images/SourceDPace.png Graphic file (type png)
 <use Images/SourceDPace.png>
 Package pdftex.def Info: Images/SourceDPace.png  used on input line 10.
 (pdftex.def)             Requested size: 250.38564pt x 223.95537pt.
 
 
-[19
+[20
 
  <./Images/SourceDPace.png>]) (./chapters/ch08_validation.tex
 
-[20]
+[21]
 Chapter 8.
 ) (./chapters/ch09_timeline.tex
 
-[21
+[22
 
 ]
 Chapter 9.
 Missing character: There is no , in font nullfont!
 
 
-[22
+[23
 
 ])
 
-[23] (./main.bbl
+[24] (./main.bbl
 
-[24
+[25
 
 
 ])
 
-[25] (./main.aux)
+[26] (./main.aux)
  ***********
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-01-18>
@@ -1226,21 +1228,21 @@ LaTeX Warning: There were undefined references.
 LaTeX Warning: There were multiply-defined labels.
 
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: AC99B74F376EC7D4A5E8E1C69296EDD1;12066.
+(rerunfilecheck)             Checksum: 0778D16030A72347868ED628542ED075;11699.
  ) 
 Here is how much of TeX's memory you used:
- 38507 strings out of 473197
- 776529 string characters out of 5718605
- 1186872 words of memory out of 5000000
- 60666 multiletter control sequences out of 15000+600000
- 700833 words of font info for 263 fonts, out of 8000000 for 9000
+ 38531 strings out of 473197
+ 776911 string characters out of 5718605
+ 1187237 words of memory out of 5000000
+ 60682 multiletter control sequences out of 15000+600000
+ 701010 words of font info for 265 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  89i,13n,96p,1377b,1274s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texmf/fonts/type1/public/lm/lmbsy10.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx10.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx12.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx8.pfb></usr/share/texmf/fonts/type1/public/lm/lmcsc10.pfb></usr/share/texmf/fonts/type1/public/lm/lmcsco10.pfb></usr/share/texmf/fonts/type1/public/lm/lmex10.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi10.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi6.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi7.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi8.pfb></usr/share/texmf/fonts/type1/public/lm/lmmib10.pfb></usr/share/texmf/fonts/type1/public/lm/lmr10.pfb></usr/share/texmf/fonts/type1/public/lm/lmr5.pfb></usr/share/texmf/fonts/type1/public/lm/lmr6.pfb></usr/share/texmf/fonts/type1/public/lm/lmr7.pfb></usr/share/texmf/fonts/type1/public/lm/lmr8.pfb></usr/share/texmf/fonts/type1/public/lm/lmri10.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy10.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy7.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy8.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt10.pfb></usr/share/texmf/fonts/type1/public/lm/lmtti10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb>
-Output written on main.pdf (32 pages, 1025669 bytes).
+Output written on main.pdf (33 pages, 1034354 bytes).
 PDF statistics:
- 784 PDF objects out of 1000 (max. 8388607)
- 681 compressed objects within 7 object streams
- 173 named destinations out of 1000 (max. 500000)
- 83465 words of extra memory for PDF output out of 89155 (max. 10000000)
+ 795 PDF objects out of 1000 (max. 8388607)
+ 691 compressed objects within 7 object streams
+ 177 named destinations out of 1000 (max. 500000)
+ 83449 words of extra memory for PDF output out of 89155 (max. 10000000)
 

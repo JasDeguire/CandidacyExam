@@ -1,4 +1,4 @@
-\begin{thebibliography}{17}
+\begin{thebibliography}{21}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -25,16 +25,30 @@ Hyo-Chang Lee.
 \newblock Review of inductively coupled plasmas: Nano-applications and bistable hysteresis physics.
 \newblock \emph{Applied Physics Reviews}, 5\penalty0 (1):\penalty0 011108, 03 2018.
 
+\bibitem[Lieberman and Lichtenberg(2005)]{Lieberman2005}
+M.~A. Lieberman and A.~J. Lichtenberg.
+\newblock \emph{Principles of Plasma Discharges and Materials Processing}.
+\newblock Wiley-Interscience, Hoboken, NJ, 2nd edition, 2005.
+
+\bibitem[Chabert and Braithwaite(2011)]{Chabert2011}
+P.~Chabert and N.~Braithwaite.
+\newblock \emph{Physics of Radio-Frequency Plasmas}.
+\newblock Cambridge University Press, Cambridge, 2011.
+
 \bibitem[Kolobov and Economou(1997)]{Kolobov1997}
 V.~I. Kolobov and D.~J. Economou.
 \newblock The anomalous skin effect in gas discharge plasmas.
 \newblock \emph{Plasma Sources Science and Technology}, 6\penalty0 (2):\penalty0 R1--R17, 1997.
 
-\bibitem[Phelps(1999)]{Phelps1999}
-A.~V. Phelps.
-\newblock Phelps database.
-\newblock \url{https://www.lxcat.net}, 1999.
-\newblock Accessed 2026.
+\bibitem[Godyak et~al.(2002)Godyak, Piejak, and Alexandrovich]{Godyak2002}
+V.~A. Godyak, R.~B. Piejak, and B.~M. Alexandrovich.
+\newblock Electron energy distribution function measurements and plasma parameters in inductively coupled argon plasma.
+\newblock \emph{Plasma Sources Science and Technology}, 11\penalty0 (4):\penalty0 525--543, 2002.
+
+\bibitem[Hopwood(1992)]{Hopwood1992}
+J.~Hopwood.
+\newblock Review of inductively coupled plasmas for plasma processing.
+\newblock \emph{Plasma Sources Science and Technology}, 1\penalty0 (2):\penalty0 109--116, 1992.
 
 \bibitem[Birdsall and Langdon(1991)]{BirdsallLangdon1991}
 C.~K. Birdsall and A.~B. Langdon.
@@ -75,6 +89,12 @@ T.~Takizuka and H.~Abe.
 K.~Nanbu.
 \newblock Theory of cumulative small-angle collisions in plasmas.
 \newblock \emph{Physical Review E}, 55\penalty0 (4):\penalty0 4642--4652, 1997.
+
+\bibitem[Phelps(1999)]{Phelps1999}
+A.~V. Phelps.
+\newblock Phelps database.
+\newblock \url{https://www.lxcat.net}, 1999.
+\newblock Accessed 2026.
 
 \bibitem[Nielson and Lewis(1976)]{Nielson1976}
 C.~W. Nielson and H.~R. Lewis.

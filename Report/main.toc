@@ -10,53 +10,56 @@
 \contentsline {subsection}{\numberline {2.2.1}Extracting plasma parameters from the I-V curve}{5}{subsection.2.2.1}%
 \contentsline {section}{\numberline {2.3}Inductive power coupling}{6}{section.2.3}%
 \contentsline {subsection}{\numberline {2.3.1}Skin depth and plasma conductivity}{7}{subsection.2.3.1}%
-\contentsline {section}{\numberline {2.4}Electron heating regimes}{9}{section.2.4}%
-\contentsline {subsection}{\numberline {2.4.1}Argon as the working gas}{9}{subsection.2.4.1}%
+\contentsline {section}{\numberline {2.4}Electron heating regimes}{8}{section.2.4}%
+\contentsline {paragraph}{Collisional (ohmic) heating.}{9}{section.2.4}%
+\contentsline {paragraph}{Stochastic (collisionless) heating.}{9}{equation.2.24}%
+\contentsline {paragraph}{Non-linear effects.}{9}{equation.2.25}%
+\contentsline {paragraph}{Link to the model.}{9}{equation.2.25}%
 \contentsline {section}{\numberline {2.5}The E--H mode transition}{9}{section.2.5}%
-\contentsline {section}{\numberline {2.6}Magnetic configurations}{9}{section.2.6}%
-\contentsline {chapter}{\numberline {3}Particle-in-Cell Modelling of Low-Temperature Plasmas}{10}{chapter.3}%
-\contentsline {section}{\numberline {3.1}The PIC--MCC cycle}{10}{section.3.1}%
-\contentsline {section}{\numberline {3.2}Numerical constraints}{10}{section.3.2}%
-\contentsline {section}{\numberline {3.3}Electrostatic vs electromagnetic PIC for ICPs}{10}{section.3.3}%
-\contentsline {section}{\numberline {3.4}Speed-up strategies}{10}{section.3.4}%
-\contentsline {section}{\numberline {3.5}State of the art in ICP modelling}{11}{section.3.5}%
-\contentsline {section}{\numberline {3.6}Positioning of this work}{11}{section.3.6}%
-\contentsline {chapter}{\numberline {4}Motivation, Novelty and Research Questions}{12}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Gap in current models}{12}{section.4.1}%
-\contentsline {section}{\numberline {4.2}Research questions}{12}{section.4.2}%
-\contentsline {section}{\numberline {4.3}Novelty}{12}{section.4.3}%
-\contentsline {section}{\numberline {4.4}Significance}{13}{section.4.4}%
-\contentsline {chapter}{\numberline {5}Code Development Completed: \textsc {LePIC+}{}}{14}{chapter.5}%
-\contentsline {section}{\numberline {5.1}Architecture}{14}{section.5.1}%
-\contentsline {section}{\numberline {5.2}Performance}{14}{section.5.2}%
-\contentsline {section}{\numberline {5.3}Energy-conserving field interpolation}{15}{section.5.3}%
-\contentsline {section}{\numberline {5.4}Coulomb collisions}{15}{section.5.4}%
-\contentsline {section}{\numberline {5.5}Monte Carlo collisions in argon}{15}{section.5.5}%
-\contentsline {section}{\numberline {5.6}Verification test suite}{15}{section.5.6}%
-\contentsline {section}{\numberline {5.7}Restart and reproducibility}{15}{section.5.7}%
-\contentsline {chapter}{\numberline {6}Self-Consistent Antenna Model: Staged Development}{16}{chapter.6}%
-\contentsline {section}{\numberline {6.1}Stage 1: volumetric power deposition}{16}{section.6.1}%
-\contentsline {section}{\numberline {6.2}Stage 2: prescribed inductive field}{16}{section.6.2}%
-\contentsline {subsection}{\numberline {6.2.1}Preliminary results}{16}{subsection.6.2.1}%
-\contentsline {subsection}{\numberline {6.2.2}Open issue: non-ambipolar electron escape}{17}{subsection.6.2.2}%
-\contentsline {section}{\numberline {6.3}Stage 3: current deposition and effective conductivity}{17}{section.6.3}%
-\contentsline {section}{\numberline {6.4}Stage 4: vacuum coil field}{17}{section.6.4}%
-\contentsline {section}{\numberline {6.5}Stage 5: self-consistent frequency-domain solve}{17}{section.6.5}%
-\contentsline {section}{\numberline {6.6}Stage 6: RF magnetic force and validation}{17}{section.6.6}%
-\contentsline {section}{\numberline {6.7}Stage 7: time-domain Darwin model (long term)}{18}{section.6.7}%
-\contentsline {chapter}{\numberline {7}Experimental Programme and RF-Compensated Langmuir Probe}{19}{chapter.7}%
-\contentsline {section}{\numberline {7.1}Ion source and experimental setup}{19}{section.7.1}%
-\contentsline {section}{\numberline {7.2}RF-compensated Langmuir probe design}{19}{section.7.2}%
-\contentsline {section}{\numberline {7.3}Data analysis}{20}{section.7.3}%
-\contentsline {section}{\numberline {7.4}Parameter scan}{20}{section.7.4}%
-\contentsline {chapter}{\numberline {8}Code--Experiment Comparison and Validation}{21}{chapter.8}%
-\contentsline {section}{\numberline {8.1}Matching simulation and experiment}{21}{section.8.1}%
-\contentsline {section}{\numberline {8.2}Effect of numerical scaling}{21}{section.8.2}%
-\contentsline {section}{\numberline {8.3}Synthetic diagnostics}{21}{section.8.3}%
-\contentsline {section}{\numberline {8.4}Comparison metrics}{21}{section.8.4}%
-\contentsline {section}{\numberline {8.5}Interpreting disagreement}{21}{section.8.5}%
-\contentsline {chapter}{\numberline {9}Project Timeline}{22}{chapter.9}%
-\contentsline {section}{\numberline {9.1}Risks and fallbacks}{22}{section.9.1}%
-\contentsline {section}{\numberline {9.2}Planned publications}{22}{section.9.2}%
-\contentsline {section}{\numberline {9.3}Minimum viable thesis}{23}{section.9.3}%
-\contentsline {chapter}{Bibliography}{24}{section*.23}%
+\contentsline {paragraph}{Link to the model and experiment.}{10}{equation.2.26}%
+\contentsline {chapter}{\numberline {3}Particle-in-Cell Modelling of Low-Temperature Plasmas}{11}{chapter.3}%
+\contentsline {section}{\numberline {3.1}The PIC--MCC cycle}{11}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Numerical constraints}{11}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Electrostatic vs electromagnetic PIC for ICPs}{11}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Speed-up strategies}{11}{section.3.4}%
+\contentsline {section}{\numberline {3.5}State of the art in ICP modelling}{12}{section.3.5}%
+\contentsline {section}{\numberline {3.6}Positioning of this work}{12}{section.3.6}%
+\contentsline {chapter}{\numberline {4}Motivation, Novelty and Research Questions}{13}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Gap in current models}{13}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Research questions}{13}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Novelty}{13}{section.4.3}%
+\contentsline {section}{\numberline {4.4}Significance}{14}{section.4.4}%
+\contentsline {chapter}{\numberline {5}Code Development Completed: \textsc {LePIC+}{}}{15}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Architecture}{15}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Performance}{15}{section.5.2}%
+\contentsline {section}{\numberline {5.3}Energy-conserving field interpolation}{16}{section.5.3}%
+\contentsline {section}{\numberline {5.4}Coulomb collisions}{16}{section.5.4}%
+\contentsline {section}{\numberline {5.5}Monte Carlo collisions in argon}{16}{section.5.5}%
+\contentsline {section}{\numberline {5.6}Verification test suite}{16}{section.5.6}%
+\contentsline {section}{\numberline {5.7}Restart and reproducibility}{16}{section.5.7}%
+\contentsline {chapter}{\numberline {6}Self-Consistent Antenna Model: Staged Development}{17}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Stage 1: volumetric power deposition}{17}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Stage 2: prescribed inductive field}{17}{section.6.2}%
+\contentsline {subsection}{\numberline {6.2.1}Preliminary results}{17}{subsection.6.2.1}%
+\contentsline {subsection}{\numberline {6.2.2}Open issue: non-ambipolar electron escape}{18}{subsection.6.2.2}%
+\contentsline {section}{\numberline {6.3}Stage 3: current deposition and effective conductivity}{18}{section.6.3}%
+\contentsline {section}{\numberline {6.4}Stage 4: vacuum coil field}{18}{section.6.4}%
+\contentsline {section}{\numberline {6.5}Stage 5: self-consistent frequency-domain solve}{18}{section.6.5}%
+\contentsline {section}{\numberline {6.6}Stage 6: RF magnetic force and validation}{18}{section.6.6}%
+\contentsline {section}{\numberline {6.7}Stage 7: time-domain Darwin model (long term)}{19}{section.6.7}%
+\contentsline {chapter}{\numberline {7}Experimental Programme and RF-Compensated Langmuir Probe}{20}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Ion source and experimental setup}{20}{section.7.1}%
+\contentsline {section}{\numberline {7.2}RF-compensated Langmuir probe design}{20}{section.7.2}%
+\contentsline {section}{\numberline {7.3}Data analysis}{21}{section.7.3}%
+\contentsline {section}{\numberline {7.4}Parameter scan}{21}{section.7.4}%
+\contentsline {chapter}{\numberline {8}Code--Experiment Comparison and Validation}{22}{chapter.8}%
+\contentsline {section}{\numberline {8.1}Matching simulation and experiment}{22}{section.8.1}%
+\contentsline {section}{\numberline {8.2}Effect of numerical scaling}{22}{section.8.2}%
+\contentsline {section}{\numberline {8.3}Synthetic diagnostics}{22}{section.8.3}%
+\contentsline {section}{\numberline {8.4}Comparison metrics}{22}{section.8.4}%
+\contentsline {section}{\numberline {8.5}Interpreting disagreement}{22}{section.8.5}%
+\contentsline {chapter}{\numberline {9}Project Timeline}{23}{chapter.9}%
+\contentsline {section}{\numberline {9.1}Risks and fallbacks}{23}{section.9.1}%
+\contentsline {section}{\numberline {9.2}Planned publications}{23}{section.9.2}%
+\contentsline {section}{\numberline {9.3}Minimum viable thesis}{24}{section.9.3}%
+\contentsline {chapter}{Bibliography}{25}{section*.22}%
