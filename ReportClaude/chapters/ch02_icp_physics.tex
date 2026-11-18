@@ -1,218 +1,114 @@
 \chapter{Physics of RF Inductively Coupled Plasmas}
 \label{ch:icp}
-%\note{4--5 pages. End each section by naming which model stage (\cref{ch:antenna}) captures that physics. Core references: \cite{Lieberman2005,Chabert2011,Hopwood1992,Godyak2002}.}
 
 \section{Low-temperature plasma fundamentals}
 \label{sec:ltp}
-%\note{Debye length, plasma frequency, sheaths and Bohm criterion, ambipolar diffusion.}
 
-\noindent We often call plasma the fourth state of matter. Like solids, liquids, and gases, a plasma has distinct particularities that distinguish it to the three other states of matter. A plasma is a quasineutral (fully or partially) ionized fluid. Unlike a gas, a plasma contains free positive and negative electrically charged particles, namely the ions and electrons. The motion of these charged particles follows the  Lorentz force and obeys to external and self-induced electric and magnetic forces:
+Commonly called the fourth state of matter, a plasma is a quasi-neutral, fully or partially ionised gas. Unlike a neutral gas, it contains free positive and negative charged particles, namely the ions and the electrons. The motion of these particles is governed by the Lorentz force, due to both the external and the self-induced electric and magnetic fields:
 \begin{equation}
     \label{eq:LorentzForce}
-    \sum\mathbf{F} = m\dv[2]{\mathbf{x}}{t} = m\dv{\mathbf{v}}{t} = q(\mathbf{E+v\times B}),
+    m\dv{\mathbf{v}}{t} = q(\mathbf{E}+\mathbf{v}\times\mathbf{B}),
 \end{equation}
-where $m$ is the mass of the particle and $\mathbf{E/B}$ is the electric/magnetic field. This ability to rearrange under the action of electromagnetic fields gives the plasma its quasineutrality condition. When a charge excess is added to a plasma, free particles of the opposite charge are attracted around this newcomer and protect the rest of the plasma from the local electric charge imbalance. This phenomenon is called Debye shielding. The distance required to shield the potential of the charge excess is called the Debye length and depends on the electron temperature $T_e$ and the electron density $n_e$:
+where $m$ and $q$ are the mass and the charge of the particle. When a charge excess is introduced in a plasma, particles of the opposite charge gather around it and shield the rest of the plasma from this imbalance. This phenomenon is called Debye shielding, and the characteristic shielding distance is the Debye length:
 \begin{equation}
     \lD = \sqrt{\frac{\varepsilon_0 k_B \Te}{\nel e^2}},
 \end{equation}
-where $\epsilon_0=8.854\times10^{-12}$F/m is the permittivity of free-space, $k_B = 1.38\times10^{-23}$m$^2$kg s$^{-2}$K$^{-1}$, and $e=1.602\times10^{-19}$C is the fundamental electric charge. Furthermore, unlike gases, plasmas express a collective behaviour due to the charged particles. Indeed, when an electric charged is moved or perturbed in one part of the plasma, this effect may be transmitted via electromagnetic interactions to another part of the plasma without any physical contacts (collisions) between the particles. This particularity leads to an inherent quantity in the plasma, the plasma frequency:
+where $\Te$ and $\nel$ are the electron temperature and density. Plasmas also exhibit a collective behaviour: a charge perturbation in one region is transmitted to other regions through the electromagnetic fields, without the need for collisions. This behaviour is characterised by the plasma frequency,
 \begin{equation}
-  \wpe = \sqrt{\frac{\nel e^2}{\varepsilon_0 m_e}}.
+  \wpe = \sqrt{\frac{\nel e^2}{\varepsilon_0 m_e}},
   \label{eq:plasmaFrequency}
 \end{equation}
-The plasma frequency describes the typical oscillation of the electrons around heavy ions and is inversely proportional to the fastest response time in plasma.
+which describes the oscillation of the electrons around the heavy ions and gives the fastest response time of the plasma.
 
-Electrons are much lighter than ions. Hence, looking at eq.~\ref{eq:LorentzForce}, we see that under the same forces, electrons will reach much higher velocities than ions by a factor of $m_i/m_e$. Due to this difference in their mass, electrons reach the wall faster than ions in ion sources. The surfaces charge up negatively and positive ions are needed to shield the walls from the rest of the plasma. The layers of ions near the walls are called plasma sheaths. They are zones without electrons where there is usually a drop in plasma potential and have a width of several debye lengths. This creates an electric field that accelerates the ions coming from the plasma bulk. Arriving in the sheath, ions have a minimum velocity described by the Bohm criterion:
-\begin{equation}
-    v_i \geqslant u_B \equiv \sqrt{\frac{k_BT_e}{m_i}},
-\end{equation}
-where $m_i$ is the mass of the ion.
+Since the electrons are much lighter than the ions, they reach the walls faster. The walls therefore charge up negatively, and a layer of positive space charge, called the sheath, forms between the wall and the plasma. The sheath is a few Debye lengths thick, and its potential drop confines the electrons and accelerates the ions. At the sheath edge, the ions must have at least the Bohm velocity $u_B = (k_B\Te/m_i)^{1/2}$.
 
 \section{Langmuir probe theory}
-The Bohm criterion may be used to estimate the ion current going to a negatively biased piece of metal in a plasma that repels most of the electrons. Throughout this section, all potentials are measured with respect to the grounded chamber walls: $\Phi_p$ denotes the potential of the bulk plasma, $\phi_s$ the potential at the sheath edge, and $V_B$ the bias voltage applied to the metal. To accelerate ions to the minimum velocity to enter the sheath, $u_0=\left(\frac{k_BT_e}{m_i}\right)^{1/2}$, the sheath edge has a potential
-\begin{equation}
-    \label{eq:potentialEdge}
-    \phi_s\approx \Phi_p-\frac{1}{2}k_BT_e/e.
-\end{equation}
-In the following, wherever the factor $k_B/e$ is omitted, $T_e$ is expressed in electronvolts, so that $k_BT_e/e \rightarrow T_e$ (in volts). The potential drop across a collisionless presheath, which accelerates the ions to the Bohm velocity, is then given by
-\begin{equation}
-    \frac{1}{2}m_iu_B^2=e(\Phi_p-\phi_s)\Rightarrow \Phi_p-\phi_s = T_e/2.
-    \label{eq:PhiTe_2}
-\end{equation}
-If the electrons are Maxwellian, the plasma density at the edge of the sheath is
-\begin{equation}
-    \label{eq:DensityEdge}
-    n_s = n_0e^{e(\phi_s-\Phi_p)/k_BT_e} = 0.61n_0.
-\end{equation}
-Assuming ions of charge $+e$ in the sheath have a velocity $u_B$, the ion current in a piece of metal of surface $A$ is 
+\label{sec:LP}
+
+A \ac{LP} is a small metal electrode inserted in the plasma, whose bias $V_B$ (with respect to the grounded walls) is swept while the collected current is measured. We denote by $\Phi_p$ the plasma potential, and wherever the factor $k_B/e$ is omitted, $\Te$ is expressed in volts. In order to reach the Bohm velocity, the ions cross a presheath with a potential drop of $\Te/2$, so that, for Maxwellian electrons, the density at the sheath edge is $n_s = n_0 e^{-1/2}\approx 0.61\,n_0$. A probe of area $A$ biased strongly negative therefore collects the ion saturation current
 \begin{equation}
     \label{eq:IonCurrentProbe}
-    I_{i_{sat}} \equiv n_seAu_B = 0.61n_0 eA\left(\frac{k_BT_e}{m_i}\right)^{1/2}.
+    I_{i_{sat}} = 0.61\,n_0 eA\left(\frac{k_B\Te}{m_i}\right)^{1/2}.
 \end{equation}
-We call this quantity the ion saturation current. When the potential of the metal is increased, electrons (the most energetic) can contribute to the total current. The electron must have enough energy to overcome the potential barrier 
-\begin{equation}
-    \label{eq:ConservationEnergyElectrons}
-    \frac{1}{2}m_ev_x^2\geqslant e(\phi_s-V_B),
-\end{equation}
-where $V_B$ is the voltage of the metal with respect to ground. Using the electron flux ($\Gamma_e = \int_{v_{min}}^{\infty}v_xf_{x}\dd v_x$), assuming Maxwellian electrons, and combining eqs.~\eqref{eq:PhiTe_2}-\eqref{eq:ConservationEnergyElectrons}, the electron current is
+As the bias increases, the most energetic electrons are able to overcome the potential barrier and reach the probe. For Maxwellian electrons, the electron current is
 \begin{equation}
     \label{eq:ElectronProbe}
-    I_e = \frac{1}{4}en_0\langle v_e\rangle A e^{(V_B-\Phi_p)/T_e},
+    I_e = \frac{1}{4}en_0\langle v_e\rangle A\, e^{(V_B-\Phi_p)/\Te}, \qquad V_B<\Phi_p,
 \end{equation}
-where $\langle v_e\rangle = \sqrt{\frac{8k_BT_e}{\pi m_e}}$ is the mean electron speed for a Maxwellian distribution. Eq.~\eqref{eq:ElectronProbe} is valid as long as $V_B<\Phi_p$. If we continue to increase the potential of the metal, the electron current is going to saturate to a value called the electron saturation current
-\begin{equation}
-    \label{eq:ElectronSaturationCurrent}
-    I_{e_{sat}}\equiv \frac{1}{4}en_0\langle v_e\rangle A.
-\end{equation}
-In this situation, all positive ions are repelled by the positive potential. We just described the operation of a Langmuir probe. A Langmuir  probe is a metal wire inserted in the plasma with a biased potential. This potential is varied from negative values to positive values and the total current $I=I_e-I_i$ is measured for every value of the potential to obtain the I-V curve \ref{fig:I-V example}.
-\begin{figure}[h]
+where $\langle v_e\rangle = (8k_B\Te/\pi m_e)^{1/2}$ is the mean electron speed. Above $\Phi_p$, the electron current saturates at $I_{e_{sat}} = \frac{1}{4}en_0\langle v_e\rangle A$ and the ions are repelled. The I--V characteristic (\cref{fig:I-V example}) thus exhibits three regions: the ion saturation, the exponential transition, and the electron saturation. Because of the mass ratio, the ion saturation current is much smaller than the electron saturation current.
+
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.65\linewidth]{Images/IV_plot.png}
-    \caption[Idealized I–V characteristic of a Langmuir probe]{Idealized Langmuir probe I–V characteristic showing the three operating zones.}
+    \includegraphics[width=0.5\linewidth]{Images/IV_plot.png}
+    \caption[Idealised I--V characteristic of a Langmuir probe]{Idealised Langmuir probe I--V characteristic showing the three operating regions.}
     \label{fig:I-V example}
 \end{figure}
-The curve may be decomposed into three different zones. In section 1, the probe is too negative to attract any electrons, and the current is equal to the ion saturation current. In section 2, the voltage of the probe increases and the current increases exponentially according to eq.~\eqref{eq:ElectronProbe}. In section 3, the plasma potential is below the probe potential and the current is saturated. We notice that the magnitude of the ion saturation current is much smaller than the electron saturation current due to their mass ratio. The I-V curve is used to obtain some plasma parameters.
+
 \subsection{Extracting plasma parameters from the I-V curve}
 \label{sec:IVanalysis}
-The plasma parameters can be extracted from the I-V curve. The floating potential $V_f$, where $I=0$, is found by equating eqs.~\eqref{eq:ElectronProbe} and~\eqref{eq:IonCurrentProbe}:
+The floating potential $\Vf$, at which $I=0$, is obtained by equating \cref{eq:ElectronProbe,eq:IonCurrentProbe}:
 \begin{equation}
     \label{eq:FloatingPotential}
-    V_f = \Phi_p - \frac{T_e}{2}\left[1 + \ln\!\left(\frac{m_i}{2\pi m_e}\right)\right].
+    \Vf = \Phi_p - \frac{\Te}{2}\left[1 + \ln\!\left(\frac{m_i}{2\pi m_e}\right)\right].
 \end{equation}
-In zone 2, after subtracting the ion saturation current, the logarithm of eq.~\eqref{eq:ElectronProbe} gives the electron temperature (in eV):
-\begin{equation}
-    \label{eq:TeFromSlope}
-    T_e = \left(\frac{\dd \ln I_e}{\dd V_B}\right)^{-1}.
-\end{equation}
-A straight line in $\ln I_e$ versus $V_B$ also confirms a Maxwellian distribution. The plasma potential is located at the knee of the curve, taken as the maximum of $\dd I/\dd V_B$ or the intersection of the linear fits to $\ln I_e$ in zones 2 and 3. Finally, the density follows from $I_{i_{sat}}$ using eq.~\eqref{eq:IonCurrentProbe}, or from $I_{e_{sat}}$ using eq.~\eqref{eq:ElectronSaturationCurrent}. The ion side is usually preferred, since drawing the large electron saturation current can perturb the plasma and magnetic fields strongly reduce electron collection.
+In the transition region, once the ion current has been subtracted, the electron temperature is given by $\Te = (\dd \ln I_e/\dd V_B)^{-1}$, and a straight line in $\ln I_e$ confirms that the distribution is Maxwellian. The plasma potential is located at the knee of the curve, taken either as the maximum of $\dd I/\dd V_B$ or as the intersection of the linear fits of the transition and electron saturation regions. Finally, the density is obtained from $I_{i_{sat}}$ or $I_{e_{sat}}$. The ion side is usually preferred, since drawing a large electron current can strongly perturb the plasma, and since magnetic fields significantly reduce the electron collection.
 
 \section{Inductive power coupling}
 \label{sec:coupling}
 
-Inductively coupled plasma (ICP) ion sources have been used for a long time and are well understood. They use an electric current varying at radiofrequency (RF) frequencies (typically in the MHz range) flowing through an antenna coil. According to the Ampère-Maxwell law, a current flowing through a conductor produces a magnetic field around it:
-\begin{equation}
-    \label{eq:Ampere_Maxwell}
-    \nabla\times\mathbf{B} =
-    \mu_0\left(\mathbf{J}+\epsilon_0
-    \pdv{\mathbf{E}}{t}\right),
-\end{equation}
-where $\mu_0=4\pi\times10^{-7}$ N/A$^2$ is the permeability of free space, $\mathbf{J}$ is the current density and $\epsilon_0$ is the permittivity of free space. The time-varying magnetic field induces an electric field according to Faraday's law of induction:
-\begin{equation}
-    \nabla\times\mathbf{E}=-\pdv{\mathbf{B}}{t}.
-\end{equation}
+ICP ion sources rely on an RF current (typically in the MHz range) flowing through an antenna coil. According to Ampère's law, this current produces an oscillating magnetic field, which in turn induces an electric field through Faraday's law. For a planar coil, the induced field is mainly azimuthal, and for an axisymmetric configuration $r^{-1}\partial_r(rE_\theta) = -\partial_t B_z$. The electrons are accelerated by this field and, if they gain enough energy, ionise the neutral gas. \Cref{fig:TypesICP} presents three types of antennas. In the D-Pace source (\cref{fig:setupSource}), the planar antenna can be approximated by three concentric loops carrying a current $I(t)=I_0\sin(\omega t)$. It is separated from the plasma by a dielectric window, which allows the fields to enter the chamber while isolating the antenna from the plasma.
 
-The induced electric field is predominantly azimuthal in the case of a planar coil antenna. According to the Lorentz force law (Eq.~\eqref{eq:LorentzForce}), charged particles experience a force in the direction of the electric field. In the ion source, electrons are therefore accelerated by the induced electric field. If they acquire sufficient energy, collisions with neutral atoms or molecules can result in ionization. This process generates additional electrons and ions, eventually leading to plasma ignition and establishing the conditions required for ion extraction.
-
-Figure~\ref{fig:TypesICP} shows three different configurations of coil antennas used in inductively coupled plasma sources.
-
-\begin{figure}[h]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.93\textwidth]{Images/TypesICP.png}
+    \includegraphics[width=0.8\textwidth]{Images/TypesICP.png}
     \caption[Schematic diagram of ICP types]{Schematic diagram of ICP types: (a) cylindrical, (b) planar (Lieberman and Lichtenberg, 2005), and (c) ferrite-immersed types (Godyak, 2011) \cite{Lee2018}.}
     \label{fig:TypesICP}
 \end{figure}
 
-All three configurations operate according to the same electromagnetic induction principle. Figure~\ref{fig:setupSource} shows the design of the D-Pace ICP ion source. The planar antenna is situated at one end of the ion source and is separated from the vacuum chamber by a dielectric window. This window allows the electromagnetic fields to penetrate into the plasma chamber while electrically isolating the antenna from the plasma.
-
-As a first approximation, the antenna can be considered to consist of three concentric loops. The current flowing through the antenna is described by
+The coupling can be understood through a transformer analogy. The antenna acts as the primary winding, while the plasma behaves as a single-turn secondary winding with an effective resistance $\Rp$. If the antenna has a resistance $R_\mathrm{coil}$, the fraction of the power dissipated in the plasma is
 \begin{equation}
-    \label{eq:CurrentOscillations}
-    \mathbf{I}(t) = I_0\sin(\omega t)\mathbf{\hat{\theta}},
-\end{equation}
-where $I_0$ is the current amplitude, $\omega=2\pi f_a$ is the angular frequency, and $f_a$ is the antenna frequency.
-
-The time-varying current generates a time-varying magnetic field, which in turn induces an azimuthal electric field inside the plasma chamber. For an approximately axisymmetric configuration, Faraday's law can be expressed in cylindrical coordinates as
-\begin{equation}
-    \frac{1}{r}\pdv{(rE_\theta)}{r}
-    =-\pdv{B_z}{t},
-\end{equation}
-where $E_\theta$ is the azimuthal electric field and $B_z$ is the axial magnetic field. This electric field drives an azimuthal current in the plasma, resulting in power transfer from the antenna to the plasma.
-
-The coupling mechanism can be understood using a transformer analogy. The antenna acts as the primary winding, while the plasma behaves approximately as a single-turn secondary winding. The varying magnetic flux generated by the antenna induces an electromotive force in the plasma, driving currents that dissipate energy through collisions and other plasma heating mechanisms. In this equivalent circuit, the plasma can be represented by an effective resistance $R_p$, while the antenna has an electrical resistance $R_\mathrm{coil}$. A simplified expression for the fraction of the dissipated power associated with the plasma is therefore
-\begin{equation}
-    \eta = \frac{R_p}{R_p + R_\mathrm{coil}},
+    \eta = \frac{\Rp}{\Rp + R_\mathrm{coil}}.
     \label{eq:efficiency}
 \end{equation}
-where $\eta$ represents the fraction of the total resistive power dissipation occurring in the plasma. This expression is an idealized approximation: the actual coupling efficiency also depends on the mutual inductance, matching network, and other circuit losses.
+This expression is idealised, since the actual coupling efficiency also depends on the mutual inductance, the matching network and other circuit losses.
 
 \subsection{Skin depth and plasma conductivity}
 
-The ability of an ICP source to transfer power to the plasma depends strongly on its electrical conductivity. In a plasma, the conductivity is determined by the response of free electrons to the applied oscillating electric field and by collisions between electrons and other particles.
-
-Considering a harmonic electric field with angular frequency $\omega$, the electron momentum equation can be written as
-\begin{equation}
-    m_e\pdv{\mathbf{v}_e}{t}
-    =-e\mathbf{E}-m_e\nu_m\mathbf{v}_e,
-\end{equation}
-where $m_e$ is the electron mass, $e$ is the elementary charge, $\mathbf{v}_e$ is the electron drift velocity, and $\nu_m$ is the electron momentum-transfer collision frequency.
-
-Assuming a harmonic time dependence proportional to $e^{-i\omega t}$, the resulting electron conductivity is
+For a harmonic field $\propto e^{-i\omega t}$, the electron momentum equation $m_e\dot{\mathbf{v}}_e = -e\mathbf{E}-m_e\nu_m\mathbf{v}_e$, where $\nu_m$ is the momentum-transfer collision frequency, yields the complex conductivity
 \begin{equation}
     \label{eq:skin}
-    \sigma(\omega)=
-    \frac{n_e e^2}{m_e(\nu_m-i\omega)},
+    \sigma(\omega)= \frac{\nel e^2}{m_e(\nu_m-i\omega)}.
 \end{equation}
-where $n_e$ is the electron density. This expression describes the frequency-dependent complex conductivity of a collisional plasma. Its real component is associated with the dissipative response of the electrons, whereas its imaginary component describes the reactive response.
+Its real part represents the dissipative response of the electrons, and its imaginary part the reactive response. Because of this conductivity, the field and the induced current are confined to a layer close to the window, whose thickness is the skin depth. In the collisional limit, $\delta = (2/\mu_0\omega\,\mathrm{Re}\,\sigma)^{1/2}$ and the field decays as $E(z)\approx E_0 e^{-z/\delta}$. In the collisionless limit ($\nu_m\ll\omega\ll\wpe$), $\delta \simeq c/\wpe$. As the density increases, the field penetrates less into the plasma and the power is deposited closer to the window, which modifies the density profile and the uniformity of the ion flux available for extraction.
 
-The conductivity determines how deeply the electromagnetic field penetrates into the plasma. In particular, the skin effect describes the tendency of the induced current and electromagnetic fields to concentrate near the plasma boundary rather than being uniformly distributed throughout the plasma volume.
-
-The characteristic penetration distance of the electromagnetic field is known as the skin depth, $\delta$. In a collisional plasma, it depends on the conductivity, the RF frequency, and the electromagnetic properties of the medium. For a good conductor, where displacement currents can be neglected, the skin depth is approximately
-\begin{equation}
-    \delta =
-    \sqrt{\frac{2}{\mu_0\omega\sigma}},
-\end{equation}
-where $\sigma$ is the real conductivity. The electromagnetic field amplitude decreases approximately exponentially with distance into the plasma, following
-\begin{equation}
-    E(z)=E_0\exp\left(-\frac{z}{\delta}\right).
-\end{equation}
-
-In the collisionless limit, where electron-neutral collisions become negligible compared with the RF frequency, the penetration depth is instead related to the electron plasma frequency and is approximately given by
-\begin{equation}
-    \delta_{\mathrm{collisionless}}\simeq
-    \frac{c}{\omega_{pe}},
-\end{equation}
-where $c$ is the speed of light in vacuum. This approximation is applicable when the RF frequency is sufficiently below the electron plasma frequency and the plasma can be treated as an unmagnetized, uniform medium.
-
-Consequently, as the electron density increases, the electron plasma frequency increases and the electromagnetic field penetrates less deeply into the plasma. This can lead to a concentration of RF power deposition near the plasma boundary, with a corresponding reduction in the uniformity of the deposited power.
-
-The skin effect is therefore an important consideration in the design and operation of ICP ion sources. It influences the spatial distribution of electron heating, the plasma density profile, and ultimately the uniformity of the ion flux available for extraction.
 \section{Electron heating regimes}
 \label{sec:heating}
- 
-The induced field $E_\theta$ is confined to the skin layer below the window, and the electrons must convert it into thermal energy. A free electron in a uniform oscillating field only oscillates, a quarter period out of phase with the field, and gains no net energy over an RF cycle. Heating requires a process that breaks this phase coherence. Two such processes are distinguished by comparing the electron collision frequency $\nu_m$ with $\omega$, and the electron mean free path $\lambda_m$ and excursion $v_\mathrm{th}/\omega$ with the skin depth $\delta$~\cite{Lieberman2005,Chabert2011}.
- 
-\paragraph{Collisional (ohmic) heating.} When $\lambda_m \ll \delta$, collisions randomise the electron phase within the skin layer. The response is local, $\mathbf{J}(\mathbf{r}) = \sigma\,\mathbf{E}(\mathbf{r})$, and the time-averaged absorbed power density follows from the real part of \cref{eq:skin}:
+
+A free electron in a uniform oscillating field simply oscillates and gains no energy over an RF cycle. To heat the electrons, a mechanism must break the phase relation between the electron and the field. Two mechanisms can be distinguished by comparing $\nu_m$ with $\omega$, and the mean free path $\lambda_m$ and the electron excursion $v_\mathrm{th}/\omega$ with $\delta$~\cite{Lieberman2005,Chabert2011}.
+
+\paragraph{Collisional (ohmic) heating.} When $\lambda_m \ll \delta$, collisions randomise the phase of the electrons inside the skin layer. The response is local, $\mathbf{J}= \sigma\mathbf{E}$, and the time-averaged absorbed power density is
 \begin{equation}
   \label{eq:ohmic}
   p_\mathrm{ohm} = \frac{1}{2}\,\mathrm{Re}(\sigma)\,\abs{E_\theta}^2
   = \frac{\nel e^2}{2m_e}\,\frac{\nu_m}{\nu_m^2+\omega^2}\,\abs{E_\theta}^2 .
 \end{equation}
-For argon at \SI{13.56}{\mega\hertz}, $\nu_m \approx \omega$ is reached at a few pascals; above this pressure ohmic heating dominates and the EEDF is close to Maxwellian.
- 
-\paragraph{Stochastic (collisionless) heating.} At low pressure, $\nu_m \ll \omega$ and $\lambda_m \gg \delta$. A thermal electron then crosses the skin layer in a time comparable to or shorter than the RF period, $v_\mathrm{th}/(\omega\delta) \gtrsim 1$, and samples the field over a finite distance rather than at a point. The current becomes non-local,
-\begin{equation}
-  \label{eq:nonlocal}
-  \mathbf{J}(\mathbf{r}) = \int \sigma(\mathbf{r},\mathbf{r}')\,\mathbf{E}(\mathbf{r}')\,\dd^3 r',
-\end{equation}
-which is the anomalous skin effect~\cite{Kolobov1997}. The field penetrates further than $c/\wpe$ and can even be non-monotonic, and electrons entering the layer at random RF phases leave with a net energy gain. This is often expressed as an effective collision frequency $\nu_\mathrm{eff} = \nu_m + \nu_\mathrm{stoc}$, with $\nu_\mathrm{stoc}$ of order $\bar v_e/\delta$, which can exceed $\nu_m$ below about \SI{1}{\pascal}~\cite{Lieberman2005}. Because energy is deposited in a thin layer but carried by long-range electrons, the EEDF departs from a Maxwellian; this has been measured directly in argon ICPs~\cite{Godyak2002}.
- 
-\paragraph{Non-linear effects.} The force on an electron in the skin layer is $-e(\mathbf{E}_\mathrm{RF} + \mathbf{v}\times\mathbf{B}_\mathrm{RF})$. The magnetic term bends trajectories, alters the time electrons spend in the layer, and drives a ponderomotive force and second-harmonic ($2\omega$) currents. These effects grow at low frequency and high coil current.
- 
-\paragraph{Link to the model.} Because PIC follows individual electrons, both heating mechanisms emerge from the particle motion once a field is imposed (Stage~2, \cref{sec:stage2}). The non-local field structure requires the field to respond to the plasma current (Stages~3--5, \cref{sec:stage3,sec:stage5}), and the $\mathbf{v}\times\mathbf{B}_\mathrm{RF}$ term is added in Stage~6 (\cref{sec:stage6}).
- 
+In argon at \SI{13.56}{\mega\hertz}, $\nu_m \approx \omega$ at a few pascals. Above this pressure, ohmic heating dominates and the EEDF is close to a Maxwellian.
+
+\paragraph{Stochastic (collisionless) heating.} At low pressure, $\nu_m \ll \omega$ and $\lambda_m \gg \delta$. A thermal electron then crosses the skin layer in a time shorter than or comparable to the RF period, $v_\mathrm{th}/(\omega\delta) \gtrsim 1$, so that it experiences the field over a finite distance rather than at a single point. The current becomes non-local, $\mathbf{J}(\mathbf{r}) = \int \sigma(\mathbf{r},\mathbf{r}')\mathbf{E}(\mathbf{r}')\,\dd^3 r'$, a phenomenon known as the anomalous skin effect~\cite{Kolobov1997}. The field penetrates deeper than $c/\wpe$ and may even become non-monotonic, and electrons entering the layer at random phases leave it with a net energy gain. This is often described by an effective collision frequency $\nu_\mathrm{eff} = \nu_m + \nu_\mathrm{stoc}$, where $\nu_\mathrm{stoc}\sim\bar v_e/\delta$ can exceed $\nu_m$ below about \SI{1}{\pascal}~\cite{Lieberman2005}. Since the energy is deposited in a thin layer but carried far away by the electrons, the \ac{EEDF} is not Maxwellian, as measured in argon ICPs~\cite{Godyak2002}.
+
+\paragraph{Non-linear effects.} The magnetic force in the skin layer, $-e\mathbf{v}\times\mathbf{B}_\mathrm{RF}$, bends the electron trajectories and modifies the time that the electrons spend in the layer. It also gives rise to a ponderomotive force and to currents at the second harmonic. These effects become stronger at low frequency and high coil current.
+
+\paragraph{Link to the model.} Since PIC follows each electron, both heating mechanisms emerge naturally from the particle motion once a field is imposed (Stage~2, \cref{sec:stage2}). To capture the non-local structure of the field, the field must respond to the plasma current (Stages~3--5, \cref{sec:stage3,sec:stage5}), and the $\mathbf{v}\times\mathbf{B}_\mathrm{RF}$ term is included in Stage~6 (\cref{sec:stage6}).
+
 \section{The E--H mode transition}
 \label{sec:EH}
- 
-An ICP antenna couples to the plasma in two ways. The RF voltage across the coil, which can reach several kilovolts, couples capacitively through the window (E mode). The coil current couples inductively through the induced $E_\theta$ (H mode). At low power the E mode dominates: density is low (typically $10^{15}$--$10^{16}$\,m$^{-3}$), the discharge is dim, and electrons are heated mainly by the oscillating sheath at the window. As the coil current increases, the discharge jumps to the H mode, with a density one to two orders of magnitude higher and a bright, inductively sustained plasma~\cite{Hopwood1992,Lee2018}.
- 
-The jump follows from the global power balance. In steady state the absorbed power equals the power lost through ion--electron pairs reaching the walls,
+
+An ICP antenna couples to the plasma in two ways: capacitively, through the RF voltage across the coil (E mode), and inductively, through the coil current (H mode). At low power, the E mode dominates: the density is low ($10^{15}$--$10^{16}$\,m$^{-3}$) and the electrons are mainly heated by the oscillating sheath at the window. As the coil current increases, the discharge jumps to the H mode, where the density is one to two orders of magnitude higher~\cite{Hopwood1992,Lee2018}. This jump can be understood from the global power balance,
 \begin{equation}
   \label{eq:powerbalance}
   \Pabs(\nel) = \frac{1}{2}\Rp(\nel)\,I_\mathrm{coil}^2
   = e\,n_s u_B A_\mathrm{eff}\,\varepsilon_T = P_\mathrm{loss}(\nel),
 \end{equation}
-where $A_\mathrm{eff}$ is the effective loss area and $\varepsilon_T$ the total energy lost per ion created. $P_\mathrm{loss}$ is linear in $\nel$, but $\Rp$ is not monotonic. At low density the skin depth exceeds the chamber size and $\Rp$ grows with $\nel$; at high density the field is screened in a thin skin layer and $\Rp$ decreases (as $\nel^{-1/2}$ in the collisional limit). Equilibria are the intersections of the two curves and are stable where $\dd P_\mathrm{loss}/\dd\nel > \dd\Pabs/\dd\nel$. Adding the weak capacitive absorption, the $\Pabs(\nel)$ curve has a stable E-mode branch and a stable H-mode branch separated by an unstable one.
- 
-This structure produces hysteresis. Increasing the current, the discharge stays in the E mode until that branch disappears at $I_{EH}$; decreasing it, the dense plasma sustains itself on the H branch down to $I_{HE} < I_{EH}$. The width of the loop is increased by non-linearities not captured in \cref{eq:powerbalance}: multistep ionisation through argon metastables, changes in the EEDF between modes, and the response of the matching network~\cite{Lee2018}.
- 
-\paragraph{Link to the model and experiment.} The antenna model (\cref{ch:antenna}) contains only inductive coupling, so it describes the H mode alone. All measurements used for validation must therefore be taken in the H mode, and the direction of each power scan is recorded, since within the hysteresis loop the same coil current can correspond to two different plasmas.
+where $A_\mathrm{eff}$ is the effective loss area and $\varepsilon_T$ the energy lost per ion created. $P_\mathrm{loss}$ is linear in $\nel$, whereas $\Rp$ first increases with $\nel$, as long as the skin depth is larger than the chamber, and then decreases (as $\nel^{-1/2}$ in the collisional limit). When the weak capacitive absorption is included, the curve $\Pabs(\nel)$ presents a stable E-mode branch and a stable H-mode branch, separated by an unstable branch. This results in a hysteresis: the transition occurs at a higher current when the power is increased than when it is decreased. The loop is widened by multistep ionisation through metastables, by changes in the EEDF and by the matching network~\cite{Lee2018}.
+
+\paragraph{Link to the model and experiment.} The antenna model only includes the inductive coupling, and therefore only describes the H mode. All the measurements used for validation will thus be taken in the H mode, and the direction of each power scan will be recorded, since inside the hysteresis loop the same coil current can sustain two different plasmas.

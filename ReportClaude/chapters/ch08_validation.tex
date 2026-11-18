@@ -1,47 +1,43 @@
 \chapter{Code--Experiment Comparison and Validation}
 \label{ch:validation}
 
-Validation is the step that turns the code into a predictive tool. A meaningful comparison requires the simulation and the experiment to describe the same plasma, the numerical approximations to be quantified, and the measured and simulated quantities to be defined in the same way. This chapter describes how each of these requirements is met and how agreement is judged.
+A meaningful comparison between the code and the experiment requires three conditions: the simulation and the experiment must describe the same plasma, the effect of the numerical approximations must be quantified, and the measured and simulated quantities must be defined consistently.
 
 \section{Matching simulation and experiment}
 \label{sec:matching}
 
-The simulation uses the geometry of the source (chamber, window, antenna position, extraction region), the measured gas pressure and temperature, and the measured or computed field of the magnet configuration. The drive depends on the stage. Stage~5 is driven by the measured coil current $I_0$, which leaves $\Pabs$, $\Rp$ and $\eta$ as predictions. Stage~2, which needs an absorbed power, is driven by
+The simulation is based on the geometry of the source, the measured gas pressure and temperature, and the measured or computed magnetic field. Stage~5 is driven by the measured coil current $I_0$, so that $\Pabs$, $\Rp$ and $\eta$ are predictions of the model. Stage~2 requires an absorbed power, which is obtained from
 \begin{equation}
   \Pabs = P_\mathrm{fwd} - P_\mathrm{refl} - P_\mathrm{match} - \tfrac{1}{2}R_\mathrm{ant}I_0^2,
 \end{equation}
-where $P_\mathrm{match}$ is the loss in the matching network and the last term the ohmic loss in the antenna, both obtained from measurements without plasma at the same coil current. Running Stage~5 driven by $I_0$ and comparing its computed $\Pabs$ with this estimate is itself a test of RQ4. The gas flow enters the simulation through the neutral density, and the depletion of neutrals by ionisation is checked to be small or included.
+where the losses in the matching network $P_\mathrm{match}$ and in the antenna are measured without plasma at the same coil current. Comparing the $\Pabs$ computed by Stage~5 with this value already constitutes a test of RQ4. The gas flow enters the simulation through the neutral density, and the neutral depletion is either verified to be small or included in the model.
 
 \section{Effect of numerical scaling}
 \label{sec:scalingeffects}
 
-The full-size simulations use permittivity scaling ($k_{\varepsilon_0}>1$) and weight scaling (\cref{sec:speedup}), and the quantities compared with the experiment must be insensitive to both. In the quasi-neutral bulk, $\nel$, $\Te$, $\Vp$ and the EEDF are set by the power balance, ionisation and transport. They are expected to be approximately invariant as long as the sheaths remain thin compared with the plasma. Quantities tied to the sheath and space-charge scale (sheath thickness, potential structure near walls, plasma oscillations) are not invariant and are not used for comparison. The inductive skin depth is invariant if computed with $\mu_0$ (\cref{sec:stage2}). The comparison is therefore restricted to the bulk, at distances of several scaled Debye lengths from the walls.
+The full-size simulations rely on permittivity and weight scaling (\cref{sec:speedup}). In the quasi-neutral bulk, $\nel$, $\Te$, $\Vp$ and the EEDF are determined by the power balance, the ionisation and the transport, and they should therefore remain approximately unchanged as long as the sheaths are thin~\cite{Deguire2026eps}. The quantities associated with the sheaths depend on the scaling and are not compared; the comparison is restricted to the bulk, several scaled Debye lengths away from the walls. The skin depth is unaffected if it is computed with $\mu_0$, an assumption that will be tested. A smaller case will be run for at least three values of $k_{\varepsilon_0}$ (and, separately, of the weight), and the variation of the bulk quantities will provide a numerical uncertainty $\sigma_\mathrm{num}$. If a clear trend appears, the results will be extrapolated to $k_{\varepsilon_0}=1$.
 
-This assumption is tested, not taken for granted. A reduced case is run for at least three values of $k_{\varepsilon_0}$ (and, separately, of the weight) down to the smallest affordable value, and the bulk quantities are compared. The resulting variation is used as a numerical uncertainty $\sigma_\mathrm{num}$, or, if a systematic trend appears, the results are extrapolated to $k_{\varepsilon_0}=1$. The same tests determine whether the electron escape of \cref{sec:escape} is a scaling artefact.
-
-\section{Synthetic diagnostics}
+\section{Synthetic diagnostics and comparison metrics}
 \label{sec:synthetic}
-
-The simulation is sampled in the same way as the probe measures. Along the probe axis, the EEDF, density, mean energy and time-averaged potential are accumulated in small volumes. These volumes are larger than the tip for statistics, but small compared with the gradient length. From the simulated EEDF a synthetic I--V curve can be built by integrating the electron flux to a probe at each retarding potential, adding the simulated ion current and, if desired, the RF oscillation of the plasma potential found in the simulation. Passing the synthetic curve through the same analysis chain as the measurement (\cref{sec:analysis}) makes the comparison independent of the biases of the analysis method: a systematic error in the extraction of $\Te$ or of the EEPF affects both equally. It also gives an estimate of the residual RF distortion expected for the actual probe.
-
-\section{Comparison metrics}
 \label{sec:metrics}
 
-The comparison uses the on-axis profiles $\nel(z)$, $\Te(z)$ and $\Vp(z)$, the EEPF at selected positions, and the global quantities $\Rp$ and $\eta$ as functions of power. For each quantity $Q$ the normalised deviation at each point is
+The simulation is sampled in the same way as the probe. Along the probe axis, the EEDF, the density, the mean energy and the averaged potential are accumulated in small volumes, larger than the tip but small compared with the gradient lengths. From the simulated EEDF, a synthetic I--V curve can be constructed by computing the electron flux to a probe at each retarding potential, and by adding the ion current and, if necessary, the RF oscillation of the plasma potential obtained in the simulation. This synthetic curve is then analysed with the same method as the measurements (\cref{sec:analysis}). In this way, the errors of the analysis method affect both curves identically, and the RF distortion expected for our probe can also be estimated.
+
+The comparison involves the on-axis profiles $\nel(z)$, $\Te(z)$ and $\Vp(z)$, the EEPF at a few positions, and $\Rp$ and $\eta$ as functions of power. For each quantity, the normalised deviation is defined as
 \begin{equation}
-  \chi_i = \frac{Q_i^\mathrm{sim}-Q_i^\mathrm{exp}}{\bigl(\sigma_{\mathrm{exp},i}^2+\sigma_{\mathrm{stat},i}^2+\sigma_{\mathrm{num},i}^2\bigr)^{1/2}},
+  \chi_i = \frac{Q_i^\mathrm{sim}-Q_i^\mathrm{exp}}{\bigl(\sigma_{\mathrm{exp},i}^2+\sigma_{\mathrm{stat},i}^2+\sigma_{\mathrm{num},i}^2\bigr)^{1/2}}.
 \end{equation}
-combining the experimental uncertainty, the statistical noise of the simulation and the numerical-scaling uncertainty. Agreement within uncertainty, the criterion of RQ1, means $\abs{\chi_i}\lesssim 1$--$2$ over the profile, with no systematic trend. Shape and magnitude are judged separately: the profiles are also compared after normalisation to their maxima, because a correct shape with a wrong magnitude points to an error in the power coupling, whereas a wrong shape points to an error in transport or heating location. The EEPF is compared on a logarithmic scale in normalised form, through $T_\mathrm{eff}$ and, where the distribution is clearly bi-Maxwellian, through the two temperatures and the fraction of hot electrons.
+The model is considered in agreement with the experiment (RQ1) if $\abs{\chi_i}\lesssim 1$--$2$ along the profile, without any systematic trend. The shape and the magnitude are examined separately, by also comparing the profiles normalised to their maximum. A correct shape with an incorrect magnitude points to a problem in the power coupling, whereas an incorrect shape indicates a problem in the transport or in the heating location. The EEPF is compared on a logarithmic scale after normalisation, through $T_\mathrm{eff}$ and, for a bi-Maxwellian distribution, through the two temperatures and the fraction of hot electrons.
 
 \section{Interpreting disagreement}
 \label{sec:disagreement}
 
-A disagreement is informative only if its cause can be identified. The staged structure of the model helps here, because each candidate cause corresponds to a specific test:
+A disagreement is only informative if its cause can be identified. Thanks to the staged model, each possible cause can be examined with a dedicated test:
 \begin{itemize}
-  \item \textbf{Missing $\bm B_\mathrm{RF}$ or non-harmonic effects}: compare Stage~5 with Stage~6, and check the $2\omega$ current (criterion for Stage~7, \cref{sec:stage7}).
-  \item \textbf{Cross sections and gas temperature}: vary the cross-section set and the neutral temperature within their uncertainties and check the sensitivity of $\Te$ and the EEDF tail.
-  \item \textbf{Probe perturbation}: the probe and shaft are not in the simulation. Their effect is assessed by measurements with different tip sizes and by including the shaft as a floating conductor in a dedicated simulation if needed.
-  \item \textbf{3D coil effects}: the feed leads and the finite number of turns break the axisymmetry, and their effect is estimated by comparing the ideal-loop coil with a more realistic coil geometry in Stage~4.
-  \item \textbf{Numerical scaling}: covered by the convergence study of \cref{sec:scalingeffects}.
-  \item \textbf{Power accounting}: an error in $P_\mathrm{match}$ or $R_\mathrm{ant}$ affects Stage~2 but not Stage~5 driven by $I_0$, so comparing the two separates circuit errors from plasma errors.
+  \item \textbf{Missing $\bm B_\mathrm{RF}$ or non-harmonic effects}: Stages~5 and~6 are compared, and the $2\omega$ current is examined (\cref{sec:stage7}).
+  \item \textbf{Cross sections and gas temperature}: they are varied within their uncertainties to assess their effect on $\Te$ and on the tail of the EEDF.
+  \item \textbf{Perturbation by the probe}: different tip sizes are compared and, if necessary, the shaft is included as a floating conductor in a simulation.
+  \item \textbf{3D coil effects}: the ideal loops are compared with a more realistic coil including its feed leads in Stage~4.
+  \item \textbf{Numerical scaling}: see \cref{sec:scalingeffects}.
+  \item \textbf{Power accounting}: an error in $P_\mathrm{match}$ or $R_\mathrm{ant}$ affects Stage~2 but not Stage~5 driven by $I_0$, so that a comparison of the two separates the circuit errors from the plasma errors.
 \end{itemize}

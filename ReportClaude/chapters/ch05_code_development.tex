@@ -1,61 +1,29 @@
 \chapter{Code Development Completed: \LePIC{}}
 \label{ch:code}
 
-\LePIC{} is an explicit 3D-3V PIC--MCC code written for this project as a restructured successor of an existing 3D PIC code \todo{name and cite the original code}. The rewrite had three aims: to make the code modular enough that the antenna models of \cref{ch:antenna} can be added and compared without duplicating the core, to improve performance, and to add the physics needed for quantitative comparison of the EEDF, namely energy-conserving interpolation and Coulomb collisions. This chapter describes the code as it stands and the tests used to verify it.
+\LePIC{} is a modular rewrite of the explicit OpenMP/MPI 3D-3V PIC--MCC code LePIC~\cite{Fubiani2017}, described in detail in~\cite{DeguireLePICplus}. The code was rewritten for three reasons. First, the code had to be modular, so that the antenna models of \cref{ch:antenna} could be added and compared without duplicating the core of the code. Second, its performance had to be improved. Third, the physics required for a quantitative comparison of the EEDF, namely the energy-conserving interpolation and the Coulomb collisions, had to be added.
 
 \section{Architecture}
 \label{sec:architecture}
 
-The code is organised in modules with well-defined interfaces (\cref{fig:architecture}). A \emph{species} module holds the particle arrays and their properties (charge, mass, weight). The \emph{grid} module stores the mesh, the material map (metal, dielectric, vacuum) and the field arrays. The \emph{field solver} computes the electrostatic potential, and the \emph{mover} interpolates the fields and advances the particles with the Boris algorithm. The \emph{collisions} module contains the \ac{MCC} and Coulomb operators. The \emph{heating/antenna} module implements the RF power coupling behind a common interface, so that Stage~1, Stage~2 and the later stages are interchangeable through the input file. The \emph{diagnostics}, \emph{I/O} and \emph{restart} modules handle time-averaged moments, distribution functions, energy balances and checkpoints.
-
-Each run is controlled by a structured input file in which the physics options are selected with mode words (for example the heating model, the antenna geometry, or the interpolation scheme). The input is checked when it is read: incompatible options, missing parameters, and violations of the constraints of \cref{eq:picconstraints} for the initial plasma produce an explicit error or warning before the simulation starts. This prevents a class of silent errors in long runs.
-
-\begin{figure}[htbp]
-  \centering
-  \begin{tikzpicture}[
-      mod/.style={draw,rounded corners,fill=uvicblue!8,align=center,minimum width=2.4cm,minimum height=0.8cm,font=\small},
-      core/.style={mod,fill=uvicblue!25,font=\small\bfseries},
-      >={Stealth[length=2mm]}]
-    \node[core] (main) {Main loop};
-    \node[mod, above=0.9cm of main] (input) {Input \& validation\\(mode words)};
-    \node[mod, left=1.2cm of input] (restart) {Restart / I/O};
-    \node[mod, right=1.2cm of input] (diag) {Diagnostics};
-    \node[mod, below left=1.0cm and 0.6cm of main] (species) {Species\\(particles)};
-    \node[mod, below right=1.0cm and 0.6cm of main] (grid) {Grid \&\\material map};
-    \node[mod, below=0.9cm of species] (mover) {Mover\\(interp.\ + Boris)};
-    \node[mod, below=0.9cm of grid] (solver) {Field solver};
-    \node[mod, left=0.4cm of mover] (coll) {Collisions\\(MCC, Coulomb)};
-    \node[mod, right=0.4cm of solver] (ant) {Heating / antenna\\(Stages 1--7)};
-    \draw[->] (input) -- (main);
-    \draw[<->] (restart) -- (main);
-    \draw[->] (main) -- (diag);
-    \draw[<->] (main) -- (species);
-    \draw[<->] (main) -- (grid);
-    \draw[->] (species) -- (mover);
-    \draw[->] (grid) -- (solver);
-    \draw[<->] (mover) -- (solver);
-    \draw[->] (coll) -- (mover);
-    \draw[->] (ant) -- (solver);
-    \draw[->] (ant.south) -- ++(0,-0.4) -| (mover.south);
-  \end{tikzpicture}
-  \caption[Software architecture of \LePIC{}]{Software architecture of \LePIC{}. The heating/antenna module provides the RF field or heating operator through a common interface, so that the stages of \cref{ch:antenna} are interchangeable. \todo{check module names and dependencies against the code}}
-  \label{fig:architecture}
-\end{figure}
+The code is divided into modules: \emph{particles} (particle sets of each species, mover, sorting, injection, heating), \emph{fields} (charge deposition, Poisson solver, electric, magnetic and coil fields), \emph{geometry} (domain and material map), \emph{collisions} (MCC and Coulomb collisions), and \emph{config}, \emph{io} and \emph{simulation} (input, output, restart and main loop). All the RF heating models share the same interface, so that the antenna stage can be selected in the input file, where the physics options are chosen through mode keywords. The input file is validated when it is read: if options are incompatible, if parameters are missing, or if the initial plasma does not satisfy \cref{eq:picconstraints}, the code returns an error or a warning before the simulation starts.
 
 \section{Performance}
 \label{sec:performance}
 
-The performance of \LePIC{} was compared with that of the original code on identical test cases (\cref{tab:performance}). \todo{Describe the main optimisations (e.g.\ memory layout of particle arrays, sorting, removal of redundant loops) and give the profiling breakdown between push, deposition, field solve and collisions.} Multi-rank MPI scaling has not yet been tested systematically. Strong- and weak-scaling tests on the target cluster are scheduled for the first quarter of the plan (\cref{ch:timeline}), because they determine the affordable permittivity scaling and therefore the fidelity of the full-size runs.
+Each MPI rank holds a fraction of the particles and a full copy of the grid, and each OpenMP thread deposits its charge on its own density grid in order to avoid atomic operations. In LePIC, every thread cleared and summed all its grids over the whole mesh at every time step, even in regions without particles, and this cost does not decrease when threads are added. However, after sorting, the particles of each thread occupy a thin slab of the domain. \LePIC{} therefore records which planes were written, and only clears and sums those planes. The particle storage was also reorganised into resizable sets for each species and thread~\cite{DeguireLePICplus}. On an ITER-like negative-ion source case ($128\times96\times192$ mesh, five species, 61 reactions, $7.3\times10^7$ macroparticles, $k_{\varepsilon_0}=36000$), \LePIC{} is 1.6 times faster than LePIC (\cref{tab:performance}), and on Trillium the deposition time per thread decreases from \SI{39}{\milli\second} to \SI{7}{\milli\second}. At steady state, the potentials of the two codes agree within \SI{2.6}{\percent} (rms), and the particle populations within \SI{5}{\percent} for electrons and positive ions. The \SI{10}{\percent} difference observed for \ce{H-} is still under investigation. Strong- and weak-scaling tests on the cluster are planned for the first quarter of the plan (\cref{ch:timeline}), since they will determine how much permittivity scaling is needed.
 
 \begin{table}[htbp]
   \centering
-  \caption{Performance comparison of the original code and \LePIC{}. \todo{fill}}
+  \caption{Mean wall-clock time per time step of LePIC and \LePIC{} on the ITER-like case, between $10^3$ and $5\times10^3$ steps~\cite{DeguireLePICplus}.}
   \label{tab:performance}
-  \begin{tabular}{lccc}
+  \small
+  \begin{tabular}{lcccc}
     \toprule
-    Case & Original (\si{\second}/step) & \LePIC{} (\si{\second}/step) & Speed-up \\
+    Machine & MPI $\times$ OpenMP & LePIC (\si{\milli\second}) & \LePIC{} (\si{\milli\second}) & Speed-up \\
     \midrule
-    \todo{} & & & \\
+    Workstation (2$\times$ Xeon Gold 6346) & 2 ranks $\times$ 16 thr. & 684 & 419 & 1.63 \\
+    Trillium (2$\times$ EPYC 9655) & 8 ranks $\times$ 24 thr. & 175 & 106 & 1.66 \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -63,50 +31,20 @@ The performance of \LePIC{} was compared with that of the original code on ident
 \section{Energy-conserving field interpolation}
 \label{sec:energycons}
 
-In the momentum-conserving scheme, $\bm E$ is computed at the nodes by centred differences of $\phi$ and interpolated to the particle with the trilinear weights used for the charge deposition. In the energy-conserving scheme~\cite{Lewis1970,BirdsallLangdon1991}, the force is instead derived from the gradient of the interpolated potential,
-\begin{equation}
-  \bm E(\bm x_p) = -\sum_{ijk}\phi_{ijk}\,\nabla S(\bm x_p-\bm x_{ijk}).
-\end{equation}
-For \ac{CIC} weighting this means that the $x$ component is the difference of $\phi$ across the cell, weighted linearly in $y$ and $z$ and piecewise-constant in $x$, and similarly for the other components. The total energy, kinetic plus electrostatic, is then conserved in the limit $\Delta t\to 0$, and the finite-grid instability that heats the electrons of a momentum-conserving code when $\Delta x>\lD$ is suppressed. This matters here because permittivity scaling is used to bring $\lD$ close to $\Delta x$, and because spurious electron heating would directly bias the $\Te$ and EEDF used for validation.
+In the momentum-conserving (MC) scheme, $\bm E$ is computed on the nodes from centred differences of $\phi$ and then interpolated to the particles with the same weights as the deposition. In the energy-conserving (EC) scheme~\cite{Lewis1970,Powis2024}, the force is obtained from the gradient of the interpolated potential, $\bm E(\bm x_p) = -\sum_{ijk}\phi_{ijk}\nabla S(\bm x_p-\bm x_{ijk})$. With CIC weighting, each field component is the difference of $\phi$ across the cell, interpolated with the nearest-grid-point method in its own direction and linearly in the two other directions. Energy is then conserved in the limit $\Delta t\to0$, and the finite-grid instability disappears. This property is essential here, because permittivity scaling brings $\lD$ close to $\Delta x$, and any numerical heating would alter the $\Te$ and the EEDF to be compared with the experiment. On the ITER-like case, both schemes give the same large-scale plasma. However, the MC run exhibits ripples with a wavelength of about five cells in the electron density near the extraction region. Their rms amplitude reaches \SI{17}{\percent}, compared with \SI{9.4}{\percent} for EC, which corresponds to the particle noise level. The EC scheme is \SI{6}{\percent} slower per time step, but it will allow coarser meshes to be used~\cite{DeguireLePICplus}.
 
-The implementation was verified with a periodic, collisionless thermal plasma with $\Delta x/\lD$ between \todo{range}. \Cref{fig:energycons} compares the total-energy drift for the two schemes. \todo{Describe the result: drift per plasma period for each scheme, and the value of $\Delta x/\lD$ above which the momentum-conserving scheme heats.}
-
-\begin{figure}[htbp]
-  \centering
-  \fbox{\parbox[c][5cm][c]{0.7\textwidth}{\centering Placeholder: total energy vs time, momentum- vs energy-conserving, for several $\Delta x/\lD$}}
-  \caption{Total-energy drift with momentum-conserving and energy-conserving interpolation.}
-  \label{fig:energycons}
-\end{figure}
-
-\section{Coulomb collisions}
+\section{Coulomb and Monte Carlo collisions}
 \label{sec:coulomb}
 
-At the densities of the D-Pace source in H mode ($\nel\sim10^{17}$--$10^{18}$\,\si{\per\cubic\metre}) electron--electron collisions populate the low-energy part of the EEDF and compete with the non-local heating that depletes it~\cite{Godyak2002}. They must be included if the simulated EEDF is to be compared with Druyvesteyn measurements. \LePIC{} uses a binary collision method~\cite{TakizukaAbe1977,Nanbu1997}: in each cell the particles are randomly paired, and each pair is scattered in its centre-of-mass frame by an angle $\theta$ drawn from the distribution that reproduces the cumulative effect of many small-angle Coulomb collisions during $\Delta t$. In the Takizuka--Abe formulation~\cite{TakizukaAbe1977}, $\delta = \tan(\theta/2)$ is a Gaussian random variable with variance
-\begin{equation}
-  \langle\delta^2\rangle = \frac{q_\alpha^2 q_\beta^2\, n\,\ln\Lambda}{8\pi\varepsilon_0^2\,\mu_{\alpha\beta}^2\,u^3}\,\Delta t,
-\end{equation}
-where $u$ is the relative speed, $\mu_{\alpha\beta}$ the reduced mass, $n$ the density of the target species and $\ln\Lambda$ the Coulomb logarithm. The azimuthal scattering angle is uniform. Momentum and energy are conserved exactly in each pair. \todo{Confirm which formulation (Takizuka--Abe or Nanbu) is implemented, and which species pairs (e--e, e--i, i--i) are included.}
+At the densities of the D-Pace source in H mode ($\nel\sim10^{17}$--$10^{18}$\,\si{\per\cubic\metre}), electron--electron collisions populate the low-energy part of the EEDF, whereas the non-local heating depletes it~\cite{Godyak2002}. These collisions are therefore required to compare the simulated EEDF with the Druyvesteyn measurements. \LePIC{} employs the binary method of Nanbu~\cite{Nanbu1997,NanbuYonemura1998}. In each thread, the particles are paired randomly, and each pair is scattered in its centre-of-mass frame by an angle that represents the cumulative effect of many small-angle collisions during $\Delta t$. Momentum and energy are exactly conserved for each pair. The parameter $A_{\alpha\beta}\propto n\,(q_\alpha q_\beta/\varepsilon_0\mu_{\alpha\beta})^2\ln\Lambda$ is computed for each pair of species, and the Coulomb logarithm is based on the global temperature of each species. At present, the code uses the scaled $\varepsilon_0$, which reduces the collision rate by $k_{\varepsilon_0}^2$. \todo{Decide whether the physical $\varepsilon_0$ should be used in the collision operator when $k_{\varepsilon_0}\neq1$.} The operator will be verified with the relaxation of an anisotropic electron population ($T_\parallel\neq T_\perp$), compared with the analytical rate.
 
-\todo{Should $\varepsilon_0$ in this expression be the physical or the scaled value when $k_{\varepsilon_0}\neq1$? State the choice made, since it changes the collision rate by $k_{\varepsilon_0}^2$.}
+For electron--argon collisions, the Phelps cross sections from LXCat~\cite{Phelps1999} are used: elastic collisions, excitation, and ionisation with a threshold of \SI{15.76}{\electronvolt}. For ion--neutral collisions, isotropic elastic scattering and resonant charge exchange are included, the latter modelled as backward scattering in the centre-of-mass frame, and the neutrals are sampled at the gas temperature. The collisions are selected with the null-collision method, and the scattering follows \citet{Vahedi1995}. \todo{Confirm the excitation levels, the scattering model and the neutral temperature.}
 
-The operator was verified by the relaxation of an initially anisotropic electron population ($T_\parallel\neq T_\perp$) in a homogeneous plasma. The relaxation rate was compared with the analytic rate~\cite{TakizukaAbe1977} (\cref{fig:coulomb}). \todo{Give the result.}
-
-\begin{figure}[htbp]
-  \centering
-  \fbox{\parbox[c][5cm][c]{0.7\textwidth}{\centering Placeholder: $T_\parallel$, $T_\perp$ vs time, simulation and theory}}
-  \caption{Temperature-anisotropy relaxation by Coulomb collisions.}
-  \label{fig:coulomb}
-\end{figure}
-
-\section{Monte Carlo collisions in argon}
-\label{sec:mcc}
-
-Electron--argon collisions use the Phelps cross-section set from LXCat~\cite{Phelps1999}, which contains elastic momentum transfer, excitation, and ionisation (threshold \SI{15.76}{\electronvolt}). Ion--neutral collisions include isotropic elastic scattering and resonant charge exchange, the latter modelled as backward scattering in the centre-of-mass frame. The target neutrals are sampled from a Maxwellian at the gas temperature. Collisions are selected with the null-collision method~\cite{Vahedi1995}, which avoids evaluating the cross sections of every particle at every step. Scattering after electron--neutral collisions follows the prescriptions of \citet{Vahedi1995}: the electron loses the threshold energy and, for ionisation, the remaining energy is shared between the scattered and the ejected electron. \todo{Confirm the excitation levels used (single lumped level or several), the scattering model (isotropic or anisotropic), and the neutral temperature.}
-
-\section{Verification test suite}
+\section{Verification and restart}
 \label{sec:verification}
+\label{sec:restart}
 
-Each physics module is verified against an analytic result (\cref{tab:verification}). The tests are kept as a regression suite and rerun after every major change, so that a later modification (for example the addition of a new antenna stage) cannot silently break an earlier capability.
+Each physics module is compared with an analytical result (\cref{tab:verification}). These tests are kept and repeated after every major change, in order to ensure that a new antenna stage does not break a feature that worked previously.
 
 \begin{table}[htbp]
   \centering
@@ -115,19 +53,16 @@ Each physics module is verified against an analytic result (\cref{tab:verificati
   \small
   \begin{tabularx}{\textwidth}{l X X l}
     \toprule
-    Test & Quantity checked & Analytic reference & Result \\
+    Test & Quantity checked & Reference & Result \\
     \midrule
-    Plasma oscillation & frequency & $\wpe$ & \todo{} \\
-    Landau damping & damping rate & linear theory & \\
-    Sheath / Bohm flux & ion flux at wall & $\nel u_B$ & \\
-    Ambipolar diffusion & decay time & $D_a$ & \\
-    Energy conservation & total energy drift & $\Delta W/W \to 0$ & \\
-    Coulomb relaxation & $T_\parallel, T_\perp$ vs time & Spitzer rate & \\
+    LePIC benchmark & potential, populations & LePIC~\cite{DeguireLePICplus} & \SI{2.6}{\percent} rms \\
+    Finite-grid instability & density ripples, MC vs EC & particle noise~\cite{DeguireLePICplus} & suppressed by EC \\
+    $\varepsilon_0$ scaling (LePIC, 1D) & $\nel$, $\Te$, $\phi$ profiles & analytic model~\cite{Deguire2026eps} & $<\SI{2.5}{\percent}$ \\
+    Plasma oscillation, Landau damping & frequency, damping rate & $\wpe$, linear theory & planned \\
+    Sheath, ambipolar diffusion & wall flux, decay time & $\nel u_B$, $D_a$ & planned \\
+    Coulomb relaxation & $T_\parallel, T_\perp$ vs time & Spitzer rate & planned \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
-\section{Restart and reproducibility}
-\label{sec:restart}
-
-Three-dimensional runs extend beyond the wall-time limit of a single job, so they are split into segments connected by checkpoints. A checkpoint must contain the complete state of the simulation: particles, fields, surface charges, random-number-generator state, and the internal state of the heating and antenna models. Testing revealed that the RF phase counter \texttt{nstep\_RF} and the current field amplitude \texttt{E0\_RF} of the Stage~2 model were not written to the checkpoint. On restart, the RF phase was reset and the amplitude restarted from its initial value, which produced a transient in the absorbed power after every restart. Both variables are now saved and restored. The correction was verified by comparing a run interrupted and restarted with an uninterrupted run, which give \todo{identical / statistically identical} results. Every new stateful component of the antenna model (for example the accumulated harmonic currents of Stage~3 and the field amplitude $\cA$ of Stage~5) will be added to the checkpoint and checked with the same test.
+3D simulations last longer than the maximum duration of a single job, and they are therefore split into several jobs with checkpoints. A checkpoint must contain the complete state of the simulation: particles, fields, surface charges, the state of the random number generator, and the state of the heating and antenna models. During the tests, we found that the RF phase counter \texttt{nstep\_RF} and the field amplitude \texttt{E0\_RF} of Stage~2 were not saved in the checkpoint, which produced a jump in the absorbed power after every restart. Both are now saved and restored. In the Stage~2 run of \cref{sec:stage2results}, split into three jobs, each restart only produces a jump of \SIrange{3}{5}{\percent} in $E_0$, which vanishes after two RF periods, while the density and the wall currents continue smoothly. A direct comparison with an uninterrupted run remains to be done. Every new variable of the antenna model that must be preserved between time steps (the harmonic currents of Stage~3, the field amplitude $\cA$ of Stage~5) will be added to the checkpoint and verified with the same test.

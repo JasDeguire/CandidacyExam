@@ -1,0 +1,11 @@
+/*
+# ...except the report sources
+!/.gitignore
+!/main.tex
+!/preamble.tex
+!/references.bib
+!/chapters/
+!/frontmatter/
+!/Images/
+# Optional: keep the compiled PDF so it can be viewed on GitHub
+!/main.pdf

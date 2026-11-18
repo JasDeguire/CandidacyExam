@@ -22,10 +22,16 @@
 
 \pagenumbering{roman}
 \input{frontmatter/abstract}
+\setcounter{tocdepth}{1}   % sections only, keeps the ToC to one page
+\begingroup\singlespacing
 \tableofcontents
-\listoffigures
-\listoftables
+\endgroup
+% \listoffigures   % removed to meet the 35-page limit
+% \listoftables
+\begingroup\singlespacing
 \input{frontmatter/abbreviations}
+\input{frontmatter/symbols}
+\endgroup
 
 \cleardoublepage
 \pagenumbering{arabic}
@@ -43,10 +49,12 @@
 \cleardoublepage
 \phantomsection
 \addcontentsline{toc}{chapter}{Bibliography}
+\begingroup\singlespacing
 \bibliographystyle{unsrtnat}   % numbered in order of citation, like the example
 \bibliography{references}
+\endgroup
 
-% \appendix
-% \input{chapters/appA_derivations}
+\appendix
+\input{chapters/appA_antenna_derivation}
 
 \end{document}
