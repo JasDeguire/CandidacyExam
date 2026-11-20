@@ -1,7 +1,7 @@
 \chapter{Project Timeline}
 \label{ch:timeline}
 
-The remaining work is organised in two parallel tracks, the code and the experiment, which converge in the validation phase (\cref{fig:gantt}). On the code side, the MPI scaling tests and Stage~3 will be completed first, since all the subsequent stages depend on them. Stages~4 to~6 will then be developed. In parallel, the RF-compensated probe will be designed and tested, and the scans without magnets will be performed while Stage~4 is being developed. The scans with magnets will thus be available when Stage~5 is ready, and each stage will be published upon completion.
+The remaining work follows two parallel tracks, code and experiment, which meet in the validation (\cref{fig:gantt}). The MPI scaling tests and Stage~3 come first, since all later stages depend on them, followed by Stages~4 to~6. In parallel, the RF-compensated probe will be built and tested, and the scans without magnets performed during Stage~4, so that the scans with magnets are ready when Stage~5 is. Each stage will be published when completed.
 
 \begin{figure}[htbp]
 \centering
@@ -45,7 +45,7 @@ The remaining work is organised in two parallel tracks, the code and the experim
 
 \section{Risks and fallbacks}
 \label{sec:risks}
-The main risks are summarised in \cref{tab:risks}. The most critical is the convergence of the Stage~5 iteration, the main original contribution. The staged approach mitigates this risk: with Stages~2 and~3 alone, a comparison of the prescribed-field heating with the measured plasma, together with a quantification of the non-locality, can already be published.
+The main risks are listed in \cref{tab:risks}. The most critical is the convergence of the Stage~5 iteration, the main original contribution. The staged approach reduces this risk: Stages~2 and~3 alone already allow a published comparison of prescribed-field heating with the measured plasma, with a quantification of the non-locality.
 \begin{table}[htbp]
   \centering
   \caption{Main project risks and fallback plans.}
@@ -66,7 +66,7 @@ The main risks are summarised in \cref{tab:risks}. The most critical is the conv
 
 \section{Planned publications}
 \label{sec:publications}
-The study of the $\varepsilon_0$ scaling has already been published~\cite{Deguire2026eps}, and the \LePIC{} code paper (performance and energy-conserving scheme) is under review~\cite{DeguireLePICplus}. The planned publications are:
+The $\varepsilon_0$ scaling study is published~\cite{Deguire2026eps}, and the \LePIC{} code paper (performance and energy-conserving scheme) is under review~\cite{DeguireLePICplus}. The planned publications are:
 \begin{enumerate}
   \item \LePIC{} code paper (under review), followed by the Coulomb-collision and verification results.
   \item Prescribed vs self-consistent antenna models: when prescribed-field heating fails.
@@ -76,7 +76,7 @@ The study of the $\varepsilon_0$ scaling has already been published~\cite{Deguir
 
 \section{Minimum viable thesis}
 \label{sec:mvt}
-Should Stage~5 be delayed or fail to converge, the thesis would still be complete with the following parts, which only require Stages~1 to~3:
+If Stage~5 is delayed or does not converge, the thesis would still be complete with the following parts, which only need Stages~1 to~3:
 \begin{enumerate*}[label=(\roman*)]
   \item the verified \LePIC{} code (\cref{ch:code}, Paper~1);
   \item the Stage~2 model with the Stage~3 effective-conductivity analysis, which quantifies where the prescribed-field picture fails (partial answer to RQ3);

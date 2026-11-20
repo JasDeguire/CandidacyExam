@@ -49,12 +49,13 @@
 \cleardoublepage
 \phantomsection
 \addcontentsline{toc}{chapter}{Bibliography}
-\begingroup\singlespacing
+\begingroup\singlespacing\small
 \bibliographystyle{unsrtnat}   % numbered in order of citation, like the example
 \bibliography{references}
 \endgroup
 
 \appendix
+\crefalias{chapter}{appendix}
 \input{chapters/appA_antenna_derivation}
 
 \end{document}

@@ -4,13 +4,13 @@
 \section{Gap in current models}
 \label{sec:gap}
 
-In kinetic models of RF ion sources, the antenna is almost always treated as a given heat source. The RF power is represented either by an imposed volumetric heating (Stage~1 in \cref{ch:antenna}) or by an inductive field of prescribed shape, scaled to a target power (Stage~2)~\cite{Fubiani2017}. In both cases, the location and the structure of the heating are inputs of the model rather than results. Such a model is therefore unable to predict:
+In kinetic models of RF ion sources, the antenna is almost always a given heat source: an imposed volumetric heating (Stage~1 in \cref{ch:antenna}) or a prescribed inductive field scaled to a target power (Stage~2)~\cite{Fubiani2017}. The location and structure of the heating are inputs, not results, so such a model cannot predict:
 \begin{itemize}
-  \item the plasma resistance $\Rp$ and the coupling efficiency $\eta$ (\cref{eq:efficiency}), which require the relation between the coil current and the absorbed power;
-  \item the structure of the skin layer, which at low pressure depends on the non-local electron kinetics (\cref{sec:heating}) and is in general not exponential~\cite{Kolobov1997,Godyak1997};
-  \item the evolution of the heating with the density, the magnetic configuration and the frequency. For instance, a static magnetic field modifies the electron trajectories in the skin layer, and therefore the effective conductivity.
+  \item the plasma resistance $\Rp$ and the coupling efficiency $\eta$ (\cref{eq:efficiency}), which require the relation between coil current and absorbed power;
+  \item the structure of the skin layer, which at low pressure depends on the non-local kinetics (\cref{sec:heating}) and is in general not exponential~\cite{Kolobov1997,Godyak1997};
+  \item the change of the heating with density, magnetic configuration and frequency; for example, a static magnetic field changes the trajectories in the skin layer, and therefore the effective conductivity.
 \end{itemize}
-Self-consistent inductive fields are standard in fluid and hybrid models~\cite{Kushner2009}, but these models do not provide the EEDF from first principles. Moreover, the planar-antenna geometry of the D-Pace source is three-dimensional near the coil: the coil has a finite number of turns with feed leads, the cusp or Halbach magnets break the axial symmetry, and the extraction region is located far from the heating zone. What is missing is therefore a 3D kinetic model in which the inductive field is driven by the coil current and responds to the plasma, validated against measurements in the same source.
+Self-consistent inductive fields are standard in fluid and hybrid models~\cite{Kushner2009}, but these models do not give the EEDF from first principles. Moreover, the D-Pace source is three-dimensional near the coil: the coil has a few turns with feed leads, the cusp or Halbach magnets break the symmetry, and the extraction is far from the heating zone. What is missing is a 3D kinetic model in which the inductive field is driven by the coil current and responds to the plasma, validated in the same source.
 
 \section{Research questions}
 \label{sec:rq}
@@ -20,7 +20,7 @@ Self-consistent inductive fields are standard in fluid and hybrid models~\cite{K
   \item Under which pressure and power conditions does the heating become non-local, and how large is the error of a prescribed-field model in these conditions?
   \item Can the model predict $\Rp$ and $\eta$ from the coil current alone?
 \end{enumerate}
-Each question can be tested. For RQ1, the on-axis profiles will be compared with the probe data using the metrics of \cref{sec:metrics}. For RQ2, the simulated heating maps and EEDFs, together with the measured EEDFs, will be compared between the magnet configurations at the same power and pressure. For RQ3, Stage~2 and Stage~5 will be compared in the same conditions, and the non-locality will be quantified through $v_\mathrm{th}/(\omega\delta)$ and through the difference between the effective conductivity $\csig$ and the cold-plasma value (\cref{eq:skin}). For RQ4, the computed $\Rp$ and $\eta$ will be compared with the values obtained from the measured coil current and forward power.
+For RQ1, the on-axis profiles will be compared with the probe data with the metrics of \cref{sec:metrics}. For RQ2, the simulated heating maps and EEDFs and the measured EEDFs will be compared between magnet configurations at the same power and pressure. For RQ3, Stages~2 and~5 will be compared in the same conditions, and the non-locality will be measured by $v_\mathrm{th}/(\omega\delta)$ and by the difference between $\csig$ and the cold-plasma value (\cref{eq:skin}). For RQ4, the computed $\Rp$ and $\eta$ will be compared with those from the measured coil current and forward power.
 
 \section{Novelty and significance}
 \label{sec:novelty}
@@ -31,6 +31,6 @@ The original contributions of this work are:
   \item a self-consistent 3D PIC model of a planar-antenna ICP driven by the coil current; and
   \item an experimental dataset on the D-Pace/TRIUMF source, measured with an RF-compensated probe and designed for comparison with the model.
 \end{enumerate*}
-Each of these ingredients already exists on its own. The novelty lies in combining them in a 3D kinetic model driven by the coil current, and in comparing the successive levels of antenna modelling with a dataset specifically designed to test them.
+Each ingredient exists on its own; the novelty is to combine them in a 3D kinetic model driven by the coil current, and to compare the successive levels of antenna modelling with a dataset designed to test them.
 
-A model that predicts the plasma from the coil current, rather than from an assumed power deposition, becomes a design tool. It can be used to evaluate modifications of the antenna geometry, of the window and of the magnets before building the hardware, and to identify operating conditions that improve the coupling efficiency or the uniformity of the plasma at the extraction aperture. For D-Pace and TRIUMF, it may also help to address practical issues such as the decrease of the beam current observed in the \SI{13.56}{\mega\hertz} negative-ion source~\cite{George_2025}. The model is validated in argon because its cross sections are well known and its chemistry is simple, so that the discrepancies can be attributed to the field and transport treatment. Once validated, the field model does not depend on the gas and can be applied to hydrogen and \ce{H-} production~\cite{Kraus2012,Lettry2014}.
+A model that predicts the plasma from the coil current, rather than from an assumed power deposition, becomes a design tool. It can evaluate changes of the antenna, window and magnets before building them, and find operating conditions that improve the coupling or the uniformity at the extraction. For D-Pace and TRIUMF, it may also help with issues such as the decrease of the beam current in the \SI{13.56}{\mega\hertz} negative-ion source~\cite{George_2025}. We validate in argon because its cross sections are well known and its chemistry is simple, so that discrepancies can be attributed to the field and transport. The field model does not depend on the gas and can then be applied to hydrogen and \ce{H-} production~\cite{Kraus2012,Lettry2014}.

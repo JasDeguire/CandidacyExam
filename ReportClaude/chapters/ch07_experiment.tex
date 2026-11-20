@@ -1,12 +1,12 @@
 \chapter{Experimental Programme and RF-Compensated Langmuir Probe}
 \label{ch:experiment}
 
-The aim of the experimental programme is to provide a dataset that can be directly compared with the model, and the experiments are therefore designed around the simulation. Every quantity needed to set up a simulation (geometry, gas, pressure, magnet configuration, coil current or absorbed power) is measured, and every quantity used for the comparison ($\nel$, $\Te$, $\Vp$, $\Vf$, EEPF, $\Rp$, $\eta$) is measured along the same axis as in the simulation.
+The experiments are designed around the simulation, to give a dataset that can be compared directly with the model. Every input of a simulation (geometry, gas, pressure, magnets, coil current or absorbed power) is measured, and every compared quantity ($\nel$, $\Te$, $\Vp$, $\Vf$, EEPF, $\Rp$, $\eta$) is measured along the same axis as in the simulation.
 
 \section{Ion source and experimental setup}
 \label{sec:setup}
 
-The measurements are performed on the D-Pace \SI{13.56}{\mega\hertz} ICP ion source (\cref{fig:setupSource}). The planar antenna is located outside the chamber, behind a circular dielectric window, and is connected to a matching network. It is a three-turn coil, with turns of radii \SI{15}{\milli\metre}, \SI{27.5}{\milli\metre} and \SI{40}{\milli\metre}. Three magnetic configurations can be installed: no magnets, multicusp, and Halbach cylinder. Argon is injected through a mass-flow controller \todo{pumping system, flow controller model and range}. For each operating point, the forward and reflected RF power, the coil current and voltage, the pressure and the gas flow are recorded. The difference between the antenna resistance with and without plasma gives $\Rp$, and hence $\eta$. \todo{Antenna conductor size and turn spacing, window material and thickness, chamber dimensions, matching network, and coil current/voltage measurement.}
+The measurements are performed on the D-Pace \SI{13.56}{\mega\hertz} ICP ion source (\cref{fig:setupSource}). The planar antenna, a three-turn coil with radii of \SI{15}{}, \SI{27.5}{} and \SI{40}{\milli\metre}, is outside the chamber behind a circular dielectric window and is connected to a matching network. Three magnetic configurations can be installed: no magnets, multicusp, and Halbach cylinder. The source is operated in argon between \SI{10}{} and \SI{20}{\milli\torr}, with \SIrange{0.5}{1}{\kilo\watt} delivered to the antenna, and argon is injected through a mass-flow controller. For each operating point, the forward and reflected power, the coil current and voltage, the pressure and the gas flow are recorded. The antenna resistance with and without plasma gives $\Rp$, and hence $\eta$.
 
 \begin{figure}[htbp]
   \centering
@@ -18,38 +18,38 @@ The measurements are performed on the D-Pace \SI{13.56}{\mega\hertz} ICP ion sou
 \section{RF-compensated Langmuir probe design}
 \label{sec:probe}
 
-In an ICP, the plasma potential oscillates at the RF frequency and its harmonics, because of the residual capacitive coupling between the coil and the plasma. If the probe is held at a fixed bias, the voltage across its sheath oscillates. Since the electron current depends exponentially on this voltage (\cref{eq:ElectronProbe}), the time-averaged I--V curve is distorted: the transition region is broadened, $\Te$ is overestimated and $\Vf$ is shifted towards more negative values~\cite{Godyak1990,Sudit1994}. The second derivative used to obtain the EEPF is particularly sensitive to this distortion. The principle of the compensation is to force the potential of the probe tip to follow the oscillations of the plasma potential. The tip is connected to the measurement circuit through chokes, which present a high impedance at the fundamental frequency and its harmonics, and it is capacitively coupled to a larger floating reference electrode, which lowers the RF impedance between the tip and the plasma. The compensation is effective if~\cite{Godyak1990,Sudit1994}
+In an ICP, the plasma potential oscillates at the RF frequency and its harmonics because of the residual capacitive coupling. With a fixed probe bias, the sheath voltage oscillates, and since the electron current depends exponentially on it (\cref{eq:ElectronProbe}), the averaged I--V curve is distorted: the transition is broadened, $\Te$ is overestimated and $\Vf$ is shifted negative~\cite{Godyak1990,Sudit1994}. The second derivative used for the EEPF is especially sensitive. Compensation forces the tip potential to follow the plasma potential: the tip is connected to the circuit through chokes with a high impedance at the fundamental and harmonics, and capacitively coupled to a larger floating electrode that lowers the RF impedance to the plasma. It is effective if~\cite{Godyak1990,Sudit1994}
 \begin{equation}
   \abs{Z_\mathrm{choke}} \gg \abs{Z_\mathrm{sheath}}, \qquad
   \frac{e\,\abs{\tilde V_\mathrm{tip} - \tilde V_\mathrm{p}}}{k_B\Te} \lesssim 0.5 .
   \label{eq:compensation}
 \end{equation}
 
-\paragraph{Design estimate.} Near the floating potential, the sheath behaves as a resistance $R_\mathrm{sh}\approx k_B\Te/(e I_{i_{sat}})$ in parallel with a capacitance. For a cylindrical tip of radius \SI{0.1}{\milli\metre} and length \SI{5}{\milli\metre}, in argon at $\nel=\SI{e17}{\per\cubic\metre}$ and $\Te=\SI{3}{\electronvolt}$, \cref{eq:IonCurrentProbe} gives $I_{i_{sat}}\approx\SI{80}{\micro\ampere}$ and $R_\mathrm{sh}\approx\SI{40}{\kilo\ohm}$. A reference electrode with an area one hundred times larger reduces the sheath impedance to a few hundred ohms. For $\tilde V_\mathrm{p}\sim\SI{30}{\volt}$, \cref{eq:compensation} requires $\abs{Z_\mathrm{choke}}/\abs{Z_\mathrm{sheath}}\gtrsim 20$, which corresponds to at least about \SI{10}{\kilo\ohm} at each harmonic. Self-resonant inductors tuned at \SI{13.56}{\mega\hertz} and \SI{27.12}{\mega\hertz} can provide tens to hundreds of kilohms. These estimates will be updated once $\tilde V_\mathrm{p}$ and the density have been measured.
+\paragraph{Design estimate.} Near the floating potential, the sheath is a resistance $R_\mathrm{sh}\approx k_B\Te/(e I_{i_{sat}})$ in parallel with a capacitance. For a tip of radius \SI{0.1}{\milli\metre} and length \SI{5}{\milli\metre}, in argon at $\nel=\SI{e17}{\per\cubic\metre}$ and $\Te=\SI{3}{\electronvolt}$, \cref{eq:IonCurrentProbe} gives $I_{i_{sat}}\approx\SI{80}{\micro\ampere}$ and $R_\mathrm{sh}\approx\SI{40}{\kilo\ohm}$. A reference electrode one hundred times larger brings the sheath impedance to a few hundred ohms. For $\tilde V_\mathrm{p}\sim\SI{30}{\volt}$, \cref{eq:compensation} requires $\abs{Z_\mathrm{choke}}/\abs{Z_\mathrm{sheath}}\gtrsim 20$, i.e.\ at least about \SI{10}{\kilo\ohm} at each harmonic, which self-resonant inductors at \SI{13.56}{} and \SI{27.12}{\mega\hertz} can provide. These estimates will be updated once $\tilde V_\mathrm{p}$ and the density are measured.
 
-\paragraph{Tip, shaft and bench tests.} In these conditions, $r_\mathrm{p}/\lD\approx 2.5$, which lies between the \ac{OML} and thin-sheath limits. The tip is made of tungsten because of its resistance to sputtering, and it can be cleaned by ion bombardment between sweeps. The chokes are placed inside the shaft, as close to the tip as possible, to minimise the stray capacitance, and the shaft is kept as thin as possible to limit the perturbation of the plasma. The probe is mounted on a linear stage that moves it along the axis, from the window to the extraction region. Before installation, the choke impedance will be measured with a network analyser between \SI{1}{\mega\hertz} and \SI{100}{\mega\hertz}, including the stray capacitance of the complete probe. In the plasma, the compensated probe will be compared with the same probe with the chokes bypassed. The compensated curve should yield a lower $\Te$, a more positive $\Vf$, and a $\Te$ that no longer changes when the choke impedance is further increased.
+\paragraph{Tip, shaft and bench tests.} Here $r_\mathrm{p}/\lD\approx 2.5$, between the \ac{OML} and thin-sheath limits. The tungsten tip resists sputtering and can be cleaned by ion bombardment between sweeps. The chokes sit in the shaft, as close to the tip as possible, to minimise stray capacitance, and the shaft is kept thin to limit the perturbation. A linear stage moves the probe along the axis, from the window to the extraction. Before installation, the choke impedance of the complete probe will be measured with a network analyser between \SI{1}{} and \SI{100}{\mega\hertz}. In the plasma, the compensated probe will be compared with the same probe with chokes bypassed: it should give a lower $\Te$, a more positive $\Vf$, and a $\Te$ that no longer changes when the choke impedance is increased.
 
 \section{Data analysis}
 \label{sec:analysis}
 
-Each I--V curve is averaged over many sweeps and analysed as described in \cref{sec:IVanalysis}. The ion current is fitted with the \ac{OML} or a thin-sheath model, depending on $r_\mathrm{p}/\lD$, and extrapolated into the transition region. $\Te$ is then obtained from the slope of $\ln I_e$, $\Vp$ from the maximum of $\dd I/\dd V$, and $\nel$ from the ion saturation current, which is compared with the electron current at $\Vp$. The \ac{EEPF} is obtained with the Druyvesteyn formula~\cite{Druyvesteyn1930}, valid for an isotropic EEDF and a convex probe:
+Each I--V curve is averaged over many sweeps and analysed as in \cref{sec:IVanalysis}. The ion current is fitted with the \ac{OML} or thin-sheath model, depending on $r_\mathrm{p}/\lD$, and extrapolated into the transition region. $\Te$ comes from the slope of $\ln I_e$, $\Vp$ from the maximum of $\dd I/\dd V$, and $\nel$ from the ion saturation current, checked against the electron current at $\Vp$. The \ac{EEPF} is obtained with the Druyvesteyn formula~\cite{Godyak2011,Godyak1990}, valid for an isotropic EEDF and a convex probe:
 \begin{equation}
   g_e(\varepsilon) = \frac{2m_e}{e^2 A_\mathrm{p}}\sqrt{\frac{2e V}{m_e}}\,\frac{\dd^2 I_e}{\dd V^2},
   \qquad g_p(\varepsilon) = \varepsilon^{-1/2}g_e(\varepsilon),
   \label{eq:druyvesteyn}
 \end{equation}
-where $V = \Vp - V_B$ and $\varepsilon = eV$. We verify that the density $\nel = \int g_e\,\dd\varepsilon$ and the effective temperature $T_\mathrm{eff} = \frac{2}{3}\nel^{-1}\int\varepsilon g_e\,\dd\varepsilon$ agree with the values obtained from the I--V curve. The second derivative is computed with a Savitzky--Golay filter, whose width limits the resolution at low energy and will be reported together with the EEPF.
+where $V = \Vp - V_B$ and $\varepsilon = eV$. We check that $\nel = \int g_e\,\dd\varepsilon$ and $T_\mathrm{eff} = \frac{2}{3}\nel^{-1}\int\varepsilon g_e\,\dd\varepsilon$ agree with the I--V values. The second derivative uses a Savitzky--Golay filter, whose width limits the low-energy resolution and will be reported with the EEPF.
 
-\paragraph{Error budget and magnetised regions.} The main sources of error are the probe area (which affects $\nel$), the value of $\Vp$ (the origin of the energy axis of the EEPF), the subtraction of the ion current (the high-energy tail), the residual RF distortion ($\Te$ and the low-energy part of the EEPF), and the statistical noise. Each of them is estimated separately and combined into the uncertainty used in \cref{sec:metrics}. The electron Larmor radius at \SI{3}{\electronvolt} in \SI{10}{\milli\tesla} is about \SI{0.6}{\milli\metre}, comparable to the size of the probe. Where the cusp or Halbach field is strong, the electron collection is reduced and becomes anisotropic. In these regions, only $\Vf$, the density from the ion current and, with care, $\Te$ will be used, and the points where the Larmor radius is smaller than about ten probe radii will be flagged.
+\paragraph{Error budget and magnetised regions.} The main errors come from the probe area ($\nel$), the value of $\Vp$ (origin of the EEPF energy axis), the ion-current subtraction (high-energy tail), the residual RF distortion ($\Te$, low-energy EEPF) and the noise. Each is estimated separately and combined into the uncertainty of \cref{sec:metrics}. The electron Larmor radius at \SI{3}{\electronvolt} in \SI{10}{\milli\tesla} is about \SI{0.6}{\milli\metre}, comparable to the probe, so where the cusp or Halbach field is strong the collection is reduced and anisotropic. There, only $\Vf$, the ion-current density and, with care, $\Te$ will be used, and points where the Larmor radius is below about ten probe radii will be flagged.
 
 \section{Parameter scan}
 \label{sec:scan}
 
-The parameter scan (\cref{tab:scan}) is designed to answer the research questions. The magnetic configurations address RQ2. The pressure scan extends from the collisional regime ($\nu_m\gtrsim\omega$) to the non-local regime ($\nu_m\ll\omega$) for RQ3. The power scan, performed in H mode only and with the direction of the scan recorded (\cref{sec:EH}), provides $\Rp$ and $\eta$ for RQ4. The measurements will start with the configuration without magnets, since it is the simplest to simulate and the probe is not affected by the magnetic field.
+The scan (\cref{tab:scan}) follows the research questions: the magnetic configurations address RQ2, the pressure scan covers the collisional and non-local regimes for RQ3, and the power scan, in H mode only and with its direction recorded (\cref{sec:EH}), gives $\Rp$ and $\eta$ for RQ4. The measurements start without magnets, since this case is the simplest to simulate and the probe is not affected by a magnetic field.
 
 \begin{table}[htbp]
   \centering
-  \caption{Planned experimental parameter scan in argon. \todo{set ranges}}
+  \caption{Planned experimental parameter scan in argon.}
   \label{tab:scan}
   \small
   \begin{tabularx}{\textwidth}{l X X}
@@ -57,8 +57,8 @@ The parameter scan (\cref{tab:scan}) is designed to answer the research question
     Variable & Range & Purpose \\
     \midrule
     Magnetic configuration & none, cusp, Halbach & confinement, heating location \\
-    RF power & \todo{} (H mode only) & heating, $\Rp$, $\eta$ \\
-    Pressure / gas flow & \todo{} & collisional vs non-local regime \\
+    RF power (antenna) & \SIrange{0.5}{1}{\kilo\watt} (H mode only) & heating, $\Rp$, $\eta$ \\
+    Pressure / gas flow & \SIrange{10}{20}{\milli\torr} & collisional vs non-local regime \\
     Axial position & window to extraction & profile for model comparison \\
     \bottomrule
   \end{tabularx}
