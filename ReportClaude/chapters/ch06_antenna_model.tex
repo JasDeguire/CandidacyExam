@@ -26,7 +26,7 @@ The antenna model is developed progressively, as a hierarchy of stages (\cref{ta
 \section{Electromagnetic model of the planar antenna}
 \label{sec:emmodel}
 
-Before describing the stages, we summarise the equations that the antenna model must solve. The full derivation, which follows Jackson~\cite{Jackson1962} for the field of the coil, is given in \cref{app:antenna}, together with an analytical solution for a simplified version of the D-Pace source. This solution clarifies the approximation made at each stage and provides exact benchmarks for Stages~4 and~5.
+Before describing the stages, we summarise the equations that the antenna model must solve. The full derivation, which follows Jackson~\cite{Jackson1999} for the field of the coil, is given in \cref{app:antenna}, together with an analytical solution for a simplified version of the D-Pace source. This solution clarifies the approximation made at each stage and provides exact benchmarks for Stages~4 and~5.
 
 \paragraph{Quasi-static equations.} In the Coulomb gauge, $\bm E = -\grad\phi - \partial_t\bm A$ with $\div\bm A=0$, Gauss's law reduces exactly to the Poisson equation already solved by \LePIC{}, and the continuity equation shows that the longitudinal current only enters through $\phi$. Since $(\omega R/c)^2\approx10^{-5}$, the displacement current can be neglected and, with $X = \mathrm{Re}[\tilde Xe^{-i\omega t}]$,
 \begin{equation}
@@ -55,11 +55,11 @@ with $k_m = j_{1m}/R$, $s_m = \sum_ja_jJ_1(k_ma_j)$ and $N_m = \tfrac12R^2J_2^2(
 \end{equation}
 which vanishes without collisions, grows as $\nel$ at low density, decreases as $\nel^{-1/2}$ at high density, and reaches its maximum when $\delta_p\approx R/(2.2\,j_{11})$.
 
-\paragraph{Main results for the D-Pace geometry.} For the three-turn coil considered in our input files ($R=\SI{5}{\centi\metre}$, $a_j = 1.2$, $2.4$ and \SI{3.6}{\centi\metre}, $h=\SI{5}{\milli\metre}$, \cref{fig:modalfield,fig:Rp}):
+\paragraph{Main results for the D-Pace geometry.} For the three-turn D-Pace coil ($R=\SI{5}{\centi\metre}$, $a_j = 1.5$, $2.75$ and \SI{4.0}{\centi\metre}, $h=\SI{5}{\milli\metre}$, \cref{fig:modalfield,fig:Rp}):
 \begin{itemize}
-  \item At $\nel=\SI{5e16}{\per\cubic\metre}$, the field decays to $1/e$ within \SI{1.15}{\centi\metre}, whereas Stage~2 uses $\delta_p = \SI{2.4}{\centi\metre}$; the prescribed field therefore penetrates about twice too far.
-  \item At the side wall, the Stage~2 profile still reaches $0.8$ of its maximum, and the free-space field of the \texttt{Coil} mode \SI{45}{\percent}, instead of vanishing. Such a field accelerates the electrons along the wall and into it.
-  \item At \SI{1}{\pascal}, $\Rp\approx\SI{0.36}{\ohm}$ at \SI{e17}{\per\cubic\metre}, with a maximum of \SI{0.69}{\ohm} near \SI{8e17}{\per\cubic\metre}. Absorbing \SI{800}{\watt} would require a peak current of about \SI{67}{\ampere}, which is an upper limit since stochastic heating increases $\Rp$. A comparison of the measured $\Rp$ with this value will provide a first estimate of $\nu_\mathrm{eff}/\nu_m$ (RQ4).
+  \item At $\nel=\SI{5e16}{\per\cubic\metre}$, the field decays to $1/e$ within \SI{1.17}{\centi\metre}, whereas Stage~2 uses $\delta_p = \SI{2.4}{\centi\metre}$; the prescribed field therefore penetrates about twice too far.
+  \item At the side wall, the Stage~2 profile still reaches $0.8$ of its maximum, and the free-space field of the \texttt{Coil} mode \SI{56}{\percent}, instead of vanishing. Such a field accelerates the electrons along the wall and into it.
+  \item At \SI{1}{\pascal}, $\Rp\approx\SI{0.38}{\ohm}$ at \SI{e17}{\per\cubic\metre}, with a maximum of \SI{0.75}{\ohm} near \SI{9e17}{\per\cubic\metre}. Absorbing \SI{800}{\watt} would require a peak current of about \SI{65}{\ampere}, which is an upper limit since stochastic heating increases $\Rp$. A comparison of the measured $\Rp$ with this value will provide a first estimate of $\nu_\mathrm{eff}/\nu_m$ (RQ4).
   \item The non-locality parameter is $\Lambda = \bar v_e\abs{\beta_1}/\omega\approx1.2$, and the mean free path (\SI{4}{\centi\metre}) exceeds the thickness of the skin layer, so that the response is non-local and the fluid $\sigma$ is only a first approximation. The ratio of the RF magnetic to electric force on a thermal electron is also given by $\Lambda$, which implies that $\bm B_\mathrm{RF}$ must be included together with the non-local response (Stage~6).
 \end{itemize}
 
