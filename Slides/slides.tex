@@ -1,0 +1,679 @@
+%% =====================================================================
+%%  PhD Candidacy Exam -- presentation (15--20 min)
+%%  Department of Physics & Astronomy, UVic
+%%  Compile:  latexmk -pdf slides.tex
+%%  Speaker notes: uncomment ONE of the \setbeameroption lines below.
+%% =====================================================================
+\documentclass[aspectratio=169,10pt,xcolor=table]{beamer}
+% \setbeameroption{show notes on second screen=right}  % slides + notes side by side (pdfpc / dual screen)
+% \setbeameroption{show only notes}                    % printable notes only
+
+\input{slides_preamble}
+
+\title[Self-consistent 3D PIC of a planar-antenna ICP]{Self-Consistent 3D Particle-in-Cell Modelling and\\ Experimental Characterisation of a 13.56\,MHz\\ Planar-Antenna ICP Ion Source}
+\subtitle{PhD Candidacy Exam}
+\author{Jasmin Deguire}
+\institute{Department of Physics \& Astronomy, University of Victoria\\[2pt]
+  \footnotesize Supervisors: Dr.\ Tobias Junginger, Dr.\ Morgan Dehnel \quad
+  Co-supervisors: Dr.\ Nicolas Savard, Dr.\ Gwenael Fubiani}
+\date{December 4, 2026}
+
+\begin{document}
+
+%% ---------------------------------------------------------------------
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+\note{~20 s. Thank the committee. One-sentence pitch: ``I want a model that predicts the plasma of an RF ion source from the coil current, and I will test it against probe measurements in the same source.''}
+
+%% =====================================================================
+\section{Context}
+%% =====================================================================
+
+\begin{frame}{RF inductively coupled plasma (ICP) ion sources}
+  \begin{columns}[T]
+    \begin{column}{0.56\textwidth}
+      \begin{itemize}
+        \item A coil carrying an RF current induces $E_\theta$, which heats electrons, which ionise the gas
+        \item No filament $\Rightarrow$ any gas, little maintenance
+        \item Used for accelerators, isotope production, implantation, and \ce{H-} for fusion NBI\refc{Kraus, RSI 2012}
+        \item \textbf{D-Pace / TRIUMF source}: \SI{13.56}{\mega\hertz}, 3-turn planar coil behind a dielectric window; \ce{H-}/\ce{D-} beams at \SIrange{25}{30}{\kilo\electronvolt}
+        \item Three magnet configurations: \alert{none}, \alert{multicusp}, \alert{Halbach}
+      \end{itemize}
+      \vspace{2mm}
+      \begin{block}{The problem}
+        Source design still relies on trial and error. No existing model predicts the plasma \emph{from the coil current}.
+      \end{block}
+    \end{column}
+    \begin{column}{0.40\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{SourceDPace.png}\\
+      {\scriptsize Experimental setup\refc{George et al., JINST 2025}. The probe moves along the axis.}
+    \end{column}
+  \end{columns}
+\end{frame}
+\note{~1 min. Why RF: no filaments, works with any gas, used in fusion NBI. Introduce the D-Pace source and the three magnet configurations, since they come back in RQ2 and the scan. End on the problem statement: design is empirical.}
+
+%% ---------------------------------------------------------------------
+\begin{frame}{Inductive coupling and the skin layer}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \textbf{Transformer picture}: coil = primary, plasma = 1-turn secondary with resistance $\Rp$
+      \[
+        \eta = \frac{\Rp}{\Rp + R_\mathrm{coil}}, \qquad \Pabs = \tfrac12 \Rp I_0^2
+      \]
+      \textbf{Cold-plasma conductivity} ($e^{-i\omega t}$):
+      \[
+        \sigma(\omega) = \frac{\nel e^2}{m_e(\nu_m - i\omega)}
+      \]
+      The field is confined to a skin layer near the window:
+      \[
+        \delta_\mathrm{coll} = \sqrt{\frac{2}{\mu_0\omega\,\mathrm{Re}\,\sigma}}, \qquad
+        \delta_p \simeq \frac{c}{\wpe}\ \ (\nu_m\ll\omega)
+      \]
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[
+            width=\linewidth, height=5.2cm,
+            xmode=log, xmin=1e15, xmax=1e18,
+            ymin=0, ymax=18,
+            xlabel={$\nel$ (\si{\per\cubic\metre})},
+            ylabel={$c/\wpe$ (\si{\centi\metre})},
+            label style={font=\small}, tick label style={font=\footnotesize},
+            grid=major, grid style={gray!25},
+          ]
+          \addplot[very thick, uvicblue, domain=1e15:1e18, samples=80] {531.6/sqrt(x/1e8)};
+          \addplot[dashed, thick, uvicgold!80!black, domain=1e15:1e18] {10};
+          \node[font=\scriptsize, anchor=south west, text=uvicgold!60!black] at (axis cs:1.2e15,10) {chamber length};
+          \addplot[only marks, mark=*, red] coordinates {(4.35e16,2.55)};
+          \node[font=\scriptsize, anchor=west, text=red] at (axis cs:5.5e16,3.4) {Stage 2 run};
+        \end{axis}
+      \end{tikzpicture}\\
+      {\scriptsize Higher density $\Rightarrow$ thinner skin layer $\Rightarrow$ power deposited closer to the window}
+    \end{column}
+  \end{columns}
+\end{frame}
+\note{~1:15. $\Rp$ and $\eta$ are the engineering quantities: they tie the coil current to the absorbed power. The plot is just $c/\omega_{pe}$; at our densities the skin depth is a few cm, comparable to the 10 cm chamber, so the skin-layer shape really matters. Only the H mode is modelled (E--H transition in backup).}
+
+%% ---------------------------------------------------------------------
+\begin{frame}{Electron heating: local vs non-local}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \begin{block}{Collisional (ohmic), $\lambda_m \ll \delta$}
+        Local response, $\bm J = \sigma\bm E$
+        \[
+          p_\mathrm{ohm} = \frac{\nel e^2}{2m_e}\frac{\nu_m}{\nu_m^2+\omega^2}\abs{E_\theta}^2
+        \]
+        EEDF close to Maxwellian. In Ar at \SI{13.56}{\mega\hertz}, $\nu_m\approx\omega$ at a few Pa.
+      \end{block}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{block}{Stochastic (collisionless), $\lambda_m \gg \delta$}
+        Electrons cross the layer in $\lesssim$ one RF period, $v_\mathrm{th}/(\omega\delta)\gtrsim 1$
+        \[
+          \bm J(\bm r) = \int \sigma(\bm r,\bm r')\,\bm E(\bm r')\,\dd^3 r'
+        \]
+        Anomalous skin effect, non-monotonic $E$, negative power absorption\refc{Godyak \& Kolobov, PRL 1997}, non-Maxwellian EEDF\refc{Godyak et al., PSST 2002}
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vspace{3mm}
+  \begin{itemize}
+    \item Below $\sim$\SI{1}{\pascal}, $\nu_\mathrm{stoc}\sim \bar v_e/\delta$ can exceed $\nu_m$, and $\bm v\times\bm B_\mathrm{RF}$ also matters
+    \item \alert{PIC follows each electron}: both mechanisms appear naturally, \emph{if the field is right}
+  \end{itemize}
+\end{frame}
+\note{~1:15. This is the physics reason for a kinetic model. In the non-local regime a fluid closure fails and the EEDF is non-Maxwellian. Key line: PIC gives the heating for free, but only if the field is correct. That sets up the gap.}
+
+%% ---------------------------------------------------------------------
+\begin{frame}{Particle-in-Cell / Monte Carlo collisions (PIC--MCC)}
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \centering
+      \begin{tikzpicture}[node distance=0.55cm,
+          box/.style={draw=uvicblue, thick, rounded corners, fill=uvicblue!8, align=center,
+                      minimum width=2.7cm, minimum height=0.65cm, font=\small}]
+        \node[box] (dep) {Charge deposit};
+        \node[box, right=0.5cm of dep] (sol) {Poisson solve};
+        \node[box, below=of sol] (int) {Field interp.};
+        \node[box, below=of int] (push) {Boris push};
+        \node[box, left=0.5cm of push] (mcc) {MCC + walls};
+        \node[box, above=of mcc, fill=uvicgold!25, draw=uvicgold!70!black] (rf) {RF field\\[-2pt]{\scriptsize(antenna stage)}};
+        \draw[-Stealth, thick] (dep) -- (sol);
+        \draw[-Stealth, thick] (sol) -- (int);
+        \draw[-Stealth, thick] (int) -- (push);
+        \draw[-Stealth, thick] (push) -- (mcc);
+        \draw[-Stealth, thick] (mcc) -- (rf);
+        \draw[-Stealth, thick] (rf) -- (dep);
+        \draw[-Stealth, thick, uvicgold!70!black, dashed] (rf.east) -- (int.west);
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Explicit constraints}
+      \[
+        \Delta x \lesssim \lD,\quad \wpe\Delta t \lesssim 0.2,\quad v_\mathrm{max}\Delta t<\Delta x
+      \]
+      Ar, $\nel = \SI{e17}{\per\cubic\metre}$, $\Te=\SI{3}{\electronvolt}$:
+      \begin{itemize}
+        \item $\lD\approx\SI{40}{\micro\metre}$ $\Rightarrow$ $\sim10^{10}$ cells for a \SI{10}{\centi\metre} source
+        \item $>6000$ steps per RF period, $\sim10^3$ periods to steady state
+      \end{itemize}
+      \textbf{Speed-ups}: weight scaling, MPI/OpenMP, and permittivity scaling $\varepsilon_0\to k_{\varepsilon_0}\varepsilon_0$
+      \begin{itemize}
+        \item cost reduced by up to $k_{\varepsilon_0}^2$; bulk profiles within \SI{2.5}{\percent} of analytic in 1D\refc{Deguire et al., JPCS 2026}
+        \item $c/\wpe$ unchanged if $\mu_0$ is not scaled
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+\note{~1:15. Walk the cycle quickly. The gold box is where the antenna model plugs in, and that is my thesis. Cost estimate: $10^{10}$ cells is impossible, hence the speed-ups. Mention the published $\varepsilon_0$-scaling paper. Be ready for: ``what does $\varepsilon_0$ scaling break?'' Answer: sheath thickness, oscillation spectrum, non-neutrality. That is why only the bulk is compared.}
+
+%% ---------------------------------------------------------------------
+\begin{frame}{State of the art and the gap}
+  \small
+  \begin{tabularx}{\textwidth}{l l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+    \toprule
+    Model & Dim. & Heating & EM treatment & EEDF \\
+    \midrule
+    Turner (1993) & 1D & kinetic PIC & self-consistent slab & yes (1D) \\
+    HPEM, Kushner (2009) & 2D & fluid / hybrid & frequency domain & closure \\
+    Fubiani et al.\ (2017) & 3D & kinetic, \alert{imposed heating} & electrostatic & yes \\
+    \rowcolor{uvicgold!20}
+    \LePIC{} (this work) & 3D & kinetic & prescribed $\to$ freq.\ domain & yes \\
+    \bottomrule
+  \end{tabularx}
+  \vspace{3mm}
+  \normalsize
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \textbf{3D kinetic models \emph{impose} the heating}, so they cannot predict:
+      \begin{itemize}
+        \item $\Rp$ and $\eta$ (they need $I_0 \to \Pabs$)
+        \item the skin-layer structure (non-local)
+        \item how heating changes with $\nel$, magnets, $f$
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{alertblock}{Missing}
+        A 3D kinetic model whose inductive field is \textbf{driven by the coil current} and \textbf{responds to the plasma}, validated against RF-compensated probe data \textbf{in the same source}.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+\note{~1 min. Each model gives something up. Fluid/hybrid codes have a self-consistent field but no first-principles EEDF. 3D PIC has the EEDF, magnets and geometry, but imposes the heating. The geometry is 3D near the coil: finite turns, feed leads, cusp/Halbach magnets break the symmetry.}
+
+%% ---------------------------------------------------------------------
+\begin{frame}{Research questions}
+  \begin{enumerate}[label=\textbf{RQ\arabic*}]
+    \setlength{\itemsep}{6pt}
+    \item Can a 3D PIC model with a self-consistent frequency-domain field reproduce the measured on-axis $\nel$, $\Te$, $\Vp$ and EEDF in argon \emph{within experimental uncertainty}?
+      \hfill{\scriptsize\color{uvicblue}$\to$ normalised deviation $\chi_i$}
+    \item How does the magnetic configuration (none, cusp, Halbach) change the heating location, the EEDF and the wall losses?
+      \hfill{\scriptsize\color{uvicblue}$\to$ same $P$, $p$, three configs}
+    \item When does the heating become non-local, and how wrong is a prescribed-field model there?
+      \hfill{\scriptsize\color{uvicblue}$\to$ Stage 2 vs Stage 5; $\csig/\sigma_\mathrm{cold}-1$}
+    \item Can the model predict $\Rp$ and $\eta$ from the coil current alone?
+      \hfill{\scriptsize\color{uvicblue}$\to$ measured $I_0$, $P_\mathrm{fwd}$}
+  \end{enumerate}
+  \vspace{3mm}
+  \begin{block}{Contributions}
+    (i) modular MPI-parallel code \LePIC{} \quad
+    (ii) a hierarchy of antenna models in one code \quad
+    (iii) a self-consistent 3D PIC model driven by $I_0$ \quad
+    (iv) a dataset designed for model comparison
+  \end{block}
+\end{frame}
+\note{~1 min. Stress that each RQ is testable and say which test (blue text). Argon is used because its cross sections are well known, so disagreement can be pinned on the field and transport. The field model is gas-independent and transfers to H$_2$ and H$^-$.}
+
+%% =====================================================================
+\section{Completed work}
+%% =====================================================================
+
+\begin{frame}{Completed: the \LePIC{} code}
+  \begin{columns}[T]
+    \begin{column}{0.53\textwidth}
+      Modular rewrite of the 3D-3V PIC--MCC code LePIC\refc{Fubiani et al., NJP 2017}
+      \begin{itemize}
+        \item Modules: particles, fields, geometry, collisions, I/O; \textbf{all antenna stages share one interface}
+        \item Only the planes each thread wrote are cleared and summed $\Rightarrow$ deposition \SI{39}{} $\to$ \SI{7}{\milli\second}/thread
+        \item \textbf{Energy-conserving interpolation}: $\bm E(\bm x_p) = -\sum\phi_{ijk}\nabla S$, no finite-grid heating
+        \item \textbf{Coulomb collisions} (Nanbu binary method) and Phelps e--Ar cross sections
+        \item Checkpoints include the antenna state (bug found: the RF phase and $E_0$ were not saved)
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \footnotesize
+      \textbf{ITER-like case} ($128\times96\times192$, 5 species, $7.3\times10^7$ particles)\\[2pt]
+      \begin{tabular}{@{}lccc@{}}
+        \toprule
+        Machine & LePIC & \LePIC{} & Speed-up \\
+        \midrule
+        Workstation & 684 ms & 419 ms & 1.63 \\
+        Trillium & 175 ms & 106 ms & 1.66 \\
+        \bottomrule
+      \end{tabular}\\[5pt]
+      \begin{tabular}{@{}lc@{}}
+        \toprule
+        Verification & Result \\
+        \midrule
+        Benchmark vs LePIC ($\phi$) & \SI{2.6}{\percent} rms \\
+        Density ripples, MC $\to$ EC & \SI{17}{\percent} $\to$ \SI{9.4}{\percent} \\
+        $\varepsilon_0$ scaling (1D) & $<\SI{2.5}{\percent}$ \\
+        Landau, sheath, Coulomb & planned \\
+        \bottomrule
+      \end{tabular}\\[3pt]
+      {\scriptsize Code paper under review\refc{Deguire et al., 2026}}
+    \end{column}
+  \end{columns}
+\end{frame}
+\note{~1:15. Three reasons for the rewrite: modularity (to compare antenna stages), speed, physics for the EEDF (EC interpolation, Coulomb). EC matters because $\varepsilon_0$ scaling brings $\lambda_D$ close to $\Delta x$; any grid heating would bias $T_e$ and the EEDF. Be honest: the 10\% H$^-$ difference is still under investigation, and the Coulomb operator currently uses the scaled $\varepsilon_0$, which lowers its rate by $k_{\varepsilon_0}^2$.}
+
+%% ---------------------------------------------------------------------
+\begin{frame}{Staged antenna model}
+  \small
+  \begin{tabularx}{\textwidth}{c >{\raggedright\arraybackslash}X l l >{\raggedright\arraybackslash}X}
+    \toprule
+    Stage & Physics added & Input $\to$ output & Status & Validation \\
+    \midrule
+    1 & Volumetric heating & $\Pabs\to$ plasma & \textcolor{green!50!black}{\textbf{Done}} & power balance \\
+    2 & Prescribed $E_\theta$, $\delta(\nel)$ & $\Pabs\to E_0,\delta$ & \textcolor{green!50!black}{\textbf{Done}} & \SI{17}{\micro\second} ambipolar run \\
+    3 & Harmonic current, $\csig$ & diagnostic & \textcolor{uvicgold!80!black}{\textbf{Next}} & $\csig$ vs cold plasma \\
+    4 & Vacuum coil field & $I_0\to\tilde{\bm A}_\mathrm{vac}$ & \textcolor{uvicgold!80!black}{\textbf{In progress}} & modal solution, $\kappa=0$ \\
+    5 & Frequency-domain self-consistency & $I_0\to\delta,\Rp,\eta$ & Planned & modal solution, $\Rp$ \\
+    6 & RF magnetic force & -- & Planned & anomalous skin effect \\
+    7 & Time-domain Darwin & -- & Conditional & only if needed \\
+    \bottomrule
+  \end{tabularx}
+  \vspace{4mm}
+  \normalsize
+  \begin{itemize}
+    \item Each stage adds \textbf{one} ingredient and is compared with the previous one in identical conditions $\Rightarrow$ the effect of each approximation is measured directly (RQ3)
+    \item Why the frequency domain? At \SI{13.56}{\mega\hertz}, $\lambda_0 = \SI{22}{\metre}\gg$ source, so the field is quasi-static. Full Maxwell would need a $\sim100\times$ smaller $\Delta t$ for light waves that play no role.
+  \end{itemize}
+\end{frame}
+\note{~1 min. This is the backbone of the thesis. Stage 1 is the standard in negative-ion-source PIC. Stage 2 is the first kinetic RF heating. Stages 3--5 make it self-consistent. Darwin is kept only for non-harmonic effects, with explicit trigger criteria (backup).}
+
+%% ---------------------------------------------------------------------
+\begin{frame}{Electromagnetic model of the planar antenna}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      Quasi-static, Coulomb gauge ($(\omega R/c)^2\approx10^{-5}$):
+      \[
+        \nabla^2\cA = -\mu_0\bigl(\cJ_\mathrm{coil}+\cJ_T\bigr),\qquad \cE = i\omega\cA - \grad\tilde\phi
+      \]
+      With a local $\sigma$: complex Helmholtz equation
+      \[
+        \nabla^2\cA - \kappa^2\cA = -\mu_0\cJ_\mathrm{coil},\quad
+        \kappa^2 = \frac{1}{\delta_p^2}\frac{\omega}{\omega+i\nu_m}
+      \]
+      Analytic Fourier--Bessel solution for the 3-turn coil in a metal cylinder (Appendix A):
+      \[
+        \tilde E_\theta = i\omega\mu_0 I\sum_m \frac{s_m e^{-k_m h}}{N_m(k_m+\beta_m)}J_1(k_m r)\,e^{-\beta_m x}
+      \]
+      {\footnotesize $k_m = j_{1m}/R$,\ \ $\beta_m = (k_m^2+\kappa^2)^{1/2}$}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \textbf{What it tells us} (D-Pace, $R=\SI{5}{\centi\metre}$, Ar \SI{1}{\pascal}):
+      \begin{itemize}
+        \item At \SI{5e16}{\per\cubic\metre} the field falls to $1/e$ in \SI{1.17}{\centi\metre}; Stage 2 uses \SI{2.4}{\centi\metre}, so it penetrates \alert{$\sim2\times$ too far}
+        \item Stage 2 field at the side wall: 0.8 of max (should be 0)
+        \item $\Rp\approx\SI{0.38}{\ohm}$ at \SI{e17}{\per\cubic\metre}, max \SI{0.75}{\ohm}; \SI{800}{\watt} needs $I_0\approx\SI{65}{\ampere}$ (upper bound)
+        \item $\Lambda = \bar v_e\abs{\beta_1}/\omega\approx1.2$, $\lambda_m\approx\SI{4}{\centi\metre}$: \alert{non-local}, and $\bm B_\mathrm{RF}$ is not negligible
+      \end{itemize}
+      \vspace{1mm}
+      {\footnotesize $\Rightarrow$ exact benchmarks for Stages 4--5}
+    \end{column}
+  \end{columns}
+\end{frame}
+\note{~1:30. The analytic model does two jobs. (1) It quantifies the error of Stage 2 before writing any new code: the field penetrates twice too far and does not vanish at the wall. (2) It gives exact solutions to verify the Stage 4/5 solvers. $\Lambda\approx1.2$ means the response is non-local, so the fluid $\sigma$ is only a first approximation. That is exactly why the particle current must drive the field. $R_p$ formula and its limits are in backup.}
+
+%% ---------------------------------------------------------------------
+\begin{frame}{Stage 2 results in the D-Pace geometry}
+  \centering
+  \includegraphics[width=0.86\textwidth]{stage2_results.pdf}\\[-1mm]
+  {\scriptsize Ar, \SI{1}{\pascal}, $\Pabs=\SI{15}{\watt}$, $256^3$ nodes, $k_{\varepsilon_0}=64$, EC push, $2.5\times10^8$ macro-electrons, \SI{17}{\micro\second} (230 RF periods, 3 jobs)}
+  \vspace{1mm}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \footnotesize
+      \begin{itemize}
+        \item $P_\mathrm{RF}$ locks to \SI{15.0}{\watt} in 2 periods; $E_0$: \SI{330}{} $\to$ \SI{422}{\volt\per\metre}
+        \item Power balance: \SI{11.3}{\watt} collisions + \SI{3.8}{\watt} walls
+        \item Ambipolar: $I_e = I_i = \SI{0.22}{\ampere}$, net charge \SI{3.5}{\percent}, $\Vp\approx\SI{20}{\volt}$
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{alertblock}{Non-local signature}
+        \footnotesize Density peaks at the \emph{centre} ($x\approx\SI{4.5}{\centi\metre}$, \SI{9e16}{\per\cubic\metre}), not under the window, and $\Te\approx\SI{3.0}{\electronvolt}$ is uniform even though $E\propto e^{-x/\delta}$. The energy relaxation length is larger than the chamber.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+\note{~1:30. This is the main new result. The feedback on $E_0$ works, the run is in steady state (electron count varies $<0.2\%$ over the last 2 $\mu$s), and the power balance closes. Physics: the heating is in the skin layer but $T_e$ is flat. A local fluid model would put a hot spot under the window. The spikes in (a) are restarts, now 3--5\% and gone within two periods. Caveats if asked: low power (15 W), no magnets, a direct comparison with an uninterrupted run is still to be done.}
+
+%% =====================================================================
+\section{Proposed work}
+%% =====================================================================
+
+\begin{frame}{Stages 3--5: making the field respond to the plasma}
+  \textbf{Stage 3}: accumulate the particle current at the RF harmonic
+  \[
+    \cJ_{ijk} = \frac{2}{N_T T}\sum_\text{steps}\sum_p q_pw_p\bm v_p\frac{S(\bm x_{ijk}-\bm x_p)}{\Delta V}e^{i\omega t}\Delta t,
+    \qquad \csig = \frac{\cJ\cdot\cE^*}{\abs{\cE}^2}
+  \]
+  {\small $\csig/\sigma_\mathrm{cold}-1$ measures non-locality (RQ3); $\mathrm{Re}\,\csig<0$ is the anomalous skin effect; also accumulate $\cJ_{2\omega}$}
+
+  \vspace{2mm}
+  \textbf{Stage 4}: field of the real coil, $\nabla^2\bm A = -\mu_0\bm J_\mathrm{coil}$, with $\bm A_t=0$ on metal\\
+  {\small \texttt{Coil} mode exists (free-space loops, $\bm B_\mathrm{RF}$ via Boris); wall BC and $\kappa=0$ benchmark remain}
+
+  \vspace{2mm}
+  \textbf{Stage 5}: self-consistent iteration (local part implicit, non-local remainder explicit)
+  \[
+    \nabla^2\cA + i\omega\mu_0\csig\cA = -\mu_0\Bigl[\cJ_\mathrm{coil} + \bigl(\cJ_\mathrm{part}-\csig\cE_\mathrm{prev}\bigr)\Bigr],
+    \qquad \cA\leftarrow(1-\alpha)\cA_\mathrm{prev}+\alpha\cA_\mathrm{new}
+  \]
+  {\small Complex SOR (then multigrid). Outputs: $\Pabs = \tfrac12\int\mathrm{Re}(\cJ\cdot\cE^*)\dd V$,\ \ $\Rp = 2\Pabs/I_0^2$,\ \ $\eta$,\ \ $\Delta L$}
+\end{frame}
+\note{~1:30. Stage 3 adds no force; it is the diagnostic that links particles to field. Stage 5 trick: the $\tilde\sigma$ term makes the operator a damped Helmholtz problem (better conditioned), and at convergence the $\tilde\sigma$ terms cancel exactly, so the full particle current drives the field. The plasma evolves over many RF periods, so field and plasma converge together. Risks: noisy $\tilde\sigma$ in low-density regions. Mitigation: under-relaxation, smoothing, cold-plasma $\sigma$ where particles are few (affects convergence only, not the solution). Stage 6 adds $\bm B_\mathrm{RF}$ to the push (backup).}
+
+%% ---------------------------------------------------------------------
+\begin{frame}{Experiment: RF-compensated Langmuir probe}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \textbf{Problem}: $\Vp$ oscillates at $\omega, 2\omega$. Since $I_e\propto e^{(V_B-\Vp)/\Te}$, the averaged I--V is distorted: $\Te$ too high, $\Vf$ too low, EEPF corrupted.\refc{Godyak 1990; Sudit \& Chen 1994}
+
+      \vspace{2mm}
+      \textbf{Compensation}: tip follows $\tilde V_p$
+      \begin{itemize}
+        \item self-resonant chokes at \SI{13.56}{} and \SI{27.12}{\mega\hertz}, in the shaft near the tip
+        \item large floating reference electrode, capacitively coupled
+      \end{itemize}
+      \[
+        \abs{Z_\mathrm{choke}}\gg\abs{Z_\mathrm{sh}},\qquad \frac{e\abs{\tilde V_\mathrm{tip}-\tilde V_p}}{k_B\Te}\lesssim0.5
+      \]
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \begin{block}{Design estimate}
+        \small
+        W tip, $r_p=\SI{0.1}{\milli\metre}$, $L=\SI{5}{\milli\metre}$, $\nel=\SI{e17}{\per\cubic\metre}$, $\Te=\SI{3}{\electronvolt}$:
+        \begin{itemize}
+          \item $I_{i,sat}\approx\SI{80}{\micro\ampere}$, $R_\mathrm{sh}\approx\SI{40}{\kilo\ohm}$
+          \item ref.\ electrode $100\times$ area $\to$ few \SI{100}{\ohm}
+          \item $\tilde V_p\sim\SI{30}{\volt}$ $\Rightarrow$ $\abs{Z_\mathrm{choke}}\gtrsim\SI{10}{\kilo\ohm}$ per harmonic
+        \end{itemize}
+      \end{block}
+      \small
+      \textbf{Checks}: network analyser \SIrange{1}{100}{\mega\hertz}; chokes bypassed vs in. With compensation, $\Te$ should be lower, $\Vf$ more positive, and $\Te$ should not change when $Z$ increases further.
+    \end{column}
+  \end{columns}
+\end{frame}
+\note{~1:15. Core experimental challenge. The numbers come from the ion saturation current and the sheath resistance. Be ready to derive $R_{sh}\approx kT_e/(eI_{i,sat})$ and the factor 20 from the 0.5 $T_e$ criterion: $30\,\mathrm{V}/(0.5\times3\,\mathrm{V}) = 20$. $r_p/\lambda_D\approx2.5$ lies between the OML and thin-sheath limits. Langmuir probe basics are in backup.}
+
+%% ---------------------------------------------------------------------
+\begin{frame}{Measurements and parameter scan}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \textbf{Analysis}: $\Te$ from $\dd\ln I_e/\dd V$; $\Vp$ from $\max \dd I/\dd V$; $\nel$ from $I_{i,sat}$ (OML or thin sheath)
+
+      \vspace{1mm}
+      \textbf{EEPF} (Druyvesteyn):
+      \[
+        g_e(\varepsilon) = \frac{2m_e}{e^2A_p}\sqrt{\frac{2eV}{m_e}}\frac{\dd^2I_e}{\dd V^2}
+      \]
+      {\small check $\int g_e\,\dd\varepsilon=\nel$ and $T_\mathrm{eff}$; Savitzky--Golay width reported}
+
+      \vspace{1mm}
+      \textbf{Also}: $P_\mathrm{fwd}$, $P_\mathrm{refl}$, $I_0$, $V_\mathrm{coil}$, $p$, flow $\Rightarrow$ $\Rp$, $\eta$\\
+      {\small Magnetised regions: $r_L(\SI{3}{\electronvolt},\SI{10}{\milli\tesla})\approx\SI{0.6}{\milli\metre}$. Use only $\Vf$ and $n_i$; flag the points.}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \small
+      \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.62\linewidth} >{\raggedright\arraybackslash}X@{}}
+        \toprule
+        Variable & Purpose \\
+        \midrule
+        Magnets: none, cusp, Halbach & RQ2 \\
+        Pressure: $\nu_m\gtrsim\omega \to \nu_m\ll\omega$ & RQ3 \\
+        RF power (H mode only, scan direction recorded) & RQ4: $\Rp$, $\eta$ \\
+        Axial position, window $\to$ extraction & profiles for RQ1 \\
+        \bottomrule
+      \end{tabularx}
+      \vspace{3mm}
+      \begin{itemize}
+        \item Start with \textbf{no magnets}: simplest to simulate, probe unaffected by $B$
+        \item Every simulation input is measured; every comparison quantity is measured on the simulation axis
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+\note{~45 s. The experiment is designed around the simulation. H mode only because the model is purely inductive; record the scan direction because of the E--H hysteresis. Error budget: probe area ($n_e$), $V_p$ (origin of the energy axis), ion-current subtraction (tail), residual RF ($T_e$, low-energy EEPF), and statistics.}
+
+%% ---------------------------------------------------------------------
+\begin{frame}{Code--experiment validation}
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \textbf{Same plasma}: Stage 5 driven by measured $I_0$, so $\Pabs$, $\Rp$, $\eta$ are \emph{predictions}. Stage 2 needs
+      \[
+        \Pabs = P_\mathrm{fwd}-P_\mathrm{refl}-P_\mathrm{match}-\tfrac12R_\mathrm{ant}I_0^2
+      \]
+      \textbf{Numerical scaling}: $\geq3$ values of $k_{\varepsilon_0}$ and $w$ $\to$ $\sigma_\mathrm{num}$; compare only the bulk
+
+      \vspace{1mm}
+      \textbf{Synthetic probe}: build an I--V curve from the simulated EEDF (+ $n_i$, $\tilde V_p$) and analyse it \emph{with the same code} as the data
+      \[
+        \chi_i = \frac{Q_i^\mathrm{sim}-Q_i^\mathrm{exp}}{\sqrt{\sigma_\mathrm{exp}^2+\sigma_\mathrm{stat}^2+\sigma_\mathrm{num}^2}},\quad
+        \abs{\chi_i}\lesssim1\text{--}2
+      \]
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \textbf{If they disagree, a dedicated test for each cause}
+      \small
+      \begin{itemize}
+        \item shape wrong $\to$ transport / heating location; magnitude wrong $\to$ power coupling
+        \item $\bm B_\mathrm{RF}$, harmonics $\to$ Stage 5 vs 6, $\abs{\cJ_{2\omega}}$
+        \item cross sections, $T_g$ $\to$ vary within uncertainty
+        \item probe perturbation $\to$ tip sizes, shaft as a floating conductor
+        \item 3D coil $\to$ ideal loops vs feed leads (Stage 4)
+        \item power accounting $\to$ affects Stage 2 but not Stage 5 driven by $I_0$
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+\note{~1:15. Three conditions: the same plasma, quantified numerical error, and consistently defined observables. The synthetic probe means analysis artefacts cancel. The staged model makes disagreement informative: each cause has a test. The last bullet is neat: comparing Stage 2 (needs $P_{abs}$) with Stage 5 (needs $I_0$) separates circuit errors from plasma errors.}
+
+%% ---------------------------------------------------------------------
+\begin{frame}{Timeline}
+  \centering
+  \resizebox{!}{0.84\textheight}{%
+  \begin{ganttchart}[
+      hgrid, vgrid={dotted,*3{draw=none}},
+      x unit=1.6cm,
+      title height=1,
+      bar/.append style={fill=uvicblue!60},
+      group/.append style={fill=uvicblue},
+      milestone/.append style={fill=red, shape=diamond},
+      bar label font=\large, group label font=\large\bfseries,
+      milestone label font=\large\itshape, title label font=\large,
+      bar height=0.6, y unit chart=0.62cm
+    ]{1}{9}
+    \gantttitle{2026}{1} \gantttitle{2027}{4} \gantttitle{2028}{4} \\
+    \gantttitle{Q4}{1}
+    \gantttitle{Q1}{1}\gantttitle{Q2}{1}\gantttitle{Q3}{1}\gantttitle{Q4}{1}
+    \gantttitle{Q1}{1}\gantttitle{Q2}{1}\gantttitle{Q3}{1}\gantttitle{Q4}{1} \\
+    \ganttmilestone{Candidacy exam}{1} \\
+    \ganttgroup{Code track}{1}{7} \\
+    \ganttbar{MPI tests; Stage 3}{1}{2} \\
+    \ganttbar{Stage 4: vacuum coil field}{3}{4} \\
+    \ganttbar{Stage 5: self-consistent solve}{4}{6} \\
+    \ganttbar{Stage 6: $B_\mathrm{RF}$ and validation}{6}{7} \\
+    \ganttgroup{Experimental track}{1}{7} \\
+    \ganttbar{Probe design and bench tests}{1}{2} \\
+    \ganttbar{Commissioning; no-$B$ scans}{3}{4} \\
+    \ganttbar{Cusp and Halbach scans; $R_p$, $\eta$}{5}{6} \\
+    \ganttbar{Gap-filling measurements}{7}{7} \\
+    \ganttgroup{Writing}{7}{9} \\
+    \ganttbar{Thesis writing}{7}{9} \\
+    \ganttmilestone[milestone/.append style={fill=green!60!black}]{Paper 1: code (under review)}{1} \\
+    \ganttmilestone[milestone/.append style={fill=green!60!black}]{Paper 3: experiment}{6} \\
+    \ganttmilestone[milestone/.append style={fill=green!60!black}]{Paper 2: Stage 2 vs 5}{7} \\
+    \ganttmilestone[milestone/.append style={fill=green!60!black}]{Paper 4: validation}{8} \\
+    \ganttmilestone{Thesis defence (Dec.\ 2028)}{9}
+  \end{ganttchart}}
+\end{frame}
+\note{~45 s. Two parallel tracks that meet in validation. The no-$B$ scans happen while Stage 4 is being developed, so the magnet data are ready when Stage 5 is. Already done: $\varepsilon_0$ paper published, code paper under review.}
+
+%% ---------------------------------------------------------------------
+\begin{frame}{Risks and the minimum viable thesis}
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+      \small
+      \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.38\linewidth} >{\raggedright\arraybackslash}X@{}}
+        \toprule
+        Risk & Fallback \\
+        \midrule
+        Stage 5 does not converge & stronger under-relaxation, time-averaged $\csig$; publish Stage 2--3 \\
+        $k_{\varepsilon_0}$ bias & less scaling + more ranks; quantify $\sigma_\mathrm{num}$ \\
+        Cost of 3D runs & reduced box for scans; DRAC allocation \\
+        Poor RF compensation & harmonic chokes; restrict to $\nel$, $\Vf$ \\
+        Source availability & prioritise no-$B$ and cusp \\
+        \bottomrule
+      \end{tabularx}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \begin{block}{Thesis is complete even with Stages 1--3 only}
+        \small
+        \begin{enumerate}[label=(\roman*)]
+          \item verified \LePIC{} code (Paper 1)
+          \item Stage 2 + $\csig$ analysis: where prescribed heating fails (RQ3)
+          \item dataset across $B$, $p$, $P$ with a characterised probe (Paper 3)
+          \item Stage 2 vs experiment (RQ1, RQ2); measured $\Rp$, $\eta$ (RQ4)
+        \end{enumerate}
+      \end{block}
+      \small Stages 5--6 turn this into a \alert{predictive} model driven by $I_0$.
+    \end{column}
+  \end{columns}
+\end{frame}
+\note{~45 s. The committee wants to see that the project leads to a PhD even if the hardest part slips. The staged design is the mitigation: every stage is publishable.}
+
+%% ---------------------------------------------------------------------
+\begin{frame}{Summary}
+  \begin{itemize}
+    \setlength{\itemsep}{6pt}
+    \item \textbf{Goal}: a 3D kinetic model of an RF ion source driven by the \emph{coil current}, validated against RF-compensated probe data in the same source
+    \item \textbf{Done}: \LePIC{} (1.6$\times$ faster, energy-conserving, Coulomb collisions); $\varepsilon_0$-scaling study published; analytic antenna model; Stage 2 at steady state in the D-Pace geometry, showing non-local heating
+    \item \textbf{Next}: Stage 3 ($\csig$), wall BC for the coil field, and the compensated probe on the bench
+    \item \textbf{Outcome}: a validated design tool (antenna, window, magnets) that transfers to \ce{H-} production, and a quantitative answer to \emph{when prescribed-field PIC fails}
+  \end{itemize}
+  \vfill
+  \centering
+  {\Large\color{uvicblue}\textbf{Thank you. Questions?}}
+\end{frame}
+\note{~30 s. Finish on the outcome and the one-line answer to RQ3.}
+
+%% =====================================================================
+\appendix
+\section*{Backup}
+%% =====================================================================
+
+\begin{frame}{Backup: Langmuir probe theory}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \small
+      Bohm criterion: $u_B=(k_B\Te/m_i)^{1/2}$, presheath drop $\Te/2$ $\Rightarrow$ $n_s\approx0.61n_0$
+      \[
+        I_{i,sat} = 0.61\,n_0eA\left(\frac{k_B\Te}{m_i}\right)^{1/2}
+      \]
+      \[
+        I_e = \tfrac14 en_0\langle v_e\rangle A\,e^{(V_B-\Phi_p)/\Te},\quad V_B<\Phi_p
+      \]
+      \[
+        \Vf = \Phi_p - \frac{\Te}{2}\left[1+\ln\frac{m_i}{2\pi m_e}\right]
+      \]
+      $\Te = (\dd\ln I_e/\dd V_B)^{-1}$; a straight line means a Maxwellian\\
+      $\Vp$: max of $\dd I/\dd V$ or the knee intersection\\
+      $\nel$ from the ion side, because a large $I_e$ perturbs the plasma and $B$ reduces electron collection
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{IV_plot.png}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Backup: E--H transition and power balance}
+  \[
+    \Pabs(\nel) = \tfrac12\Rp(\nel)I_\mathrm{coil}^2 \;=\; e\,n_su_BA_\mathrm{eff}\,\varepsilon_T = P_\mathrm{loss}(\nel)
+  \]
+  \begin{itemize}
+    \item $P_\mathrm{loss}\propto\nel$; $\Rp$ rises while $\delta >$ chamber, then falls ($\propto\nel^{-1/2}$ collisional)
+    \item With weak capacitive absorption there is a stable E branch ($10^{15}$--$10^{16}$\,m$^{-3}$), an unstable branch and a stable H branch, which gives \textbf{hysteresis}
+    \item Hysteresis is widened by metastables (multistep ionisation), EEDF changes and the matching network
+    \item The model is purely inductive, so all validation data are taken in H mode with the scan direction recorded
+  \end{itemize}
+  \centering
+  \includegraphics[width=0.75\textwidth]{TypesICP.png}\\
+  {\scriptsize ICP types: (a) cylindrical, (b) planar, (c) ferrite\refc{Lee et al., 2018}}
+\end{frame}
+
+\begin{frame}{Backup: plasma resistance from the modal solution}
+  \[
+    \Rp = \pi\mu_0\frac{\omega^2\nu_m}{\omega^2+\nu_m^2}\sum_{m=1}^\infty
+      \frac{s_m^2e^{-2k_mh}}{N_m\,\delta_p^2\,\mathrm{Re}\,\beta_m\,\abs{k_m+\beta_m}^2}
+  \]
+  {\small $s_m = \sum_j a_jJ_1(k_ma_j)$,\quad $N_m=\tfrac12R^2J_2^2(j_{1m})$,\quad $a_j = 1.5, 2.75, \SI{4.0}{\centi\metre}$,\quad $h=\SI{5}{\milli\metre}$}
+  \begin{itemize}
+    \item $\Rp\to0$ without collisions (pure reactance in a local model, so stochastic heating must come from kinetics)
+    \item $\Rp\propto\nel$ at low density (field fills the chamber)
+    \item $\Rp\propto\nel^{-1/2}$ at high density (thin skin layer)
+    \item Maximum at $\delta_p\approx R/(2.2\,j_{11})$; \SI{0.75}{\ohm} near \SI{9e17}{\per\cubic\metre} at \SI{1}{\pascal}
+    \item Measured $\Rp$ / model $\Rp$ $\Rightarrow$ first estimate of $\nu_\mathrm{eff}/\nu_m$ (RQ4)
+    \item Imaginary part gives the coil inductance change $\Delta L$
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Backup: Stage 6 and Stage 7}
+  \textbf{Stage 6: RF magnetic force}
+  \begin{itemize}
+    \item $\bm B_\mathrm{RF} = \mathrm{Re}[\curl\cA\,e^{-i\omega t}]$ added to the static $\bm B$ in the Boris push
+    \item $F_B/F_E\sim v/(\omega\delta)\approx\Lambda$, the same parameter as non-locality, so it is negligible when collisional but not at low $p$
+    \item Ponderomotive force, $2\omega$ currents ($\cJ_{2\omega}$)
+    \item Validation order: fixed-$\sigma$ cylinder $\to$ vs Stage 2 at equal $\Pabs$ $\to$ low-$p$ anomalous skin effect $\to$ experiment
+  \end{itemize}
+  \vspace{2mm}
+  \textbf{Stage 7: time-domain Darwin} (conditional)
+  \begin{itemize}
+    \item Poisson for $\bm E_L$; $\nabla^2\bm A = -\mu_0\bm J_T$, $\bm E_T=-\partial_t\bm A$ (no light waves)
+    \item Implicit, with 4--7 extra field solves per step
+    \item Triggered only if $\abs{\cJ_{2\omega}}\gtrsim0.1\abs{\cJ}$ in the skin layer, if Stage 5 does not converge, or if a disagreement points to non-harmonic effects (ignition, pulsing, E--H)
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Backup: numerics in more detail}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \small
+      \textbf{Noise}: density fluctuations $\propto N_\mathrm{ppc}^{-1/2}$ act as artificial collisions that push the EEDF towards a Maxwellian on a time $\propto N_\mathrm{ppc}$. This must stay well below the physical rates.
+
+      \vspace{2mm}
+      \textbf{Finite-grid instability}: momentum-conserving schemes heat the electrons when $\Delta x>\lD$, until $\lD\sim\Delta x$. Energy-conserving schemes avoid this at the cost of a small self-force.\refc{Lewis 1970; Powis \& Kaganovich 2024}
+
+      \vspace{2mm}
+      \textbf{$\varepsilon_0$ scaling}: $\lD\to\sqrt{k}\,\lD$, $\wpe\to\wpe/\sqrt{k}$. Charge imbalance $\sim k(\lD/L)^2$. Sheath thickness and spectra change, so sheaths are not compared.
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \small
+      \textbf{Coulomb collisions} (Nanbu): random pairing per thread, cumulative small-angle scattering in the CM frame, exact momentum and energy conservation per pair. Verify with $T_\parallel\neq T_\perp$ relaxation against the Spitzer rate. Currently uses the scaled $\varepsilon_0$ (rate $/k^2$).
+
+      \vspace{2mm}
+      \textbf{MCC}: null-collision, $\nu_\mathrm{max}=\max_\varepsilon n_g\sigma_Tv$; Phelps e--Ar (elastic, excitation, ionisation at \SI{15.76}{\electronvolt}); ion--neutral isotropic elastic + resonant charge exchange (backward scattering)
+
+      \vspace{2mm}
+      \textbf{Coil mode checks}: on-axis $B$ ($10^{-3}$), dipole far field ($10^{-4}$), $\div\bm B$ = 0 to round-off
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\end{document}

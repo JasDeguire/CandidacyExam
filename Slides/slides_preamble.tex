@@ -1,0 +1,93 @@
+%% ---------------- Packages (mirrors ../ReportClaude/preamble.tex) ----------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{physics}
+\usepackage[separate-uncertainty=true,per-mode=symbol]{siunitx}
+\usepackage[version=4]{mhchem}
+\usepackage{graphicx}
+\graphicspath{{../ReportClaude/Images/}}
+\usepackage{booktabs,tabularx}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage{pgfgantt}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usepackage{appendixnumberbeamer}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=3pt}
+\setlist[itemize]{label=\textcolor{uvicgold!85!black}{\raisebox{0.15ex}{\scriptsize$\blacktriangleright$}}}
+
+%% ---------------- Colours (UVic) -----------------
+\definecolor{uvicblue}{RGB}{0,46,93}
+\definecolor{uvicgold}{RGB}{245,170,28}
+
+%% ---------------- Beamer look -----------------
+\usetheme{default}
+\usefonttheme{professionalfonts}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{structure}{fg=uvicblue}
+\setbeamercolor{frametitle}{fg=white,bg=uvicblue}
+\setbeamercolor{title}{fg=uvicblue}
+\setbeamercolor{subtitle}{fg=uvicgold!80!black}
+\setbeamercolor{alerted text}{fg=red!70!black}
+\setbeamercolor{block title}{fg=white,bg=uvicblue}
+\setbeamercolor{block body}{bg=uvicblue!6}
+\setbeamercolor{block title alerted}{fg=white,bg=red!65!black}
+\setbeamercolor{block body alerted}{bg=red!5}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamerfont{block title}{size=\small,series=\bfseries}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,ht=2.6ex,dp=1.2ex,leftskip=1em]{frametitle}
+    \usebeamerfont{frametitle}\insertframetitle
+  \end{beamercolorbox}%
+  \nointerlineskip
+  {\color{uvicgold}\rule{\paperwidth}{1.2pt}}%
+  \vspace{2pt}
+}
+\setbeamertemplate{footline}{%
+  \hbox{\begin{beamercolorbox}[wd=\paperwidth,ht=2.4ex,dp=1ex,leftskip=1em,rightskip=1em]{}%
+    \tiny\color{gray}J.~Deguire \textbullet{} PhD Candidacy Exam \hfill \insertsection\hfill
+    \insertframenumber\,/\,\inserttotalframenumber
+  \end{beamercolorbox}}%
+}
+\setbeamertemplate{title page}{%
+  \vspace*{0mm}
+  \begin{center}
+    {\usebeamerfont{title}\usebeamercolor[fg]{title}\Large\bfseries\inserttitle\par}
+    \vspace{3mm}
+    {\color{uvicgold}\rule{0.5\paperwidth}{1pt}}\par
+    \vspace{2mm}
+    {\usebeamercolor[fg]{subtitle}\large\insertsubtitle\par}
+    \vspace{4mm}
+    {\large\insertauthor\par}
+    \vspace{1mm}
+    {\small\insertinstitute\par}
+    \vspace{2mm}
+    {\small\insertdate\par}
+    \vspace{4mm}
+    \includegraphics[height=0.9cm]{UVic_Rainbow.png}
+  \end{center}
+}
+
+%% Short inline citation, e.g. \refc{Godyak et al., PSST 2002}
+\newcommand{\refc}[1]{\,{\tiny\color{gray}[#1]}}
+
+%% ---------------- Report macros -----------------
+\newcommand{\Te}{T_\mathrm{e}}
+\newcommand{\nel}{n_\mathrm{e}}
+\newcommand{\Vp}{V_\mathrm{p}}
+\newcommand{\Vf}{V_\mathrm{f}}
+\newcommand{\Rp}{R_\mathrm{p}}
+\newcommand{\Pabs}{P_\mathrm{abs}}
+\newcommand{\wpe}{\omega_\mathrm{pe}}
+\newcommand{\lD}{\lambda_\mathrm{D}}
+\newcommand{\cA}{\tilde{\bm{A}}}
+\newcommand{\cJ}{\tilde{\bm{J}}}
+\newcommand{\cE}{\tilde{\bm{E}}}
+\newcommand{\csig}{\tilde{\sigma}}
+\newcommand{\LePIC}{\textsc{LePIC+}}
