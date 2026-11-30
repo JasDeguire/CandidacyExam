@@ -7,7 +7,7 @@
 \usepackage[separate-uncertainty=true,per-mode=symbol]{siunitx}
 \usepackage[version=4]{mhchem}
 \usepackage{graphicx}
-\graphicspath{{../ReportClaude/Images/}}
+\graphicspath{{../ReportClaude/Images/}{images/}}
 \usepackage{booktabs,tabularx}
 \usepackage{tikz}
 \usetikzlibrary{positioning,arrows.meta}
@@ -49,9 +49,36 @@
   {\color{uvicgold}\rule{\paperwidth}{1.2pt}}%
   \vspace{2pt}
 }
+%% Background: white top, faint blue fade at the bottom, planar-coil watermark
+\newcommand{\coilwatermark}[3]{% x, y, scale
+  \begin{scope}[shift={(#1,#2)}, scale=#3]
+    \draw[uvicblue, opacity=0.10, line width=#3*7pt, line cap=round]
+      plot[domain=0:6*pi, samples=240, smooth, variable=\t]
+        ({(0.25+0.16*\t)*cos(\t r)}, {(0.25+0.16*\t)*sin(\t r)});
+    \draw[uvicgold, opacity=0.35, line width=#3*2pt, line cap=round]
+      plot[domain=0:6*pi, samples=240, smooth, variable=\t]
+        ({(0.25+0.16*\t)*cos(\t r)}, {(0.25+0.16*\t)*sin(\t r)});
+  \end{scope}}
+\newcommand{\slidebg}[1]{% #1 = watermark placement code
+  \begin{tikzpicture}[remember picture, overlay]
+    \fill[white] (current page.south west) rectangle (current page.north east);
+    \shade[top color=white, bottom color=uvicblue!7]
+      ([yshift=0.30\paperheight]current page.south west) rectangle (current page.south east);
+    \begin{scope}
+      \clip (current page.south west) rectangle (current page.north east);
+      #1
+    \end{scope}
+  \end{tikzpicture}}
+% content slides: small coil in the bottom-right corner
+\setbeamertemplate{background canvas}{\slidebg{\path (current page.south east) coordinate (wm);
+  \begin{scope}[shift={(wm)}]\coilwatermark{-0.2cm}{0.1cm}{0.75}\end{scope}}}
+% title page: large coil in the top-right corner (used via \titlebg)
+\newcommand{\titlebg}{\setbeamertemplate{background canvas}{\slidebg{\path (current page.north east) coordinate (wm);
+  \begin{scope}[shift={(wm)}]\coilwatermark{-0.4cm}{-0.3cm}{1}\end{scope}}}}
+
 \setbeamertemplate{footline}{%
   \hbox{\begin{beamercolorbox}[wd=\paperwidth,ht=2.4ex,dp=1ex,leftskip=1em,rightskip=1em]{}%
-    \tiny\color{gray}J.~Deguire \textbullet{} PhD Candidacy Exam \hfill \insertsection\hfill
+    \tiny\color{gray}J.~Deguire \textbullet{} PhD Candidacy Exam \hfill {\color{sec}\bfseries\insertsection}\hfill\color{gray}
     \insertframenumber\,/\,\inserttotalframenumber
   \end{beamercolorbox}}%
 }
@@ -73,6 +100,31 @@
     \includegraphics[height=0.9cm]{UVic_Rainbow.png}
   \end{center}
 }
+
+%% ---------------- Section colours -----------------
+%% Each section gets its own colour for the title bar, blocks and footer label.
+\definecolor{secA}{RGB}{0,46,93}     % Context        - UVic blue
+\definecolor{secB}{RGB}{0,112,110}   % Completed work - teal
+\definecolor{secC}{RGB}{158,64,24}   % Proposed work  - copper
+\definecolor{secD}{RGB}{85,88,98}    % Backup         - slate
+\colorlet{sec}{secA}
+\newcommand{\applysectioncolor}[1]{%
+  \colorlet{sec}{#1}%
+  \setbeamercolor{frametitle}{fg=white,bg=sec}%
+  \setbeamercolor{block title}{fg=white,bg=sec}%
+  \setbeamercolor{block body}{bg=sec!6}}
+\AtBeginSection[\applysectioncolor{secD}]{%
+  \ifcase\value{section}\or\applysectioncolor{secA}\or\applysectioncolor{secB}%
+  \or\applysectioncolor{secC}\else\applysectioncolor{secD}\fi}
+
+%% Outline entry: \tocitem{number}{colour}{title}{description}
+\newcommand{\tocitem}[4]{%
+  \begin{tikzpicture}[baseline=(num.base)]
+    \node[fill=#2, text=white, rounded corners=4pt, minimum size=2.1em,
+          font=\large\sffamily\bfseries] (num) {#1};
+    \node[anchor=north west, xshift=0.9em, yshift=2pt, inner sep=0pt, text width=0.70\paperwidth, align=left]
+      at (num.north east) {{\color{#2}\Large\bfseries #3}\\[-4pt]\parbox[t]{0.70\paperwidth}{\raggedright\small\color{black!70}\hyphenpenalty=10000 #4\par}};
+  \end{tikzpicture}\par}
 
 %% Short inline citation, e.g. \refc{Godyak et al., PSST 2002}
 \newcommand{\refc}[1]{\,{\tiny\color{gray}[#1]}}

@@ -5,7 +5,10 @@
 %%  Speaker notes: uncomment ONE of the \setbeameroption lines below.
 %% =====================================================================
 \documentclass[aspectratio=169,10pt,xcolor=table]{beamer}
-% \setbeameroption{show notes on second screen=right}  % slides + notes side by side (pdfpc / dual screen)
+% Presenter version with notes on the right half: build slides_notes.tex (or run ./build.sh).
+\ifdefined\withnotes
+  \setbeameroption{show notes on second screen=right}
+\fi
 % \setbeameroption{show only notes}                    % printable notes only
 
 \input{slides_preamble}
@@ -14,30 +17,97 @@
 \subtitle{PhD Candidacy Exam}
 \author{Jasmin Deguire}
 \institute{Department of Physics \& Astronomy, University of Victoria\\[2pt]
-  \footnotesize Supervisors: Dr.\ Tobias Junginger, Dr.\ Morgan Dehnel \quad
+  \scriptsize Supervisors: Dr.\ Tobias Junginger, Dr.\ Morgan Dehnel \quad
   Co-supervisors: Dr.\ Nicolas Savard, Dr.\ Gwenael Fubiani}
 \date{December 4, 2026}
 
 \begin{document}
 
 %% ---------------------------------------------------------------------
+{\titlebg
 \begin{frame}[plain]
   \titlepage
 \end{frame}
+}
 \note{~20 s. Thank the committee. One-sentence pitch: ``I want a model that predicts the plasma of an RF ion source from the coil current, and I will test it against probe measurements in the same source.''}
+
+%% ---------------------------------------------------------------------
+\begin{frame}{Outline}
+  \vspace{4mm}
+  \hspace{6mm}\begin{minipage}{0.85\textwidth}
+    \tocitem{1}{secA}{Context}{Ion sources and applications, inductive coupling, PIC--MCC, state of the art, research questions}
+    \vspace{5mm}
+    \tocitem{2}{secB}{Completed work}{The \LePIC{} code, staged antenna model, Stage 2 results in the D-Pace geometry}
+    \vspace{5mm}
+    \tocitem{3}{secC}{Proposed work}{Self-consistent field (Stages 3--5), RF-compensated probe, validation, timeline and risks}
+  \end{minipage}
+\end{frame}
+\note{~20 s. Three parts: why this problem matters, what is already done, and what remains. Each part has its own colour, which carries through the title bars.}
 
 %% =====================================================================
 \section{Context}
 %% =====================================================================
+
+\newcommand{\apptile}[3]{%
+    \begin{column}{0.235\textwidth}\centering
+      \begin{minipage}[c][0.34\textheight][c]{\linewidth}\centering\includegraphics[height=0.33\textheight,width=\linewidth,keepaspectratio]{#1}\end{minipage}\\[1mm]
+      {\small\textbf{#2}}\\[-0.3mm]
+      {\scriptsize #3}
+    \end{column}}
+\begin{frame}{Ion sources: the first element of every ion beam}
+  An ion source creates a plasma and extracts its ions as a beam. Its \textbf{current}, \textbf{emittance}, \textbf{species} and \textbf{lifetime} set what the rest of the machine can do.
+  \vspace{3mm}
+
+  \begin{columns}[T]
+    \apptile{App_MedicalCyclotron.jpg}{Medical isotopes}{Cyclotrons for PET (\ce{^{18}F}) and SPECT isotopes}
+    \apptile{App_Implanter.jpg}{Semiconductors}{Ion implantation (B, P, As) for chip doping}
+    \apptile{App_JT60SA_NBI.png}{Fusion}{Neutral-beam injection heats the plasma (JT-60SA, ITER)}
+    \apptile{App_Cyclotron.png}{Research accelerators}{Beam injection into cyclotrons (TRIUMF)}
+  \end{columns}
+  \vspace{3mm}
+  \begin{block}{}
+    \small D-Pace supplies ion sources and beamlines to cyclotron makers and laboratories. A better source gives more beam per kW and less downtime.
+  \end{block}
+  \vspace{-1mm}
+  {\tiny\color{gray} Images: CERN Courier (IBA cyclotron); Applied Materials (9500 implanter); QST (JT-60SA NBI); TRIUMF.}
+\end{frame}
+\note{~1 min. Start broad: every accelerator starts with an ion source. Four markets: medical isotopes (the largest commercial market), semiconductor implantation, fusion NBI, and research accelerators. The source sets current, emittance (beam quality), species and lifetime. Tie this to D-Pace: they build these sources, so a predictive model has direct industrial value.}
+
+%% ---------------------------------------------------------------------
+\begin{frame}{Why RF, and why argon?}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \textbf{Why RF?}
+      \begin{itemize}
+        \item Filament and arc sources: hot cathode in the plasma $\Rightarrow$ erosion, limited lifetime, contamination, regular maintenance
+        \item RF (ICP): the antenna sits \emph{outside} the plasma, behind a window $\Rightarrow$ long lifetime, any gas (including reactive ones), clean beams
+        \item Chosen for large facilities such as the ITER neutral-beam sources\refc{Speth et al., NF 2006}
+        \item The cost: the coupling of power from antenna to plasma is complex and hard to predict
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Why argon?}
+      \begin{itemize}
+        \item Atomic, inert gas: no molecules, no dissociation, no negative ions
+        \item Electron cross sections are well known and benchmarked
+        \item Standard reference gas for ICP experiments and models (Godyak, GEC cell)
+        \item So if simulation and measurement disagree, the cause is the \textbf{antenna model and electron transport}, not the chemistry
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vspace{2mm}
+  \begin{alertblock}{}
+    \centering\small The antenna--plasma coupling is the part we cannot yet predict, and it is the focus of this thesis.
+  \end{alertblock}
+\end{frame}
+\note{~1:15. RF vs filament: lifetime and cleanliness, which is why industry and large facilities use RF. The price is that the RF coupling is the hardest part to model. Argon isolates that problem: simple, well-characterised collision physics, so any disagreement points at the field model and electron transport. This leads into the next slide and the problem statement.}
 
 \begin{frame}{RF inductively coupled plasma (ICP) ion sources}
   \begin{columns}[T]
     \begin{column}{0.56\textwidth}
       \begin{itemize}
         \item A coil carrying an RF current induces $E_\theta$, which heats electrons, which ionise the gas
-        \item No filament $\Rightarrow$ any gas, little maintenance
-        \item Used for accelerators, isotope production, implantation, and \ce{H-} for fusion NBI\refc{Kraus, RSI 2012}
-        \item \textbf{D-Pace / TRIUMF source}: \SI{13.56}{\mega\hertz}, 3-turn planar coil behind a dielectric window; \ce{H-}/\ce{D-} beams at \SIrange{25}{30}{\kilo\electronvolt}
+        \item \textbf{D-Pace / TRIUMF source}: \SI{13.56}{\mega\hertz}, 3-turn planar coil behind a dielectric window; operated in argon at 10--20\,mTorr
         \item Three magnet configurations: \alert{none}, \alert{multicusp}, \alert{Halbach}
       \end{itemize}
       \vspace{2mm}
@@ -47,12 +117,14 @@
     \end{column}
     \begin{column}{0.40\textwidth}
       \centering
-      \includegraphics[width=\linewidth]{SourceDPace.png}\\
-      {\scriptsize Experimental setup\refc{George et al., JINST 2025}. The probe moves along the axis.}
+      \includegraphics[height=0.33\textheight]{SourceDPace.png}\\
+      {\scriptsize Experimental setup\refc{George et al., JINST 2025}. The probe moves along the axis.}\\[1mm]
+      \includegraphics[height=0.33\textheight]{SourceAntenna_small.jpg}\\
+      {\scriptsize Window and planar coil (coil pulled out)}
     \end{column}
   \end{columns}
 \end{frame}
-\note{~1 min. Why RF: no filaments, works with any gas, used in fusion NBI. Introduce the D-Pace source and the three magnet configurations, since they come back in RQ2 and the scan. End on the problem statement: design is empirical.}
+\note{~45 s. Introduce the D-Pace source and the three magnet configurations, since they come back in RQ2 and the scan. End on the problem statement: design is empirical.}
 
 %% ---------------------------------------------------------------------
 \begin{frame}{Inductive coupling and the skin layer}
@@ -132,23 +204,24 @@
   \begin{columns}[T]
     \begin{column}{0.50\textwidth}
       \centering
-      \begin{tikzpicture}[node distance=0.55cm,
+      \begin{tikzpicture}[node distance=0.32cm,
           box/.style={draw=uvicblue, thick, rounded corners, fill=uvicblue!8, align=center,
-                      minimum width=2.7cm, minimum height=0.65cm, font=\small}]
-        \node[box] (dep) {Charge deposit};
-        \node[box, right=0.5cm of dep] (sol) {Poisson solve};
-        \node[box, below=of sol] (int) {Field interp.};
-        \node[box, below=of int] (push) {Boris push};
-        \node[box, left=0.5cm of push] (mcc) {MCC + walls};
-        \node[box, above=of mcc, fill=uvicgold!25, draw=uvicgold!70!black] (rf) {RF field\\[-2pt]{\scriptsize(antenna stage)}};
-        \draw[-Stealth, thick] (dep) -- (sol);
+                      minimum width=2.3cm, minimum height=0.5cm, inner sep=2pt, font=\footnotesize}]
+        \node[box] (sol) {Poisson solve};
+        \node[box, right=0.6cm of sol] (int) {Field interp.};
+        \node[box, below=of int] (push) {Push + walls\\[-2pt]{\scriptsize(leapfrog / Boris)}};
+        \node[box, below=of push] (dep) {Charge deposit};
+        \node[box, left=0.6cm of dep] (mcc) {MCC + Coulomb\\[-2pt]{\scriptsize(every $N$ steps)}};
+        \node[box, left=0.6cm of push, fill=uvicgold!25, draw=uvicgold!70!black] (rf) {RF field $E_\mathrm{RF}$\\[-2pt]{\scriptsize(antenna stage)}};
         \draw[-Stealth, thick] (sol) -- (int);
         \draw[-Stealth, thick] (int) -- (push);
-        \draw[-Stealth, thick] (push) -- (mcc);
-        \draw[-Stealth, thick] (mcc) -- (rf);
-        \draw[-Stealth, thick] (rf) -- (dep);
-        \draw[-Stealth, thick, uvicgold!70!black, dashed] (rf.east) -- (int.west);
-      \end{tikzpicture}
+        \draw[-Stealth, thick] (push) -- (dep);
+        \draw[-Stealth, thick] (dep) -- (mcc);
+        \draw[-Stealth, thick] (mcc.west) -- ++(-0.2,0) |- (sol.west);
+        \draw[-Stealth, thick, uvicgold!70!black, dashed] (rf) -- (push);
+      \end{tikzpicture}\\[2mm]
+      \includegraphics[height=0.47\textheight]{PIC_ParticlesMesh.png}\\[0.5mm]
+      {\scriptsize Macro-particles (\textcolor[RGB]{90,170,230}{$\bullet$}\,electrons, \textcolor[RGB]{200,0,0}{$\bullet$}\,ions) on the field mesh}
     \end{column}
     \begin{column}{0.48\textwidth}
       \textbf{Explicit constraints}
@@ -168,7 +241,7 @@
     \end{column}
   \end{columns}
 \end{frame}
-\note{~1:15. Walk the cycle quickly. The gold box is where the antenna model plugs in, and that is my thesis. Cost estimate: $10^{10}$ cells is impossible, hence the speed-ups. Mention the published $\varepsilon_0$-scaling paper. Be ready for: ``what does $\varepsilon_0$ scaling break?'' Answer: sheath thickness, oscillation spectrum, non-neutrality. That is why only the bulk is compared.}
+\note{~1:15. Walk the cycle quickly (this is the actual LePIC+ step order). The gold box is where the antenna model plugs in, and that is my thesis: $E_\mathrm{RF}$ is added to the interpolated field at each particle during the push, and its amplitude is updated once per RF period. Walls and secondary emission are handled in the push loop; collisions are sub-cycled. Boris is used when there is a magnetic field (magnets, coil mode), leapfrog otherwise. Cost estimate: $10^{10}$ cells is impossible, hence the speed-ups. Mention the published $\varepsilon_0$-scaling paper. Be ready for: ``what does $\varepsilon_0$ scaling break?'' Answer: sheath thickness, oscillation spectrum, non-neutrality. That is why only the bulk is compared.}
 
 %% ---------------------------------------------------------------------
 \begin{frame}{State of the art and the gap}
@@ -225,7 +298,7 @@
     (iv) a dataset designed for model comparison
   \end{block}
 \end{frame}
-\note{~1 min. Stress that each RQ is testable and say which test (blue text). Argon is used because its cross sections are well known, so disagreement can be pinned on the field and transport. The field model is gas-independent and transfers to H$_2$ and H$^-$.}
+\note{~1 min. Stress that each RQ is testable and say which test (blue text). Argon is used because its cross sections are well known, so disagreement can be pinned on the field and transport. The field model is gas-independent and transfers to other gases.}
 
 %% =====================================================================
 \section{Completed work}
@@ -405,12 +478,21 @@
           \item $\tilde V_p\sim\SI{30}{\volt}$ $\Rightarrow$ $\abs{Z_\mathrm{choke}}\gtrsim\SI{10}{\kilo\ohm}$ per harmonic
         \end{itemize}
       \end{block}
-      \small
-      \textbf{Checks}: network analyser \SIrange{1}{100}{\mega\hertz}; chokes bypassed vs in. With compensation, $\Te$ should be lower, $\Vf$ more positive, and $\Te$ should not change when $Z$ increases further.
     \end{column}
   \end{columns}
+  \centering
+  \begin{tikzpicture}
+    \node[anchor=south west, inner sep=0] (img) at (0,0) {\includegraphics[width=0.88\textwidth]{ProbeCut.png}};
+    \begin{scope}[x={(img.south east)}, y={(img.north west)}, font=\scriptsize, >=Stealth]
+      \node[left] at (0,0.5) {W tip};
+      \draw[->] (0.22,1.25) node[above] {\SI{13.56}{\mega\hertz} chokes} -- (0.22,0.85);
+      \draw[->] (0.37,1.25) node[above, anchor=south west, xshift=-4pt] {\SI{27.12}{\mega\hertz} chokes} -- (0.37,0.85);
+      \draw[->] (0.75,1.25) node[above] {coaxial lead} -- (0.75,0.62);
+      \draw[->] (0.10,1.25) node[above, anchor=south east, xshift=6pt] {auxiliary electrode} -- (0.10,0.92);
+    \end{scope}
+  \end{tikzpicture}
 \end{frame}
-\note{~1:15. Core experimental challenge. The numbers come from the ion saturation current and the sheath resistance. Be ready to derive $R_{sh}\approx kT_e/(eI_{i,sat})$ and the factor 20 from the 0.5 $T_e$ criterion: $30\,\mathrm{V}/(0.5\times3\,\mathrm{V}) = 20$. $r_p/\lambda_D\approx2.5$ lies between the OML and thin-sheath limits. Langmuir probe basics are in backup.}
+\note{~1:15. Checks to mention: network analyser 1--100 MHz; chokes bypassed vs in. With compensation, $T_e$ should be lower, $V_f$ more positive, and $T_e$ should not change when $Z$ increases further. Core experimental challenge. The numbers come from the ion saturation current and the sheath resistance. Be ready to derive $R_{sh}\approx kT_e/(eI_{i,sat})$ and the factor 20 from the 0.5 $T_e$ criterion: $30\,\mathrm{V}/(0.5\times3\,\mathrm{V}) = 20$. $r_p/\lambda_D\approx2.5$ lies between the OML and thin-sheath limits. Langmuir probe basics are in backup.}
 
 %% ---------------------------------------------------------------------
 \begin{frame}{Measurements and parameter scan}
@@ -565,7 +647,7 @@
     \item \textbf{Goal}: a 3D kinetic model of an RF ion source driven by the \emph{coil current}, validated against RF-compensated probe data in the same source
     \item \textbf{Done}: \LePIC{} (1.6$\times$ faster, energy-conserving, Coulomb collisions); $\varepsilon_0$-scaling study published; analytic antenna model; Stage 2 at steady state in the D-Pace geometry, showing non-local heating
     \item \textbf{Next}: Stage 3 ($\csig$), wall BC for the coil field, and the compensated probe on the bench
-    \item \textbf{Outcome}: a validated design tool (antenna, window, magnets) that transfers to \ce{H-} production, and a quantitative answer to \emph{when prescribed-field PIC fails}
+    \item \textbf{Outcome}: a validated design tool (antenna, window, magnets) that transfers to other gases, and a quantitative answer to \emph{when prescribed-field PIC fails}
   \end{itemize}
   \vfill
   \centering

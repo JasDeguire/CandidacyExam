@@ -1,0 +1,388 @@
+%% =====================================================================
+%%  How RF compensation of a Langmuir probe works
+%%  Companion note to the candidacy exam (probe design, Chapter 7).
+%%  Build:  python3 compute.py && latexmk -pdf probe_compensation.tex
+%% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{physics}
+\usepackage[separate-uncertainty=true,per-mode=symbol]{siunitx}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[european,straightvoltages]{circuitikz}
+\usetikzlibrary{decorations.pathreplacing}
+\usepackage[most]{tcolorbox}
+\usepackage[colorlinks=true,linkcolor=uvicblue,citecolor=uvicblue,urlcolor=uvicblue]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt}
+\graphicspath{{figures/}{../Slides/images/}}
+
+\definecolor{uvicblue}{RGB}{0,46,93}
+\definecolor{uvicgold}{RGB}{245,170,28}
+\definecolor{copper}{RGB}{158,64,24}
+
+\newtcolorbox{keyidea}[1][]{colback=uvicblue!5,colframe=uvicblue,fonttitle=\bfseries,
+  title=#1,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt}
+\newtcolorbox{caution}[1][]{colback=copper!5,colframe=copper,fonttitle=\bfseries,
+  title=#1,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt}
+
+\newcommand{\Te}{T_\mathrm{e}}
+\newcommand{\nel}{n_\mathrm{e}}
+\newcommand{\Vp}{V_\mathrm{p}}
+\newcommand{\Vf}{V_\mathrm{f}}
+\newcommand{\VB}{V_\mathrm{B}}
+\newcommand{\tV}{\tilde V}
+\newcommand{\Zup}{Z_\mathrm{up}}
+\newcommand{\Zg}{Z_\mathrm{g}}
+
+\input{numbers}
+
+\title{\textbf{How RF compensation of a Langmuir probe works}\\[4pt]
+  \large Physics, design rules and numbers for the 13.56\,MHz planar-antenna ICP}
+\author{Jasmin Deguire}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+In an RF discharge the plasma potential oscillates. A Langmuir probe held at a fixed bias then sees an oscillating sheath voltage, and because the electron current depends \emph{exponentially} on that voltage, the time-averaged I--V curve is distorted. This note explains, step by step, why the distortion happens, why the bare probe tip cannot fix it by itself, and how the three ingredients of our probe (a floating reference band, self-resonant chokes and a small stray capacitance) make the tip potential follow the plasma potential. Every number is computed for our source (argon, $\nel=\SI{e17}{\per\cubic\metre}$, $\Te=\SI{3}{\electronvolt}$, $\tV_p\approx\SI{30}{\volt}$) by the script \texttt{compute.py}, which also produces the figures.
+\end{abstract}
+
+\tableofcontents
+\bigskip
+
+%% =====================================================================
+\section{Why the RF ruins an ordinary probe}
+%% =====================================================================
+
+\subsection{The plasma potential oscillates}
+Our antenna has no Faraday shield. Part of the coil voltage therefore couples capacitively, through the window, to the plasma, and the plasma potential oscillates at the drive frequency. The sheaths are non-linear, so harmonics appear as well:
+\begin{equation}
+  \Vp(t) = \bar V_p + \tV_1\cos\omega t + \tV_2\cos(2\omega t+\varphi_2) + \dots,
+  \qquad \omega = 2\pi\times\SI{13.56}{\mega\hertz}.
+  \label{eq:Vpt}
+\end{equation}
+We assume $\tV_1\approx\SI{30}{\volt}$ and $\tV_2\approx\SI{10}{\volt}$ in this note. These are design assumptions: measuring them is the first experiment (\cref{sec:verify}).
+
+A probe biased at a fixed $\VB$ collects a current set by the \emph{sheath voltage} $\Vp(t)-\VB$. With \cref{eq:Vpt}, the sheath voltage oscillates by tens of volts, i.e.\ by about ten electron temperatures.
+
+\subsection{The exponential turns oscillations into an error}
+In the electron-retarding region ($\VB<\Vp$) the electron current is
+\begin{equation}
+  I_e = I_{es}\exp\!\left[-\frac{e(\Vp-\VB)}{k_B\Te}\right].
+  \label{eq:Ie}
+\end{equation}
+The measuring circuit is far too slow to follow \SI{13.56}{\mega\hertz}, so it records the time average. For a single harmonic of amplitude $\tV$, writing $a = e\tV/k_B\Te$,
+\begin{equation}
+  \langle I_e\rangle
+  = I_e(\bar V_p)\,\frac{1}{2\pi}\int_0^{2\pi} e^{a\cos\theta}\,\dd\theta
+  = I_e(\bar V_p)\, I_0(a),
+  \label{eq:I0}
+\end{equation}
+where $I_0$ is the modified Bessel function. $I_0(a)\ge1$ always: the exponential weights the moments when the sheath is thin much more than the moments when it is thick, so the average is \emph{larger} than the current at the average voltage. For $a=10$ (our \SI{30}{\volt} at \SI{3}{\electronvolt}), $I_0(10)\approx\nIzeroTen$.
+
+\begin{keyidea}[What \cref{eq:I0} tells us]
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Deep in the retarding region, the slope survives.} $\ln\langle I_e\rangle = \ln I_e + \ln I_0(a)$: the semilog curve is shifted up but keeps its slope. A fit far below $\Vp$ still gives the right $\Te$.
+  \item \textbf{The floating potential moves.} More electron current at the same bias means the probe must go more negative to balance the ions:
+  $\Delta\Vf = -(k_B\Te/e)\ln I_0(a)$. For $a=10$ this is $\nVfShiftTen$\,V.
+  \item \textbf{Near the knee everything breaks.} When $|\VB-\bar V_p|<\tV$ the probe is in electron saturation for part of each cycle and \cref{eq:Ie} no longer applies. The knee is smeared over $2\tV$, $\Vp$ (maximum of $\dd I/\dd V$) is shifted, and a $\Te$ fit that reaches into this region is too high.
+  \item \textbf{The EEPF is blurred.} The second derivative is the true EEPF convolved with the distribution of $\tV\cos\omega t$ (an arcsine kernel of width $2\tV$). Energies below about $e\tV$ are lost.
+\end{enumerate}
+\end{keyidea}
+
+\Cref{fig:iv,fig:eepf} show this for an idealised cylindrical probe (\cref{app:model}). \Cref{tab:naive} lists what a standard analysis would report from each distorted curve. The distortion is invisible in $\Te$ until $a\gtrsim3$, but $\Vf$, $\Vp$ and the electron current at $\Vp$ are already wrong at $a=1$.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\textwidth]{iv_distortion.pdf}
+  \caption{Time-averaged I--V curves for increasing RF amplitude $a=e\tV_p/k_B\Te$ (true $\Vp=0$, $\Te=\SI{3}{\electronvolt}$). Left: linear scale, the knee moves and broadens. Right: electron current on a log scale; far below $\Vp$ the curves are parallel (same slope, same $\Te$), shifted by $\ln I_0(a)$.}
+  \label{fig:iv}
+\end{figure}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.78\textwidth]{eepf.pdf}
+  \caption{Second derivative of the averaged curve, i.e.\ the EEPF a Druyvesteyn analysis would return, for a residual sheath oscillation $a_\mathrm{sh}=e\tV_\mathrm{sh}/k_B\Te$. Below $\varepsilon\approx e\tV_\mathrm{sh}$ the shape is destroyed; above it the curve is only rescaled. At $a_\mathrm{sh}=0.5$ the damage is confined to the first \SI{1.5}{\electronvolt}.}
+  \label{fig:eepf}
+\end{figure}
+
+\begin{table}[h]
+  \centering
+  \caption{What a standard analysis reports from the averaged curves of \cref{fig:iv} (true values in the first row). $\Te$ from a semilog fit between $\Vf$ and halfway to the apparent $\Vp$; $\Vp$ from the maximum of $\dd I/\dd V$; $I_e(\Vp)$ is the electron current at the apparent $\Vp$, which is what a density from the electron current would use. Idealised model; the LTspice simulation of the real circuit gave the same trends (3--7$\times$ in $\Te$, 10--15\,V in $\Vp$, 35--50\,\% in density).}
+  \label{tab:naive}
+  \begin{tabular}{ccccc}
+    \toprule
+    $a=e\tV_p/k_B\Te$ & apparent $\Te$ (eV) & apparent $\Vf$ (V) & apparent $\Vp$ (V) & error on $I_e(\Vp)$ \\
+    \midrule
+    0  & \nTeAppZero  & \nVfAppZero  & \nVpAppZero  & --- \\
+    1  & \nTeAppOne   & \nVfAppOne   & \nVpAppOne   & $+\nneAppOne$\,\% \\
+    3  & \nTeAppThree & \nVfAppThree & \nVpAppThree & $+\nneAppThree$\,\% \\
+    10 & \nTeAppTen   & \nVfAppTen   & \nVpAppTen   & $+\nneAppTen$\,\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{How small is small enough?}
+\label{sec:criterion}
+The quantity that matters is the RF voltage left across the \emph{tip sheath}, $\tV_\mathrm{sh}$. The usual design rule~\cite{Godyak1990,Sudit1994,Godyak1992} is
+\begin{equation}
+  \boxed{\;\frac{e\,\tV_\mathrm{sh}}{k_B\Te}\lesssim 0.5\;}
+  \label{eq:criterion}
+\end{equation}
+At $a_\mathrm{sh}=0.5$, $I_0=\nIzeroHalf$: the floating potential moves by only $\nVfShiftHalf$\,V, $\Te$ is unaffected, and the EEPF is blurred over $\pm\SI{1.5}{\electronvolt}$ only (\cref{fig:eepf}). With $\tV_p=\SI{30}{\volt}$ and $\Te=\SI{3}{\electronvolt}$, the sheath must therefore see at most \SI{1.5}{\volt} of the \SI{30}{\volt}: the compensation must \textbf{reject the RF by a factor of about 20}.
+
+%% =====================================================================
+\section{The idea: let the tip ride the RF}
+%% =====================================================================
+
+The probe current depends on $\Vp(t)-V_\mathrm{tip}(t)$, not on $\Vp(t)$ alone. If the tip potential oscillates \emph{with} the plasma, the sheath voltage is constant and the I--V curve is clean (\cref{fig:time}). At DC, however, the tip must still sit at the bias $\VB$ imposed by the sweep supply. We need a tip that is
+\begin{itemize}
+  \item \textbf{stiff at DC}: connected to the sweep supply, so that $\VB$ is well defined;
+  \item \textbf{floppy at RF}: disconnected from ground at \SI{13.56}{} and \SI{27.12}{\mega\hertz};
+  \item \textbf{strongly coupled to the plasma at RF}, so that it is the plasma that sets its RF potential.
+\end{itemize}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\textwidth]{time_domain.pdf}
+  \caption{Plasma and tip potentials over two RF periods. The shaded band is the sheath voltage that controls the current. Left: tip held fixed, the sheath voltage swings by \SI{60}{\volt} peak to peak. Right: compensated tip (our design), the sheath voltage is almost constant.}
+  \label{fig:time}
+\end{figure}
+
+\subsection{The probe as a voltage divider}
+At RF, the tip node sits between two impedances (\cref{fig:circuit}):
+\begin{itemize}
+  \item $\Zup$, from the plasma to the tip node (the coupling path);
+  \item $\Zg$, from the tip node to ground (the leak path).
+\end{itemize}
+The RF plasma potential divides between them, and the part across $\Zup$ is the sheath voltage:
+\begin{equation}
+  \frac{\tV_\mathrm{sh}}{\tV_p} = \frac{\Zup}{\Zup+\Zg}
+  \;\approx\; \frac{\Zup}{\Zg}\quad(\abs{\Zg}\gg\abs{\Zup}).
+  \label{eq:divider}
+\end{equation}
+Combined with \cref{eq:criterion}:
+\begin{equation}
+  \boxed{\;\frac{\abs{\Zg}}{\abs{\Zup}} \gtrsim \frac{e\tV_p}{0.5\,k_B\Te} \approx 20\;}
+  \label{eq:ratio}
+\end{equation}
+This single inequality is the whole design problem. There are two levers: make $\Zup$ small (couple the tip to the plasma) and make $\Zg$ large (isolate the tip from ground). Everything in the probe serves one of them.
+
+\begin{figure}[h]
+  \centering
+  \resizebox{\textwidth}{!}{%
+  \begin{circuitikz}[font=\small]
+    % plasma source
+    \draw (0,0) node[ground]{} to[sV, l=$\tV_p$] (0,3) -- (1.5,3);
+    \node[above] at (0.75,3) {plasma};
+    % tip sheath: R || C
+    \draw (1.5,3) -- (1.5,5) -- (2,5) to[R, l_=$R_\mathrm{tip}$] (5,5) -- (6.5,5) -- (6.5,3);
+    \draw (2,5) -- (2,6.5) to[C, l=$C_\mathrm{tip}$] (5,6.5) -- (5,5);
+    \node[text=uvicblue, align=center, font=\footnotesize] at (3.5,8.0) {tip sheath\\(large, $\sim$\SI{30}{\kilo\ohm})};
+    % reference band sheath: R || C, then coupling capacitor
+    \draw (1.5,3) -- (1.5,1) -- (2,1) to[R, l=$R_\mathrm{ref}$] (5,1);
+    \draw (2,1) -- (2,-0.5) to[C, l_=$C_\mathrm{ref}$] (5,-0.5) -- (5,1);
+    \draw (5,1) to[C, l=$C_c$] (6.5,1) -- (6.5,3);
+    \node[text=uvicblue, align=center, font=\footnotesize] at (3.5,-1.9) {reference-band sheath\\(small, $\sim$\SI{1}{\kilo\ohm})};
+    \node[text=uvicblue, align=center, font=\footnotesize] at (6.5,0.1) {coupling\\capacitor};
+    % tip node
+    \draw (6.5,3) to[short, *-] (8,3);
+    \node[above, font=\footnotesize] at (7.1,3) {tip node};
+    % stray capacitance
+    \draw (8,3) to[C, l_=$C_s$, *-] (8,0) node[ground]{};
+    \node[text=copper, align=left, font=\footnotesize, anchor=west] at (8.9,1.4) {stray to ground\\$\lesssim\SI{0.3}{\pico\farad}$};
+    % chokes
+    \draw (8,3) to[L, l=$L_{13.56}$] (10,3) to[L, l=$L_{13.56}$] (12,3)
+          to[L, l=$L_{27.12}$] (14,3) to[L, l=$L_{27.12}$] (16,3);
+    \node[text=uvicblue, align=center, font=\footnotesize] at (12,4.5) {self-resonant chokes (large at $\omega$ and $2\omega$)};
+    % sweep supply
+    \draw (16,3) to[V, l_=$\VB$, invert] (16,0) node[ground]{};
+    \node[align=center, font=\footnotesize] at (14.3,0.3) {sweep supply +\\current sensing};
+    % braces
+    \draw[decorate, decoration={brace, amplitude=6pt, mirror}, thick, gray]
+       (1.3,-2.8) -- (6.7,-2.8) node[midway, below=8pt, text=black] {$\Zup$ (coupling path)};
+    \draw[decorate, decoration={brace, amplitude=6pt, mirror}, thick, gray]
+       (7.8,-2.8) -- (16.2,-2.8) node[midway, below=8pt, text=black] {$\Zg = Z_\mathrm{chokes}\parallel 1/(j\omega C_s)$ (leak path)};
+  \end{circuitikz}}
+  \caption{RF equivalent circuit of the compensated probe. The plasma potential is the source. The tip node is coupled to it through its own sheath and, in parallel, through the reference band and the coupling capacitor $C_c$. It leaks to ground through the stray capacitance $C_s$ and the choke chain. The sweep supply is at the far end of the chokes.}
+  \label{fig:circuit}
+\end{figure}
+
+%% =====================================================================
+\section{Why the bare tip cannot do it alone}
+%% =====================================================================
+
+Near the floating potential the tip sheath is a resistance in parallel with a capacitance. The resistance is the inverse slope of the I--V curve. At $\Vf$, $I_e = I_{i,\mathrm{sat}}$ and $\dd I_e/\dd V = eI_e/k_B\Te$, so
+\begin{equation}
+  R_\mathrm{tip} = \frac{k_B\Te}{e\,I_{i,\mathrm{sat}}},\qquad
+  I_{i,\mathrm{sat}} = 0.61\,\nel e\,u_B A_\mathrm{tip},\qquad u_B=\sqrt{k_B\Te/M}.
+\end{equation}
+For our tungsten tip ($r_p=\SI{0.1}{\milli\metre}$, $L=\SI{5}{\milli\metre}$, $A_\mathrm{tip}=\SI{\nAtip}{\square\milli\metre}$) in argon, $u_B=\SI{\nuB}{\metre\per\second}$, $I_{i,\mathrm{sat}}\approx\SI{\nIitip}{\micro\ampere}$ and $R_\mathrm{tip}\approx\SI{\nRtip}{\kilo\ohm}$. The sheath, about $5\lambda_D=5\times\SI{\nlamD}{\micro\metre}$ thick, adds $C_\mathrm{tip}\approx\SI{\nCtip}{\pico\farad}$ ($\SI{\nZCtipA}{\kilo\ohm}$ at \SI{13.56}{\mega\hertz}). Together, $\abs{Z_\mathrm{tip}}\approx\SI{\nZtipA}{\kilo\ohm}$.
+
+By \cref{eq:ratio}, a bare tip would need $\abs{\Zg}\gtrsim 20\times\SI{\nZtipA}{\kilo\ohm}\approx\SI{570}{\kilo\ohm}$. This is out of reach: a stray capacitance of only \SI{0.3}{\pico\farad} already has $\SI{\nZstrayA}{\kilo\ohm}$ at \SI{13.56}{\mega\hertz}, and it sits in parallel with the chokes. However good the chokes are, $\abs{\Zg}$ can never exceed $1/\omega C_s$. With chokes alone, our model gives $\tV_\mathrm{sh}/\tV_p=\nrChkA$, i.e.\ $\SI{\nVshChkA}{\volt}$ still across the sheath (\cref{fig:transfer}, red curve).
+
+\begin{keyidea}[The key insight]
+The tip is too small to be well coupled to the plasma. Its sheath impedance is comparable to the impedance of a fraction of a picofarad. Chokes alone cannot win this competition, so we must also \textbf{lower $\Zup$}. That is the job of the reference band.
+\end{keyidea}
+
+%% =====================================================================
+\section{The three ingredients}
+%% =====================================================================
+
+\subsection{The reference (auxiliary) band: lowering $\Zup$}
+A metal band of area $A_\mathrm{ref}$ is placed on the shaft just behind the tip (the collar labelled ``auxiliary electrode'' in \cref{fig:probe}). It is exposed to the same plasma and is left \emph{floating}. A floating electrode has the same type of sheath as the tip at $\Vf$, but its impedance scales as $1/A$:
+\begin{equation}
+  R_\mathrm{ref} = \frac{k_B\Te}{e\,I_{i,\mathrm{sat}}^\mathrm{ref}}
+  = R_\mathrm{tip}\,\frac{A_\mathrm{tip}}{A_\mathrm{ref}},\qquad
+  C_\mathrm{ref}\approx\frac{\varepsilon_0 A_\mathrm{ref}}{s}.
+\end{equation}
+For $A_\mathrm{ref}=\SI{1}{\square\centi\metre}$: $I_{i,\mathrm{sat}}^\mathrm{ref}\approx\SI{\nIiref}{\milli\ampere}$, $R_\mathrm{ref}\approx\SI{\nRref}{\kilo\ohm}$, $C_\mathrm{ref}\approx\SI{\nCref}{\pico\farad}$, so $\abs{Z_\mathrm{ref}}\approx\SI{\nZrefA}{\kilo\ohm}$ at \SI{13.56}{\mega\hertz} and $\SI{\nZrefB}{\kilo\ohm}$ at \SI{27.12}{\mega\hertz}. That is about 30 times less than the tip.
+
+Because it floats, the band's own potential follows $\Vp(t)$ closely. A coupling capacitor $C_c$ (here \SI{1}{\nano\farad}, \SI{12}{\ohm} at \SI{13.56}{\mega\hertz}) passes this RF potential to the tip node. The coupling path now dominates: $\Zup = Z_\mathrm{tip}\parallel(Z_\mathrm{ref}+Z_{C_c})\approx Z_\mathrm{ref}$, and the requirement on $\Zg$ drops from \SI{570}{\kilo\ohm} to about \SI{20}{\kilo\ohm}.
+
+Why a capacitor and not a wire? $C_c$ \textbf{blocks DC}. The tip is swept from ion to electron saturation, but the band must stay floating. A band tied to the tip at DC would draw an electron current about 30 times larger than the tip at positive bias, perturb the plasma, and swamp the measurement.
+
+A useful side effect: $Z_\mathrm{ref}$ does not depend on the tip bias, because the band always floats. The compensation is therefore equally good over the whole sweep. Without the band, it would depend on the tip's own sheath resistance, which changes by orders of magnitude between ion saturation and $\Vp$.
+
+\begin{caution}[Check: area ratio]
+The report states ``reference electrode $100\times$ the tip area'', while the Lunch \& Learn design uses a \SI{1}{\square\centi\metre} band. With $r_p=\SI{0.1}{\milli\metre}$ and $L=\SI{5}{\milli\metre}$, \SI{1}{\square\centi\metre} is only $\nAreaRatio\times$ the tip area ($\sim49\times$ for a \SI{0.13}{\milli\metre}-diameter tip). Both work at $\nel=\SI{e17}{\per\cubic\metre}$ (\cref{fig:map}), but the two documents should quote the same number.
+\end{caution}
+
+\subsection{The chokes: raising $\Zg$}
+A choke is an inductor wound so that its own inter-turn capacitance $C_p$ resonates with its inductance at the frequency to be blocked, $f_0 = 1/(2\pi\sqrt{LC_p})$. At resonance, the parallel $L$--$C_p$ is an open circuit limited only by losses: $\abs{Z}=Q\,\omega_0L$. With $\omega_0 L\approx\SI{1}{\kilo\ohm}$ and $Q\approx40$ (illustrative values, not the purchased parts), each choke gives about \SI{40}{\kilo\ohm}.
+
+Our probe has four chokes in series: two at \SI{13.56}{\mega\hertz} (orange in \cref{fig:probe}) and two at the second harmonic, \SI{27.12}{\mega\hertz} (blue). The chain gives $\abs{Z}\approx\SI{\nZchainA}{\kilo\ohm}$ at both frequencies (\cref{fig:choke}). Three properties matter:
+\begin{itemize}
+  \item \textbf{They pass DC.} The sweep reaches the tip through the chokes. Their DC resistance is a few ohms, negligible against the \si{\milli\ampere} probe current.
+  \item \textbf{They are narrow-band.} Between and away from the resonances their impedance collapses (\cref{fig:choke}). In our model the \SI{13.56}{\mega\hertz} criterion holds only within a \SI{\nbwA}{\kilo\hertz} window ($\nbwArel$\,\% of $f_0$). The resonance must be tuned on the \emph{assembled} probe, because the band, $C_c$ and the stray capacitance all load it.
+  \item \textbf{Their position matters.} Everything between the tip and the first choke is part of the tip node and adds to $C_s$. Everything after the chokes is isolated by them. Hence the chokes sit inside the shaft, as close to the tip as possible, and the coax only starts after them.
+\end{itemize}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.78\textwidth]{choke.pdf}
+  \caption{Impedance of the four-choke chain (illustrative $L$, $Q=40$), of a \SI{0.3}{\pico\farad} stray capacitance, and of the two in parallel, which is what the tip node actually sees ($\Zg$). The stray capacitance caps $\Zg$ at both resonances: \SI{\nZgA}{\kilo\ohm} at \SI{13.56}{\mega\hertz} and \SI{\nZgB}{\kilo\ohm} at \SI{27.12}{\mega\hertz}.}
+  \label{fig:choke}
+\end{figure}
+
+\subsection{The stray capacitance: the hidden limit}
+The stray capacitance $C_s$ is any capacitance from the tip node (tip wire, $C_c$, input end of the first choke) to \emph{grounded} conductors such as the coax shield or a grounded shaft. It is in parallel with the chokes, so
+\begin{equation}
+  \abs{\Zg}\le\frac{1}{\omega C_s}:\qquad
+  \SI{\nZstrayA}{\kilo\ohm}\ \text{at \SI{13.56}{\mega\hertz}},\quad
+  \SI{\nZstrayB}{\kilo\ohm}\ \text{at \SI{27.12}{\mega\hertz}}\quad(C_s=\SI{0.3}{\pico\farad}).
+\end{equation}
+It hurts twice as much at the harmonic. \Cref{fig:map} shows the residual sheath oscillation versus $C_s$ for three band areas. With a \SI{1}{\square\centi\metre} band, the \SI{13.56}{\mega\hertz} criterion with \SI{30}{\volt} requires $C_s$ below about \SI{0.4}{\pico\farad}; this is where the \SI{0.3}{\pico\farad} budget comes from.
+
+Capacitance from the tip node to the \emph{plasma} is harmless. It sits in parallel with $\Zup$ and even helps. This is why the stray capacitance estimated from the geometry is small once the head is immersed: the plasma, not a grounded conductor, surrounds it.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\textwidth]{design_map.pdf}
+  \caption{Residual $\tV_\mathrm{sh}/\tV_p$ at the two resonances versus stray capacitance, for three reference-band areas ($\nel=\SI{e17}{\per\cubic\metre}$, $\Te=\SI{3}{\electronvolt}$). Dashed: limit $0.5\,k_B\Te/e\tV$ for \SI{30}{\volt} at \SI{13.56}{\mega\hertz} and \SI{10}{\volt} at \SI{27.12}{\mega\hertz}.}
+  \label{fig:map}
+\end{figure}
+
+%% =====================================================================
+\section{Putting the numbers together}
+%% =====================================================================
+
+\begin{table}[h]
+  \centering
+  \caption{Impedances and residual sheath oscillation for our design ($\nel=\SI{e17}{\per\cubic\metre}$, $\Te=\SI{3}{\electronvolt}$, \SI{1}{\square\centi\metre} band, $C_s=\SI{0.3}{\pico\farad}$, four chokes).}
+  \label{tab:budget}
+  \begin{tabular}{lcc}
+    \toprule
+     & \SI{13.56}{\mega\hertz} & \SI{27.12}{\mega\hertz} \\
+    \midrule
+    tip sheath $\abs{Z_\mathrm{tip}}$ & \SI{\nZtipA}{\kilo\ohm} & --- \\
+    reference band $\abs{Z_\mathrm{ref}}$ ($\approx\abs{\Zup}$) & \SI{\nZrefA}{\kilo\ohm} & \SI{\nZrefB}{\kilo\ohm} \\
+    choke chain & \SI{\nZchainA}{\kilo\ohm} & \SI{\nZchainB}{\kilo\ohm} \\
+    stray capacitance $1/\omega C_s$ & \SI{\nZstrayA}{\kilo\ohm} & \SI{\nZstrayB}{\kilo\ohm} \\
+    leak path $\abs{\Zg}$ & \SI{\nZgA}{\kilo\ohm} & \SI{\nZgB}{\kilo\ohm} \\
+    \midrule
+    $\tV_\mathrm{sh}/\tV_p$ & \nrFullA & \nrFullB \\
+    assumed $\tV_p$ & \SI{30}{\volt} & \SI{10}{\volt} \\
+    residual $\tV_\mathrm{sh}$ & \SI{\nVshA}{\volt} & \SI{\nVshB}{\volt} \\
+    criterion $0.5\,k_B\Te/e$ & \SI{1.5}{\volt} & \SI{1.5}{\volt} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\Cref{fig:transfer} compares the three configurations over frequency. Without compensation the tip is effectively grounded through the cable, and the full \SI{30}{\volt} appears across the sheath. With chokes alone, almost half remains. With the band and the chokes, the residual is $\nrFullA$ of $\tV_p$ at \SI{13.56}{\mega\hertz} and $\nrFullB$ at \SI{27.12}{\mega\hertz}, i.e.\ $\SI{\nVshA}{\volt}$ and $\SI{\nVshB}{\volt}$, both inside the \SI{1.5}{\volt} criterion.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.8\textwidth]{transfer.pdf}
+  \caption{Fraction of the plasma-potential oscillation left across the tip sheath, from the circuit of \cref{fig:circuit}. Grey: tip connected to a \SI{50}{\ohm} cable. Red: chokes only. Blue: chokes + reference band (our design). Dashed: criterion for \SI{30}{\volt} at \SI{3}{\electronvolt}. The compensation works only near the choke resonances.}
+  \label{fig:transfer}
+\end{figure}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.95\textwidth]{ProbeCut.png}
+  \caption{Cut-away of our probe. From the left: tungsten tip, reference band (auxiliary electrode), two \SI{13.56}{\mega\hertz} chokes (orange), two \SI{27.12}{\mega\hertz} chokes (blue), coaxial lead in the wider shaft.}
+  \label{fig:probe}
+\end{figure}
+
+%% =====================================================================
+\section{Limits: when the compensation is not enough}
+%% =====================================================================
+
+\begin{itemize}
+  \item \textbf{Lower density.} $Z_\mathrm{ref}\propto1/(\nel\sqrt{\Te})$, so the margin shrinks where the plasma is thin. With everything else fixed, the residual at \SI{13.56}{\mega\hertz} becomes $\SI{\nVshDensThree}{\volt}$ at $\SI{3e16}{\per\cubic\metre}$ and $\SI{\nVshDensOne}{\volt}$ at $\SI{e16}{\per\cubic\metre}$, both above the \SI{1.5}{\volt} criterion if $\tV_p$ is still \SI{30}{\volt}. Near the extraction and close to the walls, check the criterion with the measured $\nel$ and $\tV_p$.
+  \item \textbf{Lower temperature.} The criterion scales as $\tV_p/\Te$. A colder plasma needs better rejection.
+  \item \textbf{Other frequencies.} Only $\omega$ and $2\omega$ are blocked. Higher harmonics and low-frequency fluctuations (kHz, from the generator or instabilities) are not compensated. They must be small, or handled by averaging and triggering.
+  \item \textbf{Detuning.} The plasma, the band and the cable change the resonances. A choke tuned on the bench in air can be off by more than the \SI{\nbwA}{\kilo\hertz} window once installed.
+  \item \textbf{Magnetic field.} In the cusp and Halbach configurations, electron collection by both the tip and the band becomes anisotropic and smaller. $R_\mathrm{ref}$ is set by ions at floating, so it changes less, but the I--V analysis itself is affected.
+  \item \textbf{Perturbation.} The band drains a few \si{\milli\ampere} of ion current and shadows the tip region. It must stay small compared with the plasma, and far enough from the tip not to disturb the collection.
+\end{itemize}
+
+%% =====================================================================
+\section{How we will check that it works}
+\label{sec:verify}
+%% =====================================================================
+
+\begin{enumerate}
+  \item \textbf{On the bench.} Measure the impedance of the choke chain from \SIrange{1}{100}{\mega\hertz} with a network analyser, first alone and then on the assembled probe (band, $C_c$ and coax in place). Tune each resonance to \SI{13.56}{} and \SI{27.12}{\mega\hertz}. Measure $C_s$ from the tip node to the shield.
+  \item \textbf{Measure $\tV_p$ first.} Use a high-impedance, capacitively coupled pick-up (or the band itself into a \SI{50}{\ohm} scope through a divider) to measure the amplitudes at $\omega$ and $2\omega$. If $e\tV_p/k_B\Te<0.5$, a plain probe is sufficient. If it is much larger than \SI{30}{\volt}, \cref{fig:map} gives the new requirements.
+  \item \textbf{Bypassed vs compensated.} Short the chokes and repeat the sweep. Compared with the bypassed probe, the compensated one should give a lower $\Te$, a more positive $\Vf$ and a sharper knee.
+  \item \textbf{Convergence test.} Add impedance (an extra choke, or a lower $C_s$). If $\Te$, $\Vf$ and the low-energy EEPF no longer change, the compensation is sufficient.
+  \item \textbf{Consistency.} The shift of $\Vf$ between the bypassed and compensated probes should match $(k_B\Te/e)\ln I_0(e\tV_p/k_B\Te)$ with the measured $\tV_p$.
+\end{enumerate}
+
+\begin{keyidea}[Summary in five lines]
+\begin{enumerate}[leftmargin=*]
+  \item The RF plasma potential makes the sheath voltage oscillate; the exponential I--V turns this into a bias on $\Vf$, $\Vp$, $\Te$ and the EEPF.
+  \item Keep the residual sheath oscillation below $0.5\,k_B\Te/e$: with \SI{30}{\volt} at \SI{3}{\electronvolt}, reject the RF $20\times$.
+  \item The tip is a voltage divider: $\tV_\mathrm{sh}/\tV_p\approx\Zup/\Zg$.
+  \item The reference band lowers $\Zup$ ($\sim$\SI{30}{\kilo\ohm}$\to$\SI{1}{\kilo\ohm}); the chokes raise $\Zg$ at $\omega$ and $2\omega$; the stray capacitance caps $\Zg$ at $1/\omega C_s$.
+  \item Our design meets the criterion at $\nel=\SI{e17}{\per\cubic\metre}$ with $C_s\le\SI{0.3}{\pico\farad}$; check it again in the low-density regions.
+\end{enumerate}
+\end{keyidea}
+
+\appendix
+%% =====================================================================
+\section{Model used for the figures}
+\label{app:model}
+%% =====================================================================
+\textbf{I--V curves.} Cylindrical probe, electron current $I_e=I_{es}\exp[(\VB-\Vp)/\Te]$ below $\Vp$ and the OML form $I_{es}\,(2/\sqrt\pi)\sqrt{(\VB-\Vp)/\Te+\pi/4}$ above. The ion current is constant, $-I_{i,\mathrm{sat}}$. The curve is averaged over one period of $\Vp(t)=\Vp+\tV\cos\omega t$. The ``apparent'' quantities of \cref{tab:naive} come from the same simple analysis applied to every curve. The ion current is not subtracted with an OML fit, so absolute errors differ from a full analysis; the trends do not.
+
+\textbf{EEPF.} Numerical second derivative of the averaged curve, normalised to the undistorted curve at \SI{1}{\electronvolt}.
+
+\textbf{Circuit.} \Cref{fig:circuit} with sheaths as $R\parallel C$. $R=k_B\Te/eI_{i,\mathrm{sat}}$ (Bohm flux, $0.61\,\nel u_B$). $C$ is a cylindrical (tip) or planar (band) capacitor with sheath width $5\lambda_D$. Coupling capacitor \SI{1}{\nano\farad}. Each choke is a parallel $L$--$C_p$--$R$ with $\omega_0L=\SI{1}{\kilo\ohm}$ and $Q=40$. ``No compensation'' is the tip on \SI{50}{\ohm} with \SI{100}{\pico\farad} of cable. The choke values are illustrative; replace them with the measured impedances of the purchased parts in \texttt{compute.py} to update every number in this note.
+
+\bibliographystyle{unsrtnat}
+\bibliography{../ReportClaude/references,local}
+
+\end{document}

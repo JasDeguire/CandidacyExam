@@ -1,0 +1,28 @@
+\begin{thebibliography}{3}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Godyak(1990)]{Godyak1990}
+V.~A. Godyak.
+\newblock Measuring {EEDF} in gas discharge plasmas.
+\newblock In O.~Auciello et~al., editors, \emph{Plasma-Surface Interactions and
+  Processing of Materials}, volume 176 of \emph{NATO ASI Series E}, pages
+  95--134. Kluwer, 1990.
+
+\bibitem[Sudit and Chen(1994)]{Sudit1994}
+I.~D. Sudit and F.~F. Chen.
+\newblock {RF} compensated probes for high-density discharges.
+\newblock \emph{Plasma Sources Science and Technology}, 3\penalty0
+  (2):\penalty0 162--168, 1994.
+
+\bibitem[Godyak et~al.(1992)Godyak, Piejak, and Alexandrovich]{Godyak1992}
+V.~A. Godyak, R.~B. Piejak, and B.~M. Alexandrovich.
+\newblock Measurement of electron energy distribution in low-pressure {RF}
+  discharges.
+\newblock \emph{Plasma Sources Science and Technology}, 1\penalty0
+  (1):\penalty0 36--58, 1992.
+
+\end{thebibliography}

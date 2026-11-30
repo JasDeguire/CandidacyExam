@@ -1,0 +1,47 @@
+This is BibTeX, Version 0.99d (TeX Live 2023/Debian)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: probe_compensation.aux
+The style file: unsrtnat.bst
+Database file #1: ../ReportClaude/references.bib
+Database file #2: local.bib
+You've used 3 entries,
+            2481 wiz_defined-function locations,
+            576 strings with 4967 characters,
+and the built_in function-call counts, 1332 in all, are:
+= -- 120
+> -- 51
+< -- 4
++ -- 20
+- -- 14
+* -- 102
+:= -- 205
+add.period$ -- 10
+call.type$ -- 3
+change.case$ -- 6
+chr.to.int$ -- 3
+cite$ -- 3
+duplicate$ -- 69
+empty$ -- 126
+format.name$ -- 19
+if$ -- 286
+int.to.chr$ -- 1
+int.to.str$ -- 4
+missing$ -- 3
+newline$ -- 23
+num.names$ -- 11
+pop$ -- 25
+preamble$ -- 1
+purify$ -- 3
+quote$ -- 0
+skip$ -- 43
+stack$ -- 0
+substring$ -- 77
+swap$ -- 15
+text.length$ -- 2
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 21
+warning$ -- 0
+while$ -- 14
+width$ -- 0
+write$ -- 48
